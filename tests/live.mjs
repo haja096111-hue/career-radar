@@ -33,5 +33,7 @@ try{
  assert.equal(await p.locator("#growthmetrics .metric strong").first().innerText(),String(expected.growth.records.length));
  const growth=await p.request.get(url+"data/growth.sqlite?release="+Date.now());assert.ok(growth.ok());assert.deepEqual(await growth.body(),readFileSync("public/data/growth.sqlite"));
  assert.deepEqual(errors,[]);
- console.log("LIVE PASS: deployed V2.0, matching public snapshot, working UI and health dashboard");
+ const coverage=expected.growth.sources?.alio_financial_statements?.coverage;
+ if(coverage)assert.match(await p.locator("#growthstate").innerText(),new RegExp("ALIO 전체 기관 "+coverage.catalog_total+"개"));
+ console.log("LIVE PASS: deployed version and matching public snapshot, working UI and health dashboard");
 }finally{await browser.close()}

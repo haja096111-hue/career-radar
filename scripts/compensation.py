@@ -174,3 +174,26 @@ def build_sqlite(c,path):
         conn.commit()
     finally:conn.close()
     tmp.replace(path)
+
+def main():
+    p=argparse.ArgumentParser()
+    p.add_argument("--data",default="data/jobs.json");p.add_argument("--previous");p.add_argument("--local",default="/tmp/local-pay.xlsx");p.add_argument("--alio",default="/tmp/alio-pay.xlsx");p.add_argument("--sqlite");p.add_argument("--validate-only",action="store_true")
+    a=p.parse_args();path=pathlib.Path(a.data);d=json.loads(path.read_text(encoding="utf-8"))
+    if a.validate_only:
+        c=d["compensation"];validate_records(c["records"])
+        if summary(c["records"])!=c["summary"]:raise ValueError("summary mismatch")
+    else:
+        now=dt.datetime.now(KST);old=json.loads(pathlib.Path(a.previous).read_text(encoding="utf-8")) if a.previous else d
+        c=old.get("compensation",{});records=c.get("records",[]);states=c.get("sources",{})
+        records=refresh_source(records,states,"local",now,lambda:local_rows(a.local,now))
+        records=refresh_source(records,states,"alio",now,lambda:alio_rows(a.alio,now))
+        key=os.getenv("DART_API_KEY","").strip();allowed=os.getenv("DART_REDISTRIBUTION_ALLOWED")=="true"
+        records=refresh_source(records,states,"dart",now,lambda:dart_rows(d,now,key,states["dart"]),bool(key and allowed),replace=False)
+        records=refresh_source(records,states,"job",now,lambda:job_rows(d,now))
+        link_records(records,d);records=sorted(records,key=lambda r:r["id"]);validate_records(records)
+        c={"version":"1.0","generated_at":now.isoformat(),"records":records,"sources":states,"summary":summary(records)}
+        d["compensation"]=c;atomic_write(path,d)
+    if a.sqlite:build_sqlite(c,a.sqlite)
+    print("COMPENSATION PASS:",json.dumps(c["summary"],ensure_ascii=False))
+    print("COMPENSATION SOURCES:",json.dumps(c["sources"],ensure_ascii=False))
+if __name__=="__main__":main()

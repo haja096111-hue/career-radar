@@ -37,7 +37,6 @@ def normalize(r,now,kind):
     end=date(val(r,"pbancEndYmd","마감일","접수마감일","채용마감일","공고종료일","접수 종료일","공고 종료일"))
     registered=date(val(r,"등록일","공고일","등록일자"))
     if start and end and start>end:raise ValueError("reversed dates")
-    if registered and end and registered>end:raise ValueError("registration after deadline")
     sn=val(r,"recrutPblntSn","채용공시일련번호","채용공고일련번호")
     if api and not sn:raise ValueError("missing API id")
     if sn and not re.fullmatch(r"[0-9]+",sn):raise ValueError("bad source id")

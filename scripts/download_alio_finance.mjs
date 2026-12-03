@@ -1,6 +1,6 @@
 import {chromium} from "playwright";
 import {writeFileSync,unlinkSync,readFileSync} from "node:fs";
-import {extractCodes,planBatch,checkCatalog} from "./alio_finance_plan.mjs";
+import {extractCodes,planBatch,checkCatalog,verifiedCachedCatalog} from "./alio_finance_plan.mjs";
 const path="/tmp/alio-finance.json", coveragePath="/tmp/alio-finance-coverage.json";
 for(const p of [path,coveragePath])try{unlinkSync(p)}catch(e){if(e.code!=="ENOENT")throw e}
 const previous=JSON.parse(readFileSync("data/jobs.json","utf8"));
@@ -26,17 +26,23 @@ async function discover(){
  const p=await browser.newPage({locale:"ko-KR"});
  try{
   const sources=[
-   "https://alio.go.kr/mobile/item/itemList.do",
    "https://alio.go.kr/item/itemOrganList.do?apbaId=C0070",
+   "https://alio.go.kr/mobile/item/itemList.do",
    directory
   ];
   // Cross-check with the latest downloaded official registry count rather than inferring it from codes.
   if(!Number.isInteger(registryCount)||registryCount<100||registryCount>1000)throw Error("missing official registry count");
   const candidates=[];
-  for(const url of sources){
+  for(let attempt=1;attempt<=3;attempt++){
+   if(attempt>1)await p.waitForTimeout(2000*attempt);
+   for(const url of sources){
    try{
-    const first=await scan(p,url);
-    if(first.codes.length===registryCount)return {codes:checkCatalog(first.codes,registryCount),source:url};
+    let first=await scan(p,url);
+    if(!first.codes.length&&url===sources[0]){
+     await p.waitForTimeout(3500);
+     first=await scan(p,url);
+    }
+    if(first.codes.length===registryCount)return {codes:checkCatalog(first.codes,registryCount),source:url,status:"fresh",verifiedAt:new Date().toISOString()};
     const codes=new Set(first.codes);
     if(url===directory&&first.total===registryCount&&codes.size<registryCount){
      let stalled=0;
@@ -50,6 +56,9 @@ async function discover(){
     candidates.push([...codes]);
    }catch(e){console.log("ALIO DIRECTORY SOURCE FAILED",url,String(e).slice(0,200))}
   }
+   }
+  const cached=verifiedCachedCatalog(prior,registryCount);
+  if(cached){console.log("ALIO DIRECTORY CACHE RETAINED",cached.codes.length,cached.verifiedAt);return cached;}
   // Do not union different catalogs: extra historical IDs could hide missing active institutions.
   throw Error("official catalog incomplete: "+candidates.map(c=>c.length).join(",")+"/"+registryCount);
  }finally{await p.close()}
@@ -57,7 +66,7 @@ async function discover(){
 const browser=await chromium.launch({headless:true,...(process.env.CHROME_BIN?{executablePath:process.env.CHROME_BIN}:{})});
 const entries=[];
 try{
- const {codes:catalog,source:catalogSource}=await discover();
+ const {codes:catalog,source:catalogSource,status:catalogStatus,verifiedAt:catalogVerifiedAt}=await discover();
  const limit=Number(process.env.ALIO_FINANCE_BATCH_SIZE||"40");
  if(!Number.isInteger(limit)||limit<1||limit>80)throw Error("invalid bounded batch size");
  const codes=planBatch(catalog,prior.outcomes||{},limit);
@@ -106,7 +115,7 @@ try{
  }}));
  entries.sort((a,b)=>a.code.localeCompare(b.code)||a.kind.localeCompare(b.kind));
  writeFileSync(path,JSON.stringify(entries));console.log("FINANCE TABLES",entries.length);
- writeFileSync(coveragePath,JSON.stringify({catalog_source:catalogSource,catalog_codes:catalog,batch_codes:codes,outcomes}));
+ writeFileSync(coveragePath,JSON.stringify({catalog_source:catalogSource,catalog_status:catalogStatus,catalog_verified_at:catalogVerifiedAt,catalog_codes:catalog,batch_codes:codes,outcomes}));
  console.log("ALIO FINANCE BATCH",JSON.stringify({catalog:catalog.length,attempted:codes.length,tables:entries.length}));
  if(!entries.length)process.exitCode=1;
 }finally{await browser.close()}

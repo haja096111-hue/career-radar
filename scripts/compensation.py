@@ -1,0 +1,176 @@
+"""Public compensation records. No job pay inference from company averages."""
+import argparse, datetime as dt, io, json, math, os, pathlib, re, sqlite3, urllib.parse, urllib.request, zipfile, xml.etree.ElementTree as ET
+from collections import Counter, defaultdict
+from scripts.collect import KST, atomic_write
+from scripts.database import digest, norm, safe_url
+from scripts.monitor import legalkey
+
+ALIO="https://alio.go.kr/statistics/employeeAvg.do"
+LOCAL="https://www.data.go.kr/data/15169932/fileData.do"
+DART="https://opendart.fss.or.kr/guide/detail.do?apiGrpCd=DS002&apiId=2019011"
+SOURCES={"alio":"ALIO 공공기관 보수","local":"행정안전부 지방출자출연기관","dart":"OpenDART 사업보고서","job":"채용공고 명시 급여"}
+KINDS={"entry":"신입사원 초임","average":"직원 평균보수","local_average":"지방출자출연기관 평균임금","dart_segment":"공시 사업부문·성별 평균급여","job_annual":"채용공고 명시 연봉"}
+def number(v):
+    if v is None or isinstance(v,bool):return None
+    s=str(v).strip().replace(",","")
+    if not re.fullmatch(r"\d+(?:\.\d+)?",s):return None
+    n=float(s)
+    return n if math.isfinite(n) else None
+def amount(v,unit):
+    n=number(v)
+    if n is None or n<=0:return None
+    return round(n*{"원":1,"천원":1000,"만원":10000}[unit])
+def record(source,name,year,kind,value,now,*,scope="",region="",url=None,basis="actual",components=None,source_unit="원",raw_value=None,staff=None,source_ref="",corp_code=None):
+    if value is None:return None
+    name=norm(name);scope=norm(scope);region=norm(region)
+    identity=digest("pay-employer",source+"|"+(corp_code or name+"|"+region))
+    rid=digest("pay",identity+"|"+str(year)+"|"+kind+"|"+scope+"|"+basis+"|"+source_ref)
+    return {"id":rid,"employer_key":identity,"company":name,"year":int(year),"kind":kind,"amount_krw":value,
+            "scope":scope,"region":region,"basis":basis,"source_id":source,"source_url":url or {"alio":ALIO,"local":LOCAL,"dart":DART}.get(source),
+            "source_unit":source_unit,"raw_value":raw_value,"staff":staff,"components":components or {},
+            "source_ref":source_ref,"corp_code":corp_code,"observed_at":now.isoformat(),"confidence":"official_disclosure" if source!="job" else "reported_listing","monitor_id":None}
+def local_rows(path,now):
+    import openpyxl
+    w=openpyxl.load_workbook(path,read_only=True,data_only=True)
+    out=[]
+    try:
+        for s in w:
+            if not re.fullmatch(r"20\d\d",s.title):continue
+            rows=s.values;header=next(rows);idx={str(v).strip():i for i,v in enumerate(header)}
+            required={"기관명","설립지자체","기관유형","1인당 평균임금","직원수","기본급","급여성복리후생비","제수당","성과급"}
+            if not required<=idx.keys():raise ValueError("unexpected local workbook headers")
+            for row in rows:
+                get=lambda k:row[idx[k]] if idx[k]<len(row) else None
+                name=get("기관명");region=get("설립지자체")
+                if not name or not region:continue
+                raw=get("1인당 평균임금");v=amount(raw,"원")
+                if v is None:continue
+                parts={k:round(n) for k in ("기본급","급여성복리후생비","제수당","성과급") if (n:=number(get(k))) is not None}
+                # These are total organizational amounts, not per-person compensation.
+                r=record("local",str(name),int(s.title),"local_average",v,now,scope=str(get("기관유형") or ""),region=str(region),components={"organization_total_krw":parts},staff=number(get("직원수")),raw_value=raw)
+                out.append(r)
+    finally:w.close()
+    if len(out)<100:raise ValueError("incomplete local data")
+    return out
+
+def fetch_dart(endpoint,key,**params):
+    q=urllib.parse.urlencode({"crtfc_key":key,**params})
+    with urllib.request.urlopen("https://opendart.fss.or.kr/api/"+endpoint+"?"+q,timeout=12) as f:
+        b=f.read(35_000_001)
+    if len(b)>35_000_000:raise ValueError("response too large")
+    return b
+
+def dart_companies(raw):
+    with zipfile.ZipFile(io.BytesIO(raw)) as z:
+        files=[x for x in z.infolist() if x.filename.lower().endswith(".xml")]
+        if len(files)!=1 or files[0].file_size>100_000_000:raise ValueError("bad corp code zip")
+        data=z.read(files[0])
+    if re.search(br"<!\s*(DOCTYPE|ENTITY)",data,re.I):raise ValueError("unsafe XML")
+    root=ET.fromstring(data)
+    index=defaultdict(list)
+    for r in root.findall("list"):
+        n=r.findtext("corp_name") or "";code=r.findtext("corp_code") or "";stock=(r.findtext("stock_code") or "").strip()
+        if n and re.fullmatch(r"\d{8}",code) and re.fullmatch(r"\d{6}",stock):index[legalkey(n)].append((n,code))
+    return index
+def dart_records(payload,code,year,now):
+    if payload.get("status")=="013":return []
+    if payload.get("status")!="000" or not isinstance(payload.get("list"),list):raise ValueError("DART response error")
+    out=[]
+    for x in payload["list"]:
+        if x.get("corp_code")!=code:raise ValueError("DART company mismatch")
+        # Annual business report only; no extrapolation or cross-segment aggregation.
+        if not re.fullmatch(str(year)+r"-\d{2}-\d{2}",str(x.get("stlm_dt") or "")):continue
+        name=x.get("corp_name");receipt=x.get("rcept_no");v=amount(x.get("jan_salary_am"),"원")
+        if not name or not re.fullmatch(r"\d{14}",str(receipt)) or v is None:continue
+        scope=" / ".join(str(x.get(k) or "미확인") for k in ("fo_bbm","sexdstn"))
+        r=record("dart",name,year,"dart_segment",v,now,scope=scope,url="https://dart.fss.or.kr/dsaf001/main.do?rcpNo="+receipt,staff=number(x.get("sm")),raw_value=x.get("jan_salary_am"),corp_code=code,source_ref=receipt)
+        out.append(r)
+    return out
+def dart_rows(d,now,key,state,fetch=fetch_dart):
+    index=dart_companies(fetch("corpCode.xml",key))
+    targets={}
+    for r in d.get("monitoring",{}).get("employers",[]):
+        if r["category"] not in ("private_candidate","foreign_candidate","private_observed"):continue
+        possible=index.get(legalkey(r["name"]),[])
+        if len(possible)==1:targets[possible[0][1]]=r["id"]
+    codes=sorted(targets);cursor=int(state.get("cursor",0))%max(1,len(codes))
+    year=now.year-1;out=[];batch=(codes+codes)[cursor:cursor+min(15,len(codes))]
+    for code in batch:
+        rows=dart_records(json.loads(fetch("empSttus.json",key,corp_code=code,bsns_year=year,reprt_code="11011")),code,year,now)
+        for r in rows:r["monitor_id"]=targets[code]
+        out.extend(rows)
+    state.update(cursor=(cursor+len(batch))%max(1,len(codes)),eligible_companies=len(codes),requested_companies=len(batch),year=year)
+    return out
+
+def job_rows(d,now):
+    out=[]
+    for j in d["jobs"]:
+        n=number(j.get("pay"))
+        if not n or n<=0:continue
+        y=(j.get("verified_at") or j.get("last_confirmed_date") or "")[:4]
+        if not re.fullmatch(r"20\d\d",y):continue
+        r=record("job",j["company"],int(y),"job_annual",round(n*10000),now,scope=j["title"],url=j["url"],basis="listing",raw_value=j["pay"],source_unit="만원",source_ref=j["id"])
+        out.append(r)
+    return out
+
+def dedupe(rows):
+    result={}
+    for r in rows:
+        if r["id"] in result and result[r["id"]]["amount_krw"]!=r["amount_krw"]:raise ValueError("conflicting compensation record")
+        result[r["id"]]=r
+    return list(result.values())
+
+def refresh_source(records,states,source,now,loader,enabled=True,replace=True):
+    s=states.setdefault(source,{})
+    s["attempted_at"]=now.isoformat()
+    if not enabled:
+        s.update(status="skipped",reason="인증키 또는 공개 이용 조건 미설정")
+        return records
+    try:
+        rows=dedupe(loader())
+        if any(r["source_id"]!=source for r in rows):raise ValueError("source mismatch")
+        validate_records(rows)
+    except Exception as exc:
+        s.update(status="failed_retained",error_type=type(exc).__name__)
+        return records
+    old={r["id"]:r for r in records if not replace or r["source_id"]!=source}
+    old.update({r["id"]:r for r in rows})
+    s.update(status="success",last_success_at=now.isoformat(),fetched_count=len(rows));s.pop("error_type",None);s.pop("reason",None)
+    return list(old.values())
+
+def link_records(records,d):
+    idx=defaultdict(set)
+    for e in d.get("monitoring",{}).get("employers",[]):
+        idx[legalkey(e["name"])].add(e["id"])
+        for a in e.get("aliases",[]):idx[legalkey(a)].add(e["id"])
+    for r in records:
+        candidates=idx[legalkey(r["company"])]
+        r["monitor_id"]=next(iter(candidates)) if len(candidates)==1 else None
+        r["match_status"]="unique_name_only" if r["monitor_id"] else "unmatched_or_ambiguous"
+
+def validate_records(rows):
+    ids=set()
+    for r in rows:
+        if r["id"] in ids:raise ValueError("duplicate compensation ID")
+        ids.add(r["id"])
+        if r["source_id"] not in SOURCES or r["kind"] not in KINDS or r["basis"] not in ("actual","budget","listing","unspecified") or not isinstance(r["year"],int) or not 2000<=r["year"]<=2100:raise ValueError("invalid compensation dimensions")
+        if not isinstance(r["amount_krw"],int) or isinstance(r["amount_krw"],bool) or r["amount_krw"]<=0:raise ValueError("invalid amount")
+        safe_url(r["source_url"])
+    return True
+
+def summary(rows):
+    return {"records":len(rows),"employers":len({r["employer_key"] for r in rows}),"matched_monitoring":len({r["monitor_id"] for r in rows if r["monitor_id"]}),"kinds":dict(Counter(r["kind"] for r in rows)),"sources":dict(Counter(r["source_id"] for r in rows)),"years":sorted({r["year"] for r in rows})}
+
+def build_sqlite(c,path):
+    validate_records(c["records"])
+    path=pathlib.Path(path);tmp=path.with_suffix(".tmp");tmp.unlink(missing_ok=True)
+    conn=sqlite3.connect(tmp)
+    try:
+        conn.executescript("CREATE TABLE compensation(id TEXT PRIMARY KEY,employer_key TEXT NOT NULL,company TEXT NOT NULL,year INTEGER NOT NULL,kind TEXT NOT NULL,amount_krw INTEGER NOT NULL CHECK(amount_krw>0),source_id TEXT NOT NULL,basis TEXT NOT NULL,scope TEXT,monitor_id TEXT,record_json TEXT NOT NULL);CREATE INDEX pay_lookup ON compensation(kind,year,amount_krw);CREATE INDEX pay_employer ON compensation(employer_key);CREATE TABLE source_state(source_id TEXT PRIMARY KEY,record_json TEXT);")
+        dump=lambda x:json.dumps(x,ensure_ascii=False,sort_keys=True)
+        conn.executemany("INSERT INTO compensation VALUES(?,?,?,?,?,?,?,?,?,?,?)",[(r["id"],r["employer_key"],r["company"],r["year"],r["kind"],r["amount_krw"],r["source_id"],r["basis"],r["scope"],r["monitor_id"],dump(r)) for r in c["records"]])
+        conn.executemany("INSERT INTO source_state VALUES(?,?)",[(k,dump(v)) for k,v in sorted(c["sources"].items())])
+        if conn.execute("PRAGMA integrity_check").fetchone()!=("ok",):raise ValueError("SQLite integrity")
+        conn.commit()
+    finally:conn.close()
+    tmp.replace(path)

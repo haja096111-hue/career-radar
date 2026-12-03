@@ -54,6 +54,13 @@ jobs:
         env:
           ALIO_API_KEY: ${{ secrets.ALIO_API_KEY }}
         run: python3 -m scripts.public_jobs
+      - name: Collect approved Work24 private recruitment
+        env:
+          WORK24_JOBS_API_KEY: ${{ secrets.WORK24_JOBS_API_KEY }}
+          WORK24_JOBS_REDISTRIBUTION_ALLOWED: ${{ vars.WORK24_JOBS_REDISTRIBUTION_ALLOWED }}
+          WORK24_OPEN_API_KEY: ${{ secrets.WORK24_OPEN_API_KEY }}
+          WORK24_OPEN_REDISTRIBUTION_ALLOWED: ${{ vars.WORK24_OPEN_REDISTRIBUTION_ALLOWED }}
+        run: python3 -m scripts.private_jobs
       - name: Normalize and validate canonical recruitment database
         run: python3 -m scripts.database --previous /tmp/previous-jobs.json
       - name: Persist normalized public snapshot

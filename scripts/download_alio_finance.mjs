@@ -36,7 +36,7 @@ async function discover(){
   for(const url of sources){
    try{
     const first=await scan(p,url);
-    if(first.codes.length===registryCount)return checkCatalog(first.codes,registryCount);
+    if(first.codes.length===registryCount)return {codes:checkCatalog(first.codes,registryCount),source:url};
     const codes=new Set(first.codes);
     if(url===directory&&first.total===registryCount&&codes.size<registryCount){
      let stalled=0;
@@ -46,7 +46,7 @@ async function discover(){
       stalled=codes.size===before?stalled+1:0;
      }
     }
-    if(codes.size===registryCount)return checkCatalog([...codes],registryCount);
+    if(codes.size===registryCount)return {codes:checkCatalog([...codes],registryCount),source:url};
     candidates.push([...codes]);
    }catch(e){console.log("ALIO DIRECTORY SOURCE FAILED",url,String(e).slice(0,200))}
   }
@@ -57,7 +57,7 @@ async function discover(){
 const browser=await chromium.launch({headless:true,...(process.env.CHROME_BIN?{executablePath:process.env.CHROME_BIN}:{})});
 const entries=[];
 try{
- const catalog=await discover();
+ const {codes:catalog,source:catalogSource}=await discover();
  const limit=Number(process.env.ALIO_FINANCE_BATCH_SIZE||"40");
  if(!Number.isInteger(limit)||limit<1||limit>80)throw Error("invalid bounded batch size");
  const codes=planBatch(catalog,prior.outcomes||{},limit);
@@ -106,7 +106,7 @@ try{
  }}));
  entries.sort((a,b)=>a.code.localeCompare(b.code)||a.kind.localeCompare(b.kind));
  writeFileSync(path,JSON.stringify(entries));console.log("FINANCE TABLES",entries.length);
- writeFileSync(coveragePath,JSON.stringify({catalog_source:directory,catalog_codes:catalog,batch_codes:codes,outcomes}));
+ writeFileSync(coveragePath,JSON.stringify({catalog_source:catalogSource,catalog_codes:catalog,batch_codes:codes,outcomes}));
  console.log("ALIO FINANCE BATCH",JSON.stringify({catalog:catalog.length,attempted:codes.length,tables:entries.length}));
  if(!entries.length)process.exitCode=1;
 }finally{await browser.close()}

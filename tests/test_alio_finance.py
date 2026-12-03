@@ -22,3 +22,19 @@ class FinanceTest(unittest.TestCase):
             self.assertEqual(len([x for x in r if x["metric"]=="leave_policy_payment" and x["value"]==3000]),100)
             self.assertEqual([x["value"] for x in r if x["metric"]=="retirement_policy_payment"],[6000])
             self.assertFalse(any(x["company"]=="0" for x in r))
+
+    def test_coverage_distinguishes_attempts_from_retained_reports(self):
+        from scripts.alio_finance import finance_coverage
+        codes=[f"C{i:04d}" for i in range(1,101)]
+        def outcome(status="table_found",tables=1):
+            return dict(status=status,tables=tables,attempted_at=NOW.isoformat())
+        prior={"outcomes":{codes[0]:{"balance":outcome(),"income":outcome()}}}
+        manifest=dict(catalog_source="https://alio.go.kr/organ/organDisclosureList.do",catalog_codes=codes,batch_codes=[codes[1]],outcomes={codes[1]:{"balance":outcome(),"income":outcome("request_error",0)}})
+        def rec(code,kind):
+            return dict(source_id="alio_financial_statements",derived_from=[],source_url=f"https://alio.go.kr/item/itemReportTerm.do?apbaId={code}&reportFormRootNo={kind}")
+        coverage=finance_coverage(manifest,prior,[rec(codes[0],3120),rec(codes[0],3130),rec(codes[1],3120)])
+        self.assertEqual((coverage["catalog_total"],coverage["attempted_count"],coverage["any_report_count"],coverage["both_report_count"],coverage["request_error_count"]),(100,2,2,1,1))
+        self.assertEqual(coverage["income_count"],1)
+        self.assertEqual(len(coverage["outcomes"]),2)
+        with self.assertRaises(ValueError):
+            finance_coverage(dict(manifest,batch_codes=[codes[2]]),prior,[])

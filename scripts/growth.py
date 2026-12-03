@@ -192,8 +192,18 @@ def refresh(d,old,now,seoul_path,key="",allowed=False):
     from scripts.alio_growth import workbook_rows
     for kind in ("staff","income","welfare","balance","policy"):
         run(["alio_"+kind],lambda kind=kind:workbook_rows(kind,pathlib.Path("/tmp/alio-growth-"+kind+".xlsx"),now))
-    from scripts.alio_finance import finance_rows
-    run(["alio_financial_statements"],lambda:finance_rows(pathlib.Path("/tmp/alio-finance.json"),now))
+    from scripts.alio_finance import finance_rows,finance_coverage
+    finance_id="alio_financial_statements"
+    previous_coverage=states.get(finance_id,{}).get("coverage",{})
+    run([finance_id],lambda:finance_rows(pathlib.Path("/tmp/alio-finance.json"),now))
+    try:
+        manifest=json.loads(pathlib.Path("/tmp/alio-finance-coverage.json").read_text(encoding="utf-8"))
+        coverage=finance_coverage(manifest,previous_coverage,rows)
+        states[finance_id]["coverage"]=coverage
+        print("ALIO FINANCE COVERAGE:",json.dumps({k:v for k,v in coverage.items() if k not in ("catalog_codes","outcomes")},ensure_ascii=False))
+    except (OSError,ValueError,KeyError,TypeError) as e:
+        print("ALIO FINANCE COVERAGE RETAINED:",str(e)[:160])
+        if previous_coverage:states[finance_id]["coverage"]=previous_coverage
     dart_state=dict(states.get("dart_finance",{}))
     run(["dart_finance","dart_staff"],lambda:dart_batch(d,now,key,dart_state),bool(key and allowed),True)
     if states["dart_finance"]["status"]=="success":

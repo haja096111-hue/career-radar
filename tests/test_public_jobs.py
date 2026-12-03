@@ -15,10 +15,11 @@ class PublicJobsTests(unittest.TestCase):
         self.assertIsNone(j["pay"])
         self.assertTrue(j["public_sector"])
     def test_csv_registration_not_start(self):
-        r={"기관명":"테스트","채용제목":"기계","등록일":"2026.12.03","마감일":"26.12.15","고용형태":"정규직"}
+        r={"기관명":"테스트","채용제목":"기계","등록일":"2026.12.03","마감일":"26.12.15","고용형태":"정규직","상태":"진행중"}
         j=normalize(r,NOW,CSV_SOURCE)
         self.assertEqual(j["start"],"")
         self.assertEqual(j["registered_date"],"2026-12-03")
+        self.assertEqual(j["source_status"],"진행중")
         self.assertEqual(j["deadline"],"2026-12-15")
         self.assertEqual(j["url"],"https://job.alio.go.kr/recruit.do")
         self.assertEqual(j["id"],normalize(r,NOW+dt.timedelta(days=1),CSV_SOURCE)["id"])

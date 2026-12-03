@@ -260,7 +260,7 @@ function growthValue(r){return r.value.toLocaleString("ko-KR",{maximumFractionDi
 function renderGrowth(){
  const g=data.growth||{},rows=g.records||[],q=$("growthquery").value.trim().toLowerCase(),metric=$("growthmetric").value,basis=$("growthbasis").value,root=$("growthmetrics");
  root.replaceChildren();for(const [k,v] of [["공식·계산 근거",rows.length],["출처별 기관 수",g.summary?.employers||0],["확보 지표",Object.keys(g.summary?.metrics||{}).length]]){const e=el("div",null,"metric");e.append(el("small",k),el("strong",v));root.append(e)}
- $("growthstate").replaceChildren();for(const [id,n] of Object.entries(growthSources)){const s=g.sources?.[id]||{};$("growthstate").append(el("p",n+" · "+({success:"수집 성공",skipped:"미연동",failed_retained:"실패 · 보존",upstream_retained:"기존 공식 자료 사용"}[s.status]||"미실행")+" · "+(g.summary?.sources?.[id]||0)+"건 · 최근 성공 "+(s.last_success_at||"없음"),"muted"))}
+ $("growthstate").replaceChildren();for(const [id,n] of Object.entries(growthSources)){const s=g.sources?.[id]||{};$("growthstate").append(el("p",n+" · "+({success:"수집 성공",skipped:"미연동",failed_retained:"실패 · 보존",upstream_retained:"기존 공식 자료 사용",upstream_reused:"공식 보수 자료 재가공"}[s.status]||"미실행")+" · "+(g.summary?.sources?.[id]||0)+"건 · 최근 성공 "+(s.last_success_at||"없음"),"muted"))}
  let a=rows.filter(r=>r.metric===metric&&r.basis===basis);
  growthOptions("growthsource",[...new Set(a.map(r=>r.source_id))].sort().map(x=>[x,growthSources[x]||x]));a=a.filter(r=>r.source_id===$("growthsource").value);
  growthOptions("growthscope",[...new Set(a.map(r=>r.scope))].sort().map(x=>[x,x]));a=a.filter(r=>r.scope===$("growthscope").value);

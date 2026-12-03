@@ -172,7 +172,13 @@ def refresh(d,old,now,seoul_path,key="",allowed=False):
             if selected:
                 kept={x["id"]:x for x in rows};kept.update({x["id"]:x for x in selected});rows=list(kept.values())
             states[id]={"status":"upstream_retained","attempted_at":now.isoformat(),"fetched_count":0}
-        else:run([id],lambda:[x for x in compensation_rows(d) if x["source_id"]==id])
+        else:
+            run([id],lambda:[x for x in compensation_rows(d) if x["source_id"]==id])
+            if states[id]["status"]=="success":
+                states[id]["status"]="upstream_reused"
+                states[id]["last_success_at"]=d["compensation"]["sources"][upstream].get("last_success_at")
+                states[id]["reprocessed_count"]=states[id].pop("fetched_count")
+                states[id]["fetched_count"]=0
     run(["seoul_finance"],lambda:seoul_rows(seoul_path,now))
     dart_state=dict(states.get("dart_finance",{}))
     run(["dart_finance","dart_staff"],lambda:dart_batch(d,now,key,dart_state),bool(key and allowed),True)

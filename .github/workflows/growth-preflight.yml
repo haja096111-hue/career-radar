@@ -28,7 +28,6 @@ jobs:
           node scripts/probe_alio_growth.mjs || true
           python3 scripts/inspect_alio_growth.py
       - name: Download ALIO annual statement tables
-        continue-on-error: true
         run: node scripts/download_alio_finance.mjs
       - name: Download official public finance CSV
         continue-on-error: true

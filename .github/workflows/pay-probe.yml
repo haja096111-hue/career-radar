@@ -27,3 +27,5 @@ jobs:
                   for row in s.iter_rows(min_row=1,max_row=9,max_col=min(s.max_column or 25,25),values_only=True):
                       print(repr(row))
           PY
+
+# retry with simpler browser inspection

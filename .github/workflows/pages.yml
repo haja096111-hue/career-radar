@@ -84,6 +84,14 @@ jobs:
           DART_API_KEY: ${{ secrets.DART_API_KEY }}
           DART_REDISTRIBUTION_ALLOWED: ${{ vars.DART_REDISTRIBUTION_ALLOWED }}
         run: python3 -m scripts.compensation --previous /tmp/previous-jobs.json
+      - name: Download official public finance CSV
+        continue-on-error: true
+        run: node scripts/download_growth.mjs
+      - name: Collect growth and welfare evidence
+        env:
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+          DART_REDISTRIBUTION_ALLOWED: ${{ vars.DART_REDISTRIBUTION_ALLOWED }}
+        run: python3 -m scripts.growth --previous /tmp/previous-jobs.json
       - name: Persist normalized public snapshot
         run: |
           git config user.name "github-actions[bot]"
@@ -133,6 +141,7 @@ jobs:
           python3 -m scripts.database --data public/data/jobs.json --validate-only --sqlite public/data/recruitment.sqlite
           python3 -c 'import json; from scripts.quality import verify; verify(json.load(open("public/data/jobs.json")))'
           python3 -m scripts.compensation --data public/data/jobs.json --validate-only --sqlite public/data/compensation.sqlite
+          python3 -m scripts.growth --data public/data/jobs.json --validate-only --sqlite public/data/growth.sqlite
       - name: Install browser test dependency
         run: |
           npm install --no-save --package-lock=false playwright@1.56.1

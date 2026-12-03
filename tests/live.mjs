@@ -8,7 +8,7 @@ try{
  const p=await browser.newPage(),errors=[];p.on("pageerror",e=>errors.push(String(e)));
  await p.goto(url+"?release="+Date.now(),{waitUntil:"domcontentloaded"});
  await p.waitForFunction(()=>document.querySelector("#healthmetrics")?.children.length===4);
- assert.match(await p.locator("header").innerText(),/V1\.8/);
+ assert.match(await p.locator("header").innerText(),/V1\.9/);
  const r=await p.request.get(url+"data/jobs.json?release="+Date.now());assert.ok(r.ok());
  const actual=await r.json();assert.deepEqual(actual,expected);
  await p.locator('nav [data-tab="health"]').click();
@@ -26,6 +26,9 @@ try{
  assert.equal(await p.locator("#monmetrics .metric strong").first().innerText(),String(expected.monitoring.employers.length));
  await p.locator('nav [data-tab="quality"]').click();
  assert.equal(await p.locator("#qualmetrics .metric strong").first().innerText(),String(expected.quality.summary.raw_jobs));
+ await p.locator('nav [data-tab="compensation"]').click();
+ assert.equal(await p.locator("#compmetrics .metric strong").first().innerText(),String(expected.compensation.records.length));
+ const pay=await p.request.get(url+"data/compensation.sqlite?release="+Date.now());assert.ok(pay.ok());assert.deepEqual(await pay.body(),readFileSync("public/data/compensation.sqlite"));
  assert.deepEqual(errors,[]);
- console.log("LIVE PASS: deployed V1.8, matching public snapshot, working UI and health dashboard");
+ console.log("LIVE PASS: deployed V1.9, matching public snapshot, working UI and health dashboard");
 }finally{await browser.close()}

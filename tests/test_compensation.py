@@ -1,5 +1,5 @@
 import datetime as dt, tempfile, pathlib, sqlite3, unittest, json, io, zipfile
-from scripts.compensation import amount, record, local_rows, dart_records, dart_companies, refresh_source, link_records, job_rows, validate_records, summary, build_sqlite, KST
+from scripts.compensation import amount, record, local_rows, alio_rows, dart_records, dart_companies, refresh_source, link_records, job_rows, validate_records, summary, build_sqlite, KST
 NOW=dt.datetime(2026,12,3,19,tzinfo=KST)
 class CompensationTests(unittest.TestCase):
     def test_units(self):
@@ -20,6 +20,22 @@ class CompensationTests(unittest.TestCase):
             for i in range(100):s.append(["기관"+str(i),"부산","출연기관",50000000,10,400000000,0,0,100000000])
             w.save(p);rows=local_rows(p,NOW);self.assertEqual(len(rows),100)
             self.assertEqual(rows[0]["amount_krw"],50000000);self.assertEqual(rows[0]["components"]["organization_total_krw"]["성과급"],100000000)
+    def test_alio_workbook(self):
+        import openpyxl
+        with tempfile.TemporaryDirectory() as d:
+            p=pathlib.Path(d)/"alio.xlsx";w=openpyxl.Workbook();a=w.active;a.title="1. 직원평균보수";b=w.create_sheet("2. 신입사원초임")
+            for sheet,kind in ((a,"average"),(b,"entry")):
+                sheet.append(["(단위: 천원, 명)"])
+                header=["기관명","기관유형","주무부처"]+(["구분"] if kind=="average" else [])+["항목","2025년","2026년","상위기관"]
+                sheet.append(header)
+                for i in range(100):
+                    prefix=["기관"+str(i),"공기업","부처"]+(["정규직(일반정규직)"] if kind=="average" else [])
+                    sheet.append(prefix+["기본급",30000,31000,None]);sheet.append(prefix+["성과상여금",1000,1100,None]);sheet.append(prefix+["1인당 평균 보수액" if kind=="average" else "합계",45000,46000,None])
+            w.save(p);r=alio_rows(p,NOW)
+            self.assertEqual(len(r),400)
+            self.assertEqual(next(x for x in r if x["year"]==2025)["amount_krw"],45000000)
+            self.assertTrue(all(x["basis"]=="unspecified" for x in r if x["year"]==2026))
+            self.assertEqual(r[0]["components"]["per_person_krw"]["성과상여금"],1000000)
     def test_dart_segment(self):
         raw={"status":"000","list":[{"corp_code":"12345678","corp_name":"테스트","stlm_dt":"2025-12-31","jan_salary_am":"90,000,000","rcept_no":"20260320000001","fo_bbm":"제조","sexdstn":"남","sm":"10"}]}
         r=dart_records(raw,"12345678",2025,NOW)[0]

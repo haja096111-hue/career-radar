@@ -10,17 +10,13 @@ const directory="https://alio.go.kr/organ/organDisclosureList.do";
 async function scan(page,url){
  await page.goto(url,{waitUntil:"domcontentloaded",timeout:30000});
  await page.waitForTimeout(1200);
- return await page.evaluate(()=>{
-  const body=document.body.innerText;
-  const total=Number(body.match(/Total\s*([\d,]+)/i)?.[1]?.replaceAll(",","")||0);
-  const attrs=[];
-  for(const e of document.querySelectorAll("a,button,option,input,[onclick],[data-apba-id],[data-apbaid]")){
-   for(const key of ["href","onclick","value","data-apba-id","data-apbaid"]){
-    const v=e.getAttribute(key);if(v)attrs.push(v);
-   }
-  }
-  return {total,attrs};
- });
+ const body=await page.locator("body").innerText();
+ const html=await page.content();
+ const total=Number(body.match(/Total\s*([\d,]+)/i)?.[1]?.replaceAll(",","")||0);
+ // Extract only official markup attributes, not numbers inferred from names.
+ const attrs=[...html.matchAll(/\b(?:href|onclick|value|data-apba-id|data-apbaid)\s*=\s*(?:"([^"]*)"|'([^']*)')/gi)].map(m=>m[1]??m[2]);
+ console.log("DIRECTORY SCAN",url,total,"attrs",attrs.length,"codes",extractCodes(attrs).length);
+ return {total,attrs};
 }
 async function discover(){
  const p=await browser.newPage({locale:"ko-KR"});

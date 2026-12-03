@@ -29,3 +29,5 @@ jobs:
           PY
 
 # retry with simpler browser inspection
+
+# inspect popup export

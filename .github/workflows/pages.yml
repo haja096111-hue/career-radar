@@ -24,6 +24,8 @@ jobs:
           ref: main
       - name: Collection unit tests (mock responses)
         run: python3 -m unittest discover -s tests -p 'test_*.py' -v
+      - name: Preserve previous snapshot for change tracking
+        run: cp data/jobs.json /tmp/previous-jobs.json
       - name: Check configuration or collect approved data
         env:
           SARAMIN_API_KEY: ${{ secrets.SARAMIN_API_KEY }}
@@ -34,14 +36,15 @@ jobs:
           else
             python3 scripts/collect.py
           fi
-      - name: Persist scheduled or manual collection snapshot
-        if: github.event_name != 'push'
+      - name: Normalize and validate canonical recruitment database
+        run: python3 -m scripts.database --previous /tmp/previous-jobs.json
+      - name: Persist normalized public snapshot
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/jobs.json
           if ! git diff --cached --quiet; then
-            git commit -m "data: update recruitment snapshot and collection status"
+            git commit -m "data: persist normalized recruitment snapshot and history"
             git push origin HEAD:main
           fi
       - name: Record tested source revision
@@ -81,6 +84,7 @@ jobs:
           mkdir -p public/data
           cp index.html app.js public/
           cp data/jobs.json public/data/
+          python3 -m scripts.database --data public/data/jobs.json --validate-only --sqlite public/data/recruitment.sqlite
       - name: Install browser test dependency
         run: |
           npm install --no-save --package-lock=false playwright@1.56.1

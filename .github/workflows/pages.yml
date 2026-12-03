@@ -13,7 +13,7 @@ concurrency:
 jobs:
   snapshot:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     permissions:
       contents: write
     outputs:
@@ -25,7 +25,9 @@ jobs:
       - name: Install workbook reader
         run: pip install openpyxl==3.1.5
       - name: Collection unit tests (mock responses)
-        run: python3 -m unittest discover -s tests -p 'test_*.py' -v
+        run: |
+          python3 -m unittest discover -s tests -p 'test_*.py' -v
+          node --test tests/alio-finance-plan.mjs
       - name: Preserve previous snapshot for change tracking
         run: cp data/jobs.json /tmp/previous-jobs.json
       - name: Check configuration or collect approved data
@@ -98,6 +100,14 @@ jobs:
           DART_API_KEY: ${{ secrets.DART_API_KEY }}
           DART_REDISTRIBUTION_ALLOWED: ${{ vars.DART_REDISTRIBUTION_ALLOWED }}
         run: python3 -m scripts.growth --previous /tmp/previous-jobs.json
+      - name: Verify previous growth record IDs are preserved
+        run: |
+          python3 - <<'PY'
+          import json
+          old=json.load(open('/tmp/previous-jobs.json'));new=json.load(open('data/jobs.json'))
+          assert {r['id'] for r in old.get('growth',{}).get('records',[])} <= {r['id'] for r in new['growth']['records']}
+          print("GROWTH RECORD IDS PRESERVED")
+          PY
       - name: Persist normalized public snapshot
         run: |
           git config user.name "github-actions[bot]"

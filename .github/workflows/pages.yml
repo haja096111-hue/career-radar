@@ -63,6 +63,13 @@ jobs:
         run: python3 -m scripts.private_jobs
       - name: Normalize and validate canonical recruitment database
         run: python3 -m scripts.database --previous /tmp/previous-jobs.json
+      - name: Download official public employer registry
+        continue-on-error: true
+        run: |
+          rm -f /tmp/public-employers.csv
+          node scripts/download_employers.mjs
+      - name: Build and verify employer monitoring directory
+        run: python3 -m scripts.monitor
       - name: Persist normalized public snapshot
         run: |
           git config user.name "github-actions[bot]"

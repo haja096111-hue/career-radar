@@ -1,0 +1,40 @@
+name: Daily recruitment and Pages
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '7 23 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: career-radar-pages
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Collect approved public data
+        if: github.event_name != 'push'
+        env:
+          SARAMIN_API_KEY: ${{ secrets.SARAMIN_API_KEY }}
+          SARAMIN_REDISTRIBUTION_ALLOWED: ${{ vars.SARAMIN_REDISTRIBUTION_ALLOWED }}
+        run: python3 scripts/collect.py
+      - name: Prepare public files
+        run: |
+          mkdir -p public/data
+          cp index.html app.js public/
+          cp data/jobs.json public/data/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+      - uses: actions/deploy-pages@v4
+        id: deployment

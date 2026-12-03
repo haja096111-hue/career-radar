@@ -7,7 +7,7 @@ async function download(kind,url,path){
  await page.goto(url,{waitUntil:"domcontentloaded",timeout:35000});
  if(kind==="alio"){
   await page.getByText("통계 다운로드",{exact:true}).filter({visible:true}).first().click({timeout:15000});
-  console.log("ALIO visible dialog controls:",(await page.locator("button:visible,a:visible,input:visible,label:visible,select:visible").evaluateAll(es=>es.map(e=>({tag:e.tagName,t:(e.innerText||e.getAttribute("title")||e.getAttribute("value")||"").trim().slice(0,100),type:e.getAttribute("type")})).filter(x=>/보수|초임|다운로드|엑셀|선택/.test(x.t)))).slice(-40));
+  console.log("ALIO dialog:",(await page.locator("body").innerText()).slice(-4500));
   const item=page.getByText("직원평균보수",{exact:true}).filter({visible:true}).last();
   await item.click({timeout:12000});
   const dl=page.waitForEvent("download",{timeout:15000});

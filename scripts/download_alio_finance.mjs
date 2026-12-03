@@ -8,47 +8,50 @@ const prior=previous.growth?.sources?.alio_financial_statements?.coverage||{};
 const registryCount=previous.monitoring?.registry_rows?.length||0;
 const directory="https://alio.go.kr/organ/organDisclosureList.do";
 async function scan(page,url){
- await page.goto(url,{waitUntil:"domcontentloaded",timeout:30000});
+ const response=await page.goto(url,{waitUntil:"domcontentloaded",timeout:30000});
+ if(!response?.ok())throw Error("directory HTTP "+response?.status());
+ await page.locator("body").waitFor({state:"attached",timeout:10000});
  await page.waitForTimeout(1200);
- return await page.evaluate(()=>{
-  const body=document.body.innerText;
-  const total=Number(body.match(/Total\s*([\d,]+)/i)?.[1]?.replaceAll(",","")||0);
-  const attrs=[];
-  for(const e of document.querySelectorAll("a,button,option,input,[onclick],[data-apba-id],[data-apbaid]")){
-   for(const key of ["href","onclick","value","data-apba-id","data-apbaid"]){
-    const v=e.getAttribute(key);if(v)attrs.push(v);
-   }
-  }
-  return {total,attrs};
- });
+ // Use independent browser primitives instead of a composite page.evaluate return value.
+ const body=await page.locator("body").innerText({timeout:10000});
+ const html=await page.content();
+ if(typeof body!=="string"||typeof html!=="string"||!html.length)throw Error("empty directory document");
+ const total=Number(body.match(/(?:Total|총)\s*([\d,]+)\s*(?:건|개)?/i)?.[1]?.replaceAll(",","")||0);
+ const attrs=[...html.matchAll(/\b(?:href|onclick|value|data-[\w-]+|id|name)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/gi)].map(m=>m[1]??m[2]??m[3]);
+ const codes=extractCodes(attrs);
+ console.log("ALIO DIRECTORY SCAN",url,"total",total,"codes",codes.length,"title",await page.title());
+ return {total,codes};
 }
 async function discover(){
  const p=await browser.newPage({locale:"ko-KR"});
  try{
-  const first=await scan(p,directory);
-  const expected=first.total||registryCount;
-  if(!Number.isInteger(expected)||expected<100||expected>1000)throw Error("missing official institution count");
-  if(registryCount&&registryCount!==expected)console.log("REGISTRY COUNT DIFF",registryCount,expected);
-  const codes=new Set(extractCodes(first.attrs));
-  console.log("ALIO DIRECTORY first",expected,codes.size);
-  // Official directory may expose all cards or paginate; stop on repeated pages.
-  let stalled=0;
-  for(let pageNo=2;codes.size<expected&&pageNo<=100&&stalled<2;pageNo++){
-   const next=await scan(p,directory+"?pageNo="+pageNo);
-   const before=codes.size;for(const code of extractCodes(next.attrs))codes.add(code);
-   stalled=codes.size===before?stalled+1:0;
+  const sources=[
+   "https://alio.go.kr/mobile/item/itemList.do",
+   "https://alio.go.kr/item/itemOrganList.do?apbaId=C0070",
+   directory
+  ];
+  // Cross-check with the latest downloaded official registry count rather than inferring it from codes.
+  if(!Number.isInteger(registryCount)||registryCount<100||registryCount>1000)throw Error("missing official registry count");
+  const candidates=[];
+  for(const url of sources){
+   try{
+    const first=await scan(p,url);
+    if(first.codes.length===registryCount)return checkCatalog(first.codes,registryCount);
+    const codes=new Set(first.codes);
+    if(url===directory&&first.total===registryCount&&codes.size<registryCount){
+     let stalled=0;
+     for(let pageNo=2;pageNo<=100&&codes.size<registryCount&&stalled<2;pageNo++){
+      const next=await scan(p,directory+"?pageNo="+pageNo);
+      const before=codes.size;for(const code of next.codes)codes.add(code);
+      stalled=codes.size===before?stalled+1:0;
+     }
+    }
+    if(codes.size===registryCount)return checkCatalog([...codes],registryCount);
+    candidates.push([...codes]);
+   }catch(e){console.log("ALIO DIRECTORY SOURCE FAILED",url,String(e).slice(0,200))}
   }
-  if(codes.size!==expected){
-   // Item disclosure pages expose institution selectors on some site versions.
-   for(const url of ["https://alio.go.kr/mobile/item/itemList.do","https://alio.go.kr/item/itemList.do"]){
-    const next=await scan(p,url);const candidate=extractCodes(next.attrs);
-    console.log("ALIO DIRECTORY alternate",url,candidate.length);
-    if(candidate.length===expected)return checkCatalog(candidate,expected);
-    if(candidate.length<expected)for(const code of candidate)codes.add(code);
-    if(codes.size===expected)break;
-   }
-  }
-  return checkCatalog([...codes],expected);
+  // Do not union different catalogs: extra historical IDs could hide missing active institutions.
+  throw Error("official catalog incomplete: "+candidates.map(c=>c.length).join(",")+"/"+registryCount);
  }finally{await p.close()}
 }
 const browser=await chromium.launch({headless:true,...(process.env.CHROME_BIN?{executablePath:process.env.CHROME_BIN}:{})});

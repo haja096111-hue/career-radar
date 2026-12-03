@@ -10,6 +10,8 @@ SEOUL="https://www.data.go.kr/data/15143306/fileData.do"
 DART="https://opendart.fss.or.kr/guide/detail.do?apiGrpCd=DS003&apiId=2019016"
 METRICS={"staff":"명","payroll_welfare_per_person":"원","payroll_welfare_total":"원","revenue":"원","public_income":"원","public_expense":"원","operating_profit":"원","net_income":"원","assets":"원","liabilities":"원","equity":"원","staff_yoy":"%","revenue_yoy":"%","operating_margin":"%","debt_equity":"%","tenure_years":"년"}
 SOURCES={"alio_pay","local_pay","seoul_finance","dart_finance","dart_staff"}
+METRICS.update({"regular_staff":"명","contract_staff":"명","regular_staff_yoy":"%","public_funding_receipts":"원","public_funding_outlays":"원","government_net_support":"원","public_funding_receipts_yoy":"%","welfare_total":"원","welfare_payroll":"원","welfare_nonpayroll":"원","welfare_childcare":"원","welfare_education":"원","welfare_health":"원","welfare_housing":"원","welfare_selective":"원","welfare_culture":"원","welfare_fund_balance":"원","parental_leave_users":"명","maternity_leave_users":"명","childcare_reduced_hours_users":"명","pregnancy_reduced_hours_users":"명","flexible_hours_users":"명","remote_work_users":"명","family_care_leave_users":"명","family_care_break_users":"명"})
+SOURCES.update({"alio_staff","alio_income","alio_welfare","alio_balance","alio_policy"})
 def num(x):
     if x is None or isinstance(x,bool):return None
     s=str(x).strip().replace(",","")
@@ -141,7 +143,7 @@ def calculations(rows):
                 if b is None or b["value"]<=0:return
                 v=(a["value"]/b["value"]-(1 if metric.endswith("_yoy") else 0))*100
                 out.append(row(a["source_id"],a["employer_key"],a["company"],y,metric,round(v,2),a["scope"],"actual",a["source_url"],a["observed_at"],a["source_ref"],a["region"],a["monitor_id"],[a["id"],b["id"]]))
-            if m in ("staff","revenue"):add(m+"_yoy",g.get((m,y-1)))
+            if m in ("staff","revenue","regular_staff","public_funding_receipts"):add(m+"_yoy",g.get((m,y-1)))
             if m=="operating_profit":add("operating_margin",g.get(("revenue",y)))
             if m=="liabilities":add("debt_equity",g.get(("equity",y)))
     return unique(out)
@@ -180,6 +182,9 @@ def refresh(d,old,now,seoul_path,key="",allowed=False):
                 states[id]["reprocessed_count"]=states[id].pop("fetched_count")
                 states[id]["fetched_count"]=0
     run(["seoul_finance"],lambda:seoul_rows(seoul_path,now))
+    from scripts.alio_growth import workbook_rows
+    for kind in ("staff","income","welfare","balance","policy"):
+        run(["alio_"+kind],lambda kind=kind:workbook_rows(kind,pathlib.Path("/tmp/alio-growth-"+kind+".xlsx"),now))
     dart_state=dict(states.get("dart_finance",{}))
     run(["dart_finance","dart_staff"],lambda:dart_batch(d,now,key,dart_state),bool(key and allowed),True)
     if states["dart_finance"]["status"]=="success":

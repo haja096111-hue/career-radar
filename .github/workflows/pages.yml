@@ -87,6 +87,9 @@ jobs:
       - name: Download official public finance CSV
         continue-on-error: true
         run: node scripts/download_growth.mjs
+      - name: Download ALIO workforce, welfare and income workbooks
+        continue-on-error: true
+        run: node scripts/probe_alio_growth.mjs
       - name: Collect growth and welfare evidence
         env:
           DART_API_KEY: ${{ secrets.DART_API_KEY }}

@@ -36,6 +36,8 @@ jobs:
           old=json.load(open('/tmp/previous-jobs.json'));new=json.load(open('data/jobs.json'))
           assert {k:v for k,v in new.items() if k!='growth'}=={k:v for k,v in old.items() if k!='growth'}
           assert new['growth']['records'], 'no official evidence'
+          for k in ('alio_staff','alio_income','alio_welfare','alio_balance'):
+              assert new['growth']['sources'][k]['status']=='success', (k,new['growth']['sources'][k])
           print('PRESERVED:',len(old['jobs']),len(old['monitoring']['employers']),len(old['compensation']['records']))
           print('SOURCE STATUS:',new['growth']['sources'])
           PY

@@ -16,4 +16,9 @@ class FinanceTest(unittest.TestCase):
             p=pathlib.Path(t)/"policy.xlsx";w=openpyxl.Workbook();s=w.active;s.title="1-2. 휴직급여지급현황";s.append(["(단위: 명, 천원)"]);s.append(["기관명","주무부처","상위기관","구분","항목","2025년"])
             for i in range(101):
                 s.append([str(i),"부처",None,"정규직","기관 고유지급금액",3]);s.append([str(i),"부처",None,"정규직","업무외 질병",2])
-            w.save(p);r=workbook_rows("policy",p,NOW);self.assertEqual(len(r),101);self.assertTrue(all(x["value"]==3000 and x["metric"]=="leave_policy_payment" for x in r))
+            s.append(["0","부처",None,"정규직","기관 고유지급금액",4])
+            s2=w.create_sheet("2-3. 퇴직금가산지급현황");s2.append(["(단위: 명, 천원)"]);s2.append(["기관명","주무부처","상위기관","구분","항목","2025년"]);s2.append(["기관","부처",None,"정규직","기관 고유지급금액",6])
+            w.save(p);r=workbook_rows("policy",p,NOW);self.assertEqual(len(r),101)
+            self.assertEqual(len([x for x in r if x["metric"]=="leave_policy_payment" and x["value"]==3000]),100)
+            self.assertEqual([x["value"] for x in r if x["metric"]=="retirement_policy_payment"],[6000])
+            self.assertFalse(any(x["company"]=="0" for x in r))

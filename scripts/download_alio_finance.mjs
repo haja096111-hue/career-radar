@@ -5,7 +5,9 @@ const browser=await chromium.launch({headless:true,...(process.env.CHROME_BIN?{e
 const entries=[];
 try{
  // Seed official report IDs observed in the public disclosure index. Names extracted from report, never guessed.
- for(const code of ["C0388","C0396","C0257","C0127","C0240","C0399","C0102","C0130","C0415","C1060"]){
+ const codes=["C0388","C0396","C0257","C0127","C0240","C0399","C0102","C0130","C0415","C1060"];
+ // Two workers only, bounded request rate.
+ await Promise.all([codes.slice(0,5),codes.slice(5)].map(async batch=>{for(const code of batch){
   for(const kind of ["balance","income"]){
    const url="https://alio.go.kr/item/itemReportTerm.do?apbaId="+code+"&reportFormRootNo="+(kind==="balance"?"3120":"3130");
    const p=await browser.newPage({locale:"ko-KR"});
@@ -40,7 +42,8 @@ try{
     console.log("FINANCE REPORT",code,kind,entries.filter(x=>x.code===code&&x.kind===kind).length);
    }catch(e){console.log("FINANCE REPORT FAILED",code,kind,String(e).slice(0,140))}finally{await p.close()}
   }
- }
+ }}));
+ entries.sort((a,b)=>a.code.localeCompare(b.code)||a.kind.localeCompare(b.kind));
  writeFileSync(path,JSON.stringify(entries));console.log("FINANCE TABLES",entries.length);
  if(!entries.length)process.exitCode=1;
 }finally{await browser.close()}

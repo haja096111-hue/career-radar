@@ -76,5 +76,21 @@ def workbook_rows(kind,path,now):
                     sc=scope+(" / "+sex if sex else "")
                     out.append(row("alio_"+kind,key,company,year,metric,round(n*multiplier,4),sc,basis,URL,now.isoformat(),s.title+" / "+label+(" / "+parent if parent else "")))
     finally:w.close()
+    if kind=="policy":
+        # Mixed-unit workbooks can repeat the same employment category and item
+        # for an institution/year without a differentiating column. Never sum,
+        # select the first/last value, or publish a conflicting amount.
+        groups={}
+        conflicts=set()
+        for r in out:
+            key=r["id"]
+            if key in groups and groups[key]["value"]!=r["value"]:
+                conflicts.add(key)
+            else:
+                groups[key]=r
+        out=[r for key,r in groups.items() if key not in conflicts]
+        print("ALIO POLICY QUALITY:", "accepted",len(out),"conflicting identities excluded",len(conflicts))
+        if not {"leave_policy_payment","retirement_policy_payment"}<={r["metric"] for r in out}:
+            raise ValueError("missing policy metric")
     if len(out)<100:raise ValueError("incomplete ALIO export")
     return unique(out)

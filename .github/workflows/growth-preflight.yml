@@ -43,6 +43,7 @@ jobs:
               assert new['growth']['sources'][k]['status']=='success', (k,new['growth']['sources'][k])
           assert {r['id'] for r in old['growth']['records']} <= {r['id'] for r in new['growth']['records']}
           print('PRESERVED:',len(old['jobs']),len(old['monitoring']['employers']),len(old['compensation']['records']))
+          print('GROWTH PRESERVED:',len(old['growth']['records']),len(new['growth']['records']))
           print('SOURCE STATUS:',new['growth']['sources'])
           PY
       - name: Stage and test

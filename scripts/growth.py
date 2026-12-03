@@ -169,7 +169,10 @@ def refresh(d,old,now,seoul_path,key="",allowed=False):
                 # Never erase a previously published record merely because it is absent in a new export.
                 kept={x["id"]:x for x in rows};kept.update({x["id"]:x for x in new})
                 rows=list(kept.values());s.update(status="success",last_success_at=now.isoformat(),fetched_count=len(new));s.pop("reason",None);s.pop("error_type",None)
-            except Exception as e:s.update(status="failed_retained",error_type=type(e).__name__)
+            except Exception as e:
+                s.update(status="failed_retained",error_type=type(e).__name__)
+                if ids[0].startswith("alio_") and isinstance(e,ValueError):
+                    print("ALIO PARSE ERROR:",ids[0],str(e)[:180])
         for id in ids:states[id]=dict(s)
     for id,upstream in (("alio_pay","alio"),("local_pay","local")):
         if d.get("compensation",{}).get("sources",{}).get(upstream,{}).get("status")!="success":

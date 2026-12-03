@@ -5,6 +5,9 @@ const path="/tmp/alio-finance.json", coveragePath="/tmp/alio-finance-coverage.js
 for(const p of [path,coveragePath])try{unlinkSync(p)}catch(e){if(e.code!=="ENOENT")throw e}
 const previous=JSON.parse(readFileSync("data/jobs.json","utf8"));
 const prior=previous.growth?.sources?.alio_financial_statements?.coverage||{};
+let archived={};
+try{archived=JSON.parse(readFileSync("data/alio-finance-catalog.json","utf8"))}catch(e){if(e.code!=="ENOENT")console.log("ALIO CATALOG ARCHIVE READ FAILED",String(e).slice(0,120))}
+
 const registryCount=previous.monitoring?.registry_rows?.length||0;
 const directory="https://alio.go.kr/organ/organDisclosureList.do";
 async function scan(page,url){
@@ -14,7 +17,7 @@ async function scan(page,url){
  await page.waitForTimeout(1200);
  // Use independent browser primitives instead of a composite page.evaluate return value.
  const body=await page.locator("body").innerText({timeout:10000});
- const html=await page.content();
+ const html=(await Promise.all(page.frames().map(frame=>frame.content().catch(()=>"")))).join("\n");
  if(typeof body!=="string"||typeof html!=="string"||!html.length)throw Error("empty directory document");
  const total=Number(body.match(/(?:Total|총)\s*([\d,]+)\s*(?:건|개)?/i)?.[1]?.replaceAll(",","")||0);
  const attrs=[...html.matchAll(/\b(?:href|onclick|value|data-[\w-]+|id|name)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/gi)].map(m=>m[1]??m[2]??m[3]);
@@ -27,6 +30,7 @@ async function discover(){
  try{
   const sources=[
    "https://alio.go.kr/item/itemOrganList.do?apbaId=C0070",
+   "https://alio.go.kr/item/itemOrganList.do?reportFormRootNo=B1010",
    "https://alio.go.kr/mobile/item/itemList.do",
    directory
   ];
@@ -52,12 +56,12 @@ async function discover(){
       stalled=codes.size===before?stalled+1:0;
      }
     }
-    if(codes.size===registryCount)return {codes:checkCatalog([...codes],registryCount),source:url};
+    if(codes.size===registryCount)return {codes:checkCatalog([...codes],registryCount),source:url,status:"fresh",verifiedAt:new Date().toISOString()};
     candidates.push([...codes]);
    }catch(e){console.log("ALIO DIRECTORY SOURCE FAILED",url,String(e).slice(0,200))}
   }
    }
-  const cached=verifiedCachedCatalog(prior,registryCount);
+  const cached=verifiedCachedCatalog(prior,registryCount)||verifiedCachedCatalog(archived,registryCount);
   if(cached){console.log("ALIO DIRECTORY CACHE RETAINED",cached.codes.length,cached.verifiedAt);return cached;}
   // Do not union different catalogs: extra historical IDs could hide missing active institutions.
   throw Error("official catalog incomplete: "+candidates.map(c=>c.length).join(",")+"/"+registryCount);
@@ -72,6 +76,7 @@ try{
  const codes=planBatch(catalog,prior.outcomes||{},limit);
  const outcomes={};
  console.log("ALIO FINANCE PLAN",catalog.length,codes.length,JSON.stringify(codes));
+ console.log("ALIO VERIFIED CATALOG",JSON.stringify({catalog_source:catalogSource,catalog_status:catalogStatus,catalog_verified_at:catalogVerifiedAt,catalog_total:catalog.length,catalog_codes:catalog}));
  // Two workers, sequential reports per institution, no concurrent duplicate requests.
  await Promise.all([codes.filter((_,i)=>i%2===0),codes.filter((_,i)=>i%2===1)].map(async batch=>{for(const code of batch){
   outcomes[code]={};

@@ -25,3 +25,9 @@ test("cached catalog must be previously verified, complete, recent and unchanged
  assert.equal(verifiedCachedCatalog({...p,catalog_verified_at:"2026-11-20T00:00:00Z"},100,now),null);
  assert.equal(verifiedCachedCatalog({...p,catalog_source:"https://example.com"},100,now),null);
 });
+
+test("official alternative item directory is an allowed cached source",()=>{
+ const codes=Array.from({length:100},(_,i)=>"C"+String(i+1).padStart(4,"0"));
+ const p={catalog_source:"https://alio.go.kr/item/itemOrganList.do?reportFormRootNo=B1010",catalog_total:100,catalog_codes:codes,catalog_verified_at:"2026-12-03T00:00:00Z"};
+ assert.equal(verifiedCachedCatalog(p,100,Date.parse("2026-12-04T00:00:00Z")).source,p.catalog_source);
+});

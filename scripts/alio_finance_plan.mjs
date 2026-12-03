@@ -18,7 +18,7 @@ export function planBatch(catalog,history,limit){
  return [...new Set(catalog)].sort((a,b)=>last(a).localeCompare(last(b))||a.localeCompare(b)).slice(0,limit);
 }
 
-const ALIO_CATALOG_SOURCES=new Set(["https://alio.go.kr/organ/organDisclosureList.do","https://alio.go.kr/mobile/item/itemList.do","https://alio.go.kr/item/itemOrganList.do?apbaId=C0070"]);
+const ALIO_CATALOG_SOURCES=new Set(["https://alio.go.kr/organ/organDisclosureList.do","https://alio.go.kr/mobile/item/itemList.do","https://alio.go.kr/item/itemOrganList.do?apbaId=C0070","https://alio.go.kr/item/itemOrganList.do?reportFormRootNo=B1010"]);
 export function verifiedCachedCatalog(prior,expected,now=Date.now()){
  try{
   if(!ALIO_CATALOG_SOURCES.has(prior.catalog_source)||prior.catalog_total!==expected||!Array.isArray(prior.catalog_codes))return null;

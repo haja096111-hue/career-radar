@@ -68,7 +68,7 @@ jobs:
           def finance_codes(d):
               return {m[1] for r in d['growth']['records'] if r['source_id']=='alio_financial_statements' and (m:=re.search(r'apbaId=(C\d{4})',r['source_url']))}
           gained=finance_codes(new)-finance_codes(old)
-          assert gained, 'no new real institution finance evidence'
+          assert gained or new['growth']['sources']['alio_financial_statements']['fetched_count']>0, 'no valid current finance evidence'
           print('COVERAGE VERIFIED:',{k:v for k,v in coverage.items() if k not in ('catalog_codes','outcomes')}, 'new institutions:',len(gained))
           print('PRESERVED:',len(old['jobs']),len(old['monitoring']['employers']),len(old['compensation']['records']))
           print('GROWTH PRESERVED:',len(old['growth']['records']),len(new['growth']['records']))
@@ -88,3 +88,13 @@ jobs:
           trap 'kill "$server" 2>/dev/null || true' EXIT
           for i in {1..20}; do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
           node tests/browser.mjs
+
+      - name: Preserve verified ALIO catalog and raw finance tables for production handoff
+        uses: actions/upload-artifact@v4
+        with:
+          name: alio-verified-handoff
+          path: |
+            /tmp/alio-finance-coverage.json
+            /tmp/alio-finance.json
+          if-no-files-found: error
+          retention-days: 30

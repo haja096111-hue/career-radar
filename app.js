@@ -266,6 +266,8 @@ function renderGrowth(){
  root.replaceChildren();for(const [k,v] of [["공식·계산 근거",rows.length],["출처별 기관 수",g.summary?.employers||0],["확보 지표",Object.keys(g.summary?.metrics||{}).length]]){const e=el("div",null,"metric");e.append(el("small",k),el("strong",v));root.append(e)}
  $("growthstate").replaceChildren();for(const [id,n] of Object.entries(growthSources)){const s=g.sources?.[id]||{};$("growthstate").append(el("p",n+" · "+({success:"수집 성공",skipped:"미연동",failed_retained:"실패 · 보존",upstream_retained:"기존 공식 자료 사용",upstream_reused:"공식 보수 자료 재가공"}[s.status]||"미실행")+" · "+(g.summary?.sources?.[id]||0)+"건 · 최근 성공 "+(s.last_success_at||"없음"),"muted"))}
  let a=rows.filter(r=>r.metric===metric&&r.basis===basis);
+ const coverage=g.sources?.alio_financial_statements?.coverage;
+ if(coverage){$("growthstate").append(el("p","ALIO 전체 기관 "+coverage.catalog_total+"개 · 양쪽 보고서 요청 "+coverage.attempted_count+"개 · 재무 데이터 확보 "+coverage.any_report_count+"개 · 재무상태표 "+coverage.balance_count+"개 · 손익계산서 "+coverage.income_count+"개 · 양쪽 확보 "+coverage.both_report_count+"개 · 최근 요청 오류 기관 "+coverage.request_error_count+"개","muted"));$("growthstate").append(el("p","수집 시도는 공시 데이터 확보와 다릅니다. 미확인·유효 연간 표 없음·요청 오류는 0원으로 처리하지 않습니다.","muted"))}
  growthOptions("growthsource",[...new Set(a.map(r=>r.source_id))].sort().map(x=>[x,growthSources[x]||x]));a=a.filter(r=>r.source_id===$("growthsource").value);
  growthOptions("growthscope",[...new Set(a.map(r=>r.scope))].sort().map(x=>[x,x]));a=a.filter(r=>r.scope===$("growthscope").value);
  growthOptions("growthyear",[...new Set(a.map(r=>r.year))].sort((a,b)=>b-a).map(y=>[String(y),y+"년"]));a=a.filter(r=>String(r.year)===$("growthyear").value&&(!q||[r.company,r.region].join(" ").toLowerCase().includes(q))).sort((a,b)=>b.value-a.value);

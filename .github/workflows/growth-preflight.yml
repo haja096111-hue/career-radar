@@ -1,7 +1,7 @@
 name: V2.0 growth preflight (no deployment)
 on:
   push:
-    branches: [v2.0-growth-welfare]
+    branches: [v2.0-growth-welfare, v2.0-finance-policy]
 permissions:
   contents: read
 jobs:
@@ -24,6 +24,13 @@ jobs:
         run: |
           node scripts/probe_alio_growth.mjs || true
           python3 scripts/inspect_alio_growth.py
+      - name: Inspect finance download endpoints and original files
+        continue-on-error: true
+        run: |
+          node scripts/probe_finance.mjs
+          for f in /tmp/finance-*.pdf; do
+            if [ -f "$f" ]; then file "$f"; pdftotext -layout -f 1 -l 3 "$f" - | head -100; fi
+          done
       - name: Download official public finance CSV
         continue-on-error: true
         run: node scripts/download_growth.mjs

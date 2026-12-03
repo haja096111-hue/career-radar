@@ -16,9 +16,9 @@ from urllib.parse import urlsplit
 from scripts.collect import KST, atomic_write
 
 SCHEMA_VERSION = "1.4"
-FIELDS = ("company", "title", "region", "start", "deadline", "deadline_time", "employment", "salary", "pay", "description", "url", "evidence")
+FIELDS = ("company", "title", "region", "start", "deadline", "deadline_time", "employment", "salary", "pay", "description", "url", "evidence", "institution_type", "ncs", "education", "career_type", "recruit_count", "qualifications", "preferred", "selection_steps", "registered_date", "application_url")
 SOURCES = {
-    "saramin": "사람인", "alio_jobs": "잡알리오", "work24": "고용24",
+    "saramin": "사람인", "alio_jobs": "잡알리오 API", "alio_csv": "잡알리오 공개 CSV", "cleaneye": "클린아이 잡플러스", "work24": "고용24",
     "jobkorea": "잡코리아", "incruit": "인크루트", "jasoseol": "자소설닷컴",
     "wanted": "원티드", "dart": "DART", "alio": "ALIO", "manual": "수동 등록",
 }

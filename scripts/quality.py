@@ -125,7 +125,7 @@ def audit(d,now,previous=None,checker=probe,check_links=True):
     groups=[]
     for identity,rows in direct.items():
         if len(rows)<2:continue
-        if any(not compatible(a,b) for a,b in itertools.combinations(rows,2)):continue
+        if any(j.get("source_collision") for j in rows) or any(not compatible(a,b) for a,b in itertools.combinations(rows,2)):continue
         if any(records[j["id"]]["duplicate_of"] for j in rows):continue
         ordered=sorted(rows,key=lambda j:(0 if j["collection_method"]=="api" else 1,len(records[j["id"]]["missing_fields"]),j["id"]))
         root=ordered[0]["id"];ids=[j["id"] for j in ordered]

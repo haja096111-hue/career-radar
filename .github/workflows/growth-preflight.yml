@@ -19,6 +19,11 @@ jobs:
           else
             npx playwright install --with-deps chromium
           fi
+      - name: Inspect additional ALIO official export formats (diagnostic only)
+        continue-on-error: true
+        run: |
+          node scripts/probe_alio_growth.mjs || true
+          python3 scripts/inspect_alio_growth.py
       - name: Download official public finance CSV
         continue-on-error: true
         run: node scripts/download_growth.mjs

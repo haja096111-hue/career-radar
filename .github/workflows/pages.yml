@@ -90,6 +90,9 @@ jobs:
       - name: Download ALIO workforce, welfare and income workbooks
         continue-on-error: true
         run: node scripts/probe_alio_growth.mjs
+      - name: Download ALIO annual statement tables
+        continue-on-error: true
+        run: node scripts/download_alio_finance.mjs
       - name: Collect growth and welfare evidence
         env:
           DART_API_KEY: ${{ secrets.DART_API_KEY }}

@@ -24,13 +24,9 @@ jobs:
         run: |
           node scripts/probe_alio_growth.mjs || true
           python3 scripts/inspect_alio_growth.py
-      - name: Inspect finance download endpoints and original files
+      - name: Download ALIO annual statement tables
         continue-on-error: true
-        run: |
-          node scripts/probe_finance.mjs
-          for f in /tmp/finance-*.pdf; do
-            if [ -f "$f" ]; then file "$f"; pdftotext -layout -f 1 -l 3 "$f" - | head -100; fi
-          done
+        run: node scripts/download_alio_finance.mjs
       - name: Download official public finance CSV
         continue-on-error: true
         run: node scripts/download_growth.mjs
@@ -43,8 +39,9 @@ jobs:
           old=json.load(open('/tmp/previous-jobs.json'));new=json.load(open('data/jobs.json'))
           assert {k:v for k,v in new.items() if k!='growth'}=={k:v for k,v in old.items() if k!='growth'}
           assert new['growth']['records'], 'no official evidence'
-          for k in ('alio_staff','alio_income','alio_welfare','alio_balance'):
+          for k in ('alio_staff','alio_income','alio_welfare','alio_balance','alio_policy','alio_financial_statements'):
               assert new['growth']['sources'][k]['status']=='success', (k,new['growth']['sources'][k])
+          assert {r['id'] for r in old['growth']['records']} <= {r['id'] for r in new['growth']['records']}
           print('PRESERVED:',len(old['jobs']),len(old['monitoring']['employers']),len(old['compensation']['records']))
           print('SOURCE STATUS:',new['growth']['sources'])
           PY

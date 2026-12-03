@@ -1,5 +1,5 @@
 """Strict ALIO export mappings based on the five observed official workbooks.
-Mixed-unit policy rows are not numerically interpreted.
+Mixed-unit policy rows are accepted only when the row explicitly identifies a monetary amount.
 """
 import re
 import openpyxl
@@ -30,13 +30,13 @@ def workbook_rows(kind,path,now):
             if kind=="welfare" and not ("예산상복리후생비" in name or "사내복지기금조성현황" in name):continue
             balance_map=next((m for k,m in BALANCE.items() if name.endswith(k)),None)
             if kind=="balance" and not balance_map:continue
-            if kind=="policy":continue
+            if kind=="policy" and not (name.endswith("휴직급여지급현황") or name.endswith("퇴직금가산지급현황")):continue
             if s.max_column==1:s.reset_dimensions()
             it=s.iter_rows(max_col=25,values_only=True)
             units=" ".join(str(x) for x in next(it))
             h={str(x).strip():i for i,x in enumerate(next(it)) if x is not None}
             if not {"기관명","주무부처","상위기관"}<=h.keys():raise ValueError("ALIO headers")
-            multiplier=1000000 if kind=="income" else 1000 if kind=="welfare" else 1
+            multiplier=1000000 if kind=="income" else 1000 if kind in ("welfare","policy") else 1
             if {1000000:"백만원",1000:"천원",1:"명"}[multiplier] not in units:raise ValueError("ALIO unit")
             years=[]
             for k,i in h.items():
@@ -62,6 +62,9 @@ def workbook_rows(kind,path,now):
                     else:
                         metric="welfare_fund_balance" if label=="당해연도말 기금잔액(E)" else None
                         scope="사내복지기금 총액"
+                elif kind=="policy":
+                    metric=("leave_policy_payment" if name.endswith("휴직급여지급현황") else "retirement_policy_payment") if label=="기관 고유지급금액" else None
+                    scope=get("구분")+" / 기관 고유지급금액 (기관 공시 총액)"
                 else:
                     metric=balance_map.get(label);scope="ALIO 제도 이용 인원"
                 if not metric:continue
@@ -73,9 +76,5 @@ def workbook_rows(kind,path,now):
                     sc=scope+(" / "+sex if sex else "")
                     out.append(row("alio_"+kind,key,company,year,metric,round(n*multiplier,4),sc,basis,URL,now.isoformat(),s.title+" / "+label+(" / "+parent if parent else "")))
     finally:w.close()
-    if kind=="policy":
-        # Both sheets report mixed persons/thousand-won units with no per-cell disambiguation.
-        # Keep the source explicitly unparsed instead of guessing or ranking policy existence.
-        raise ValueError("mixed-unit policy export: no safe per-cell unit")
     if len(out)<100:raise ValueError("incomplete ALIO export")
     return unique(out)

@@ -138,7 +138,7 @@ def migrate(current, previous, now):
         j["last_seen_at"]=j.get("last_seen_at") or before.get("last_seen_at")
         if not j["first_seen_date"] and j["last_seen_at"]:j["first_seen_date"]=j["last_seen_at"][:10]
         j["recorded_at"]=before.get("recorded_at") or now.isoformat()
-        if before:
+        if before and before.get("company_id"):
             a,b=fingerprint(before),fingerprint(j)
             delta={k:{"before":a[k],"after":b[k]} for k in FIELDS if a[k]!=b[k]}
             if delta:
@@ -147,7 +147,7 @@ def migrate(current, previous, now):
                 event["id"]=digest("change",json.dumps(event,ensure_ascii=False,sort_keys=True))
                 if event["id"] not in change_ids:changes.append(event);change_ids.add(event["id"])
         else:
-            event={"job_id":jid,"kind":"created","observed_at":j.get("last_seen_at") or now.isoformat(),"fields":{}}
+            event={"job_id":jid,"kind":"imported" if before else "created","observed_at":j.get("last_seen_at") or now.isoformat(),"fields":{}}
             event["id"]=digest("change",json.dumps(event,ensure_ascii=False,sort_keys=True))
             if event["id"] not in change_ids:changes.append(event);change_ids.add(event["id"])
         result.append(j)

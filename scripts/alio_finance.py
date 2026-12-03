@@ -51,7 +51,7 @@ def finance_coverage(manifest, previous, records):
     codes=manifest["catalog_codes"];batch=manifest["batch_codes"];updates=manifest["outcomes"]
     if len(codes)<100 or len(codes)>1000 or len(set(codes))!=len(codes) or any(not re.fullmatch(r"C\d{4}",c) for c in codes):
         raise ValueError("invalid coverage catalog")
-    if manifest["catalog_source"]!="https://alio.go.kr/organ/organDisclosureList.do":raise ValueError("invalid coverage source")
+    if manifest["catalog_source"] not in {"https://alio.go.kr/organ/organDisclosureList.do","https://alio.go.kr/mobile/item/itemList.do","https://alio.go.kr/item/itemOrganList.do?apbaId=C0070"}:raise ValueError("invalid coverage source")
     if not batch or len(batch)>80 or len(batch)!=len(set(batch)) or not set(batch)<=set(codes) or set(updates)!=set(batch):
         raise ValueError("invalid coverage batch")
     history={c:dict(v) for c,v in previous.get("outcomes",{}).items() if c in codes}

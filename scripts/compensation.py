@@ -53,6 +53,60 @@ def local_rows(path,now):
     if len(out)<100:raise ValueError("incomplete local data")
     return out
 
+
+def alio_rows(path,now):
+    import openpyxl
+    w=openpyxl.load_workbook(path,read_only=True,data_only=True)
+    out=[]
+    try:
+        for sheet in w:
+            title=re.sub(r"\s+","",sheet.title)
+            kind="entry" if "신입사원초임" in title else "average" if "직원평균보수" in title else None
+            if not kind:continue
+            # The official file incorrectly declares dimension A1:A1.
+            if sheet.max_column==1:sheet.reset_dimensions()
+            rows=sheet.iter_rows(max_col=18,values_only=True)
+            unit_line=next(rows)
+            if not any("천원" in str(x) for x in unit_line):raise ValueError("missing ALIO unit")
+            headers=next(rows);idx={str(v).strip():i for i,v in enumerate(headers) if v is not None}
+            if not {"기관명","기관유형","주무부처","항목"}<=idx.keys():raise ValueError("unexpected ALIO headers")
+            years={int(k[:4]):i for k,i in idx.items() if re.fullmatch(r"20\d\d년",k)}
+            if not years:raise ValueError("missing ALIO years")
+            values=defaultdict(dict)
+            for row in rows:
+                name=row[idx["기관명"]];item=row[idx["항목"]]
+                if not name or not item:continue
+                scope=str(row[idx["구분"]] or "") if "구분" in idx else "일반정규직 신입 기준"
+                if kind=="average" and re.sub(r"\s+","",scope)!="정규직(일반정규직)":continue
+                parent=str(row[idx["상위기관"]] or "") if "상위기관" in idx else ""
+                group=(str(name),scope,parent)
+                item=str(item).strip()
+                for y,i in years.items():
+                    n=number(row[i])
+                    if n is None:continue
+                    key=group+(y,)
+                    if item in values[key] and values[key][item]!=n:raise ValueError("conflicting ALIO item")
+                    values[key][item]=n
+            totals={"1인당평균보수액","평균보수액","1인당평균보수","평균보수","합계","신입사원초임","신입사원평균초임","신입사원초임합계","신입사원초임액","1인당평균임금"}
+            part_names={"기본급","고정수당","실적수당","급여성복리후생비","성과상여금","(경영평가성과급)","기타","성과급"}
+            for (name,scope,parent,y),items in values.items():
+                total=[n for k,n in items.items() if re.sub(r"\s+","",k) in totals]
+                if not total:continue
+                if len(set(total))>1:raise ValueError("ambiguous ALIO total")
+                n=total[0]
+                v=amount(n,"천원")
+                if v is None:continue
+                parts={k:round(n*1000) for k,n in items.items() if re.sub(r"\s+","",k) in part_names}
+                staff=next((n for k,n in items.items() if re.sub(r"\s+","",k) in ("상시종업원수","직원수","신입사원수")),None)
+                # The public statistics page reports completed-year results; the current-year column
+                # is not explicitly marked as budget in the workbook, so do not infer its basis.
+                basis="actual" if y<now.year else "unspecified"
+                r=record("alio",name,y,kind,v,now,scope=scope,basis=basis,components={"per_person_krw":parts},source_unit="천원",raw_value=n,staff=staff,source_ref=parent)
+                out.append(r)
+    finally:w.close()
+    if sum(r["kind"]=="entry" for r in out)<100 or sum(r["kind"]=="average" for r in out)<100:raise ValueError("incomplete ALIO salary data")
+    return out
+
 def fetch_dart(endpoint,key,**params):
     q=urllib.parse.urlencode({"crtfc_key":key,**params})
     with urllib.request.urlopen("https://opendart.fss.or.kr/api/"+endpoint+"?"+q,timeout=12) as f:
@@ -143,8 +197,12 @@ def link_records(records,d):
     for e in d.get("monitoring",{}).get("employers",[]):
         idx[legalkey(e["name"])].add(e["id"])
         for a in e.get("aliases",[]):idx[legalkey(a)].add(e["id"])
+    regions=defaultdict(set)
+    for r in records:
+        if r["source_id"]=="local":regions[legalkey(r["company"])].add(r["region"])
     for r in records:
         candidates=idx[legalkey(r["company"])]
+        if r["source_id"]=="local" and len(regions[legalkey(r["company"])])>1:candidates=set()
         r["monitor_id"]=next(iter(candidates)) if len(candidates)==1 else None
         r["match_status"]="unique_name_only" if r["monitor_id"] else "unmatched_or_ambiguous"
 

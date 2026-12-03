@@ -38,3 +38,14 @@ class FinanceTest(unittest.TestCase):
         self.assertEqual(len(coverage["outcomes"]),2)
         with self.assertRaises(ValueError):
             finance_coverage(dict(manifest,batch_codes=[codes[2]]),prior,[])
+
+    def test_cached_catalog_provenance(self):
+        from scripts.alio_finance import finance_coverage
+        codes=[f"C{i:04d}" for i in range(1,101)]
+        source="https://alio.go.kr/item/itemOrganList.do?apbaId=C0070"
+        outcome=dict(status="no_valid_table",tables=0,attempted_at=NOW.isoformat())
+        prior=dict(catalog_source=source,catalog_codes=codes,catalog_verified_at=NOW.isoformat())
+        manifest=dict(prior,catalog_status="cached",batch_codes=[codes[0]],outcomes={codes[0]:{"balance":outcome,"income":outcome}})
+        self.assertEqual(finance_coverage(manifest,prior,[])["catalog_status"],"cached")
+        with self.assertRaises(ValueError):
+            finance_coverage(dict(manifest,catalog_verified_at="2026-01-01"),prior,[])

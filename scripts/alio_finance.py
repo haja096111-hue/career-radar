@@ -51,7 +51,13 @@ def finance_coverage(manifest, previous, records):
     codes=manifest["catalog_codes"];batch=manifest["batch_codes"];updates=manifest["outcomes"]
     if len(codes)<100 or len(codes)>1000 or len(set(codes))!=len(codes) or any(not re.fullmatch(r"C\d{4}",c) for c in codes):
         raise ValueError("invalid coverage catalog")
-    if manifest["catalog_source"] not in {"https://alio.go.kr/organ/organDisclosureList.do","https://alio.go.kr/mobile/item/itemList.do","https://alio.go.kr/item/itemOrganList.do?apbaId=C0070"}:raise ValueError("invalid coverage source")
+    if manifest["catalog_source"] not in {"https://alio.go.kr/organ/organDisclosureList.do","https://alio.go.kr/mobile/item/itemList.do","https://alio.go.kr/item/itemOrganList.do?apbaId=C0070","https://alio.go.kr/item/itemOrganList.do?reportFormRootNo=B1010"}:raise ValueError("invalid coverage source")
+    catalog_status=manifest.get("catalog_status","fresh")
+    verified_at=manifest.get("catalog_verified_at")
+    if catalog_status not in ("fresh","cached"):raise ValueError("invalid catalog status")
+    if catalog_status=="cached":
+        if not verified_at or verified_at!=previous.get("catalog_verified_at") or sorted(codes)!=sorted(previous.get("catalog_codes",[])) or manifest["catalog_source"]!=previous.get("catalog_source"):
+            raise ValueError("unverified cached catalog")
     if not batch or len(batch)>80 or len(batch)!=len(set(batch)) or not set(batch)<=set(codes) or set(updates)!=set(batch):
         raise ValueError("invalid coverage batch")
     history={c:dict(v) for c,v in previous.get("outcomes",{}).items() if c in codes}
@@ -68,7 +74,7 @@ def finance_coverage(manifest, previous, records):
                 raise ValueError("invalid report outcome")
             if (item["status"]=="table_found")!=(item["tables"]>0):raise ValueError("inconsistent table count")
         history[c]=updates[c]
-    return dict(catalog_source=manifest["catalog_source"],catalog_total=len(codes),catalog_codes=sorted(codes),
+    return dict(catalog_source=manifest["catalog_source"],catalog_status=catalog_status,catalog_verified_at=verified_at,catalog_total=len(codes),catalog_codes=sorted(codes),
         batch_attempted=len(batch),attempted_count=sum(set(history.get(c,{}))=={"balance","income"} for c in codes),
         any_report_count=len(valid),both_report_count=sum(v=={"balance","income"} for v in valid.values()),
         balance_count=sum("balance" in v for v in valid.values()),income_count=sum("income" in v for v in valid.values()),

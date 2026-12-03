@@ -1,5 +1,5 @@
 """Conservative quality audit. Keep every source ID and raw value; never infer a new deadline."""
-import argparse, datetime as dt, itertools, json, pathlib, re, urllib.parse, urllib.request, urllib.error
+import argparse, datetime as dt, http.client, itertools, json, pathlib, re, urllib.parse, urllib.request, urllib.error
 from collections import defaultdict, Counter
 from concurrent.futures import ThreadPoolExecutor
 from scripts.collect import KST, atomic_write
@@ -78,7 +78,7 @@ def probe(url):
     try:
         with urllib.request.build_opener(NoRedirect()).open(req,timeout=5) as r:code=r.status
     except urllib.error.HTTPError as e:code=e.code
-    except (OSError,ValueError):return {"status":"network_error","http":None}
+    except (OSError,ValueError,http.client.HTTPException):return {"status":"network_error","http":None}
     if 200<=code<300:s="reachable"
     elif 300<=code<400:s="redirect"
     elif code in (401,403,405,429):s="access_limited"

@@ -37,6 +37,7 @@ def normalize(r,now,kind):
     end=date(val(r,"pbancEndYmd","마감일","접수마감일","채용마감일","공고종료일","접수 종료일","공고 종료일"))
     registered=date(val(r,"등록일","공고일","등록일자"))
     if start and end and start>end:raise ValueError("reversed dates")
+    if registered and end and registered>end:raise ValueError("registration after deadline")
     sn=val(r,"recrutPblntSn","채용공시일련번호","채용공고일련번호")
     if api and not sn:raise ValueError("missing API id")
     if sn and not re.fullmatch(r"[0-9]+",sn):raise ValueError("bad source id")
@@ -115,7 +116,18 @@ def csv_jobs(path,now):
     for row in rows:
         row={str(k).strip():v for k,v in row.items() if k is not None}
         j=normalize(row,now,CSV_SOURCE)
-        jobs[j["id"]]=j
+        jid=j["id"]
+        if jid not in jobs:
+            jobs[jid]=j
+            continue
+        # The export has no source listing ID. Keep conflicting variants instead of last-row-wins.
+        fields=("deadline","start","source_status","region","employment","education","recruit_count")
+        signature=lambda row:tuple(str(row.get(k) or "") for k in fields)
+        if signature(j)==signature(jobs[jid]):continue
+        variant=jid+":variant:"+hashlib.sha256(json.dumps(signature(j),ensure_ascii=False).encode()).hexdigest()[:16]
+        jobs[jid]["source_collision"]=True
+        j["id"]=variant;j["source_collision"]=True
+        jobs[variant]=j
     return list(jobs.values()),len(rows)
 
 def apply(d,sid,now,loader,enabled=True):

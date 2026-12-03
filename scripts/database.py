@@ -71,7 +71,6 @@ def validate_job(j):
     start,end=date_value(j.get("start")),date_value(j.get("deadline"))
     date_value(j.get("verified_at"))
     registered=date_value(j.get("registered_date"))
-    if registered and end and registered>end:raise ValueError("registration after deadline")
     if start and end and start>end:raise ValueError("reversed dates")
     if j.get("deadline_time"):
         if not end or not re.fullmatch(r"(?:[01]\d|2[0-3]):[0-5]\d",j["deadline_time"]):

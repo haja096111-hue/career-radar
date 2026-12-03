@@ -1,0 +1,57 @@
+name: V2.0 growth preflight (no deployment)
+on:
+  push:
+    branches: [v2.0-growth-welfare]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install openpyxl==3.1.5
+      - run: python3 -m unittest discover -s tests -p 'test_*.py' -v
+      - run: |
+          npm install --no-save --package-lock=false playwright@1.56.1
+          if command -v google-chrome >/dev/null; then
+            echo "CHROME_BIN=$(command -v google-chrome)" >> "$GITHUB_ENV"
+          else
+            npx playwright install --with-deps chromium
+          fi
+      - name: Inspect additional ALIO official export formats (diagnostic only)
+        continue-on-error: true
+        run: |
+          node scripts/probe_alio_growth.mjs || true
+          python3 scripts/inspect_alio_growth.py
+      - name: Download official public finance CSV
+        continue-on-error: true
+        run: node scripts/download_growth.mjs
+      - name: Generate growth evidence without mutating repository
+        run: |
+          cp data/jobs.json /tmp/previous-jobs.json
+          python3 -m scripts.growth --previous /tmp/previous-jobs.json
+          python3 - <<'PY'
+          import json
+          old=json.load(open('/tmp/previous-jobs.json'));new=json.load(open('data/jobs.json'))
+          assert {k:v for k,v in new.items() if k!='growth'}=={k:v for k,v in old.items() if k!='growth'}
+          assert new['growth']['records'], 'no official evidence'
+          for k in ('alio_staff','alio_income','alio_welfare','alio_balance'):
+              assert new['growth']['sources'][k]['status']=='success', (k,new['growth']['sources'][k])
+          print('PRESERVED:',len(old['jobs']),len(old['monitoring']['employers']),len(old['compensation']['records']))
+          print('SOURCE STATUS:',new['growth']['sources'])
+          PY
+      - name: Stage and test
+        run: |
+          node --check app.js
+          mkdir -p public/data
+          cp index.html app.js public/
+          cp data/jobs.json public/data/
+          python3 -m scripts.database --data public/data/jobs.json --validate-only --sqlite public/data/recruitment.sqlite
+          python3 -m scripts.compensation --data public/data/jobs.json --validate-only --sqlite public/data/compensation.sqlite
+          python3 -m scripts.growth --data public/data/jobs.json --validate-only --sqlite public/data/growth.sqlite
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory public > /tmp/career-radar-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
+          node tests/browser.mjs

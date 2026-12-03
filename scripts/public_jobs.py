@@ -63,7 +63,7 @@ def normalize(r,now,kind):
             "recruit_count":count,"qualifications":qual,"preferred":pref,"selection_steps":steps,
             "application_url":raw_url,"region":val(r,"workRgnNmLst","근무지","근무지역"),
             "employment":" · ".join(x for x in (hire,career) if x),"start":start,"deadline":end,
-            "registered_date":registered,"pay":None,"salary":"연봉 미확인",
+            "registered_date":registered,"source_status":val(r,"상태","공고상태","ongoingYn"),"pay":None,"salary":"연봉 미확인",
             "description":ncs,"verified_at":now.date().isoformat(),"last_seen_at":now.isoformat()}
 
 def unpack(d):
@@ -123,7 +123,7 @@ def apply(d,sid,now,loader,enabled=True):
     info["configuration"]="설정 확인" if enabled else "인증키 미설정"
     info["configuration_checked_at"]=now.isoformat()
     info["last_attempt_at"]=st["attempted_at"]=now.isoformat()
-    info["job_count"]=sum(j.get("source_id")==sid for j in d["jobs"])
+    info["job_count"]=sum(j.get("source_id")==sid and j.get("collection_method") in ("api","feed") for j in d["jobs"])
     if not enabled:
         info.update(status="건너뜀: 인증키 미설정",fetched_count=None)
         info.pop("error_type",None)
@@ -139,7 +139,7 @@ def apply(d,sid,now,loader,enabled=True):
     d["jobs"]=list(merged.values())
     d["updated_at"]=now.isoformat()
     info.update(status="수집 성공 (공개 자료)",last_success_at=now.isoformat(),fetched_count=len(jobs),
-                source_reported_total=total,job_count=sum(j.get("source_id")==sid for j in d["jobs"]))
+                source_reported_total=total,job_count=sum(j.get("source_id")==sid and j.get("collection_method") in ("api","feed") for j in d["jobs"]))
     info.pop("error_type",None)
 
 def main():

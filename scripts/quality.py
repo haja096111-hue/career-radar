@@ -49,7 +49,7 @@ def status(j,now):
     if end==today and j.get("deadline_time"):
         t=dt.datetime.combine(end,dt.time.fromisoformat(j["deadline_time"]),KST)
         if now>=t:return "closed_by_time",flags
-    if "source_date_conflict" in flags:return "conflict",flags
+    if "source_date_conflict" in flags or j.get("source_collision"):return "conflict",flags
     if raw in CLOSED:return "closed_by_source",flags
     if start and start>today:return "scheduled",flags
     confirmed=date_value(j.get("last_confirmed_date") or j.get("verified_at"))
@@ -87,7 +87,7 @@ def probe(url):
     return {"status":s,"http":code}
 
 def compatible(a,b):
-    return all(not known(a.get(k)) or not known(b.get(k)) or norm(str(a[k]))==norm(str(b[k])) for k in ("start","deadline","deadline_time","region","employment","pay")) and not (re.sub(r"\s+","",str(a.get("source_status") or "")) in OPEN and re.sub(r"\s+","",str(b.get("source_status") or "")) in CLOSED or re.sub(r"\s+","",str(b.get("source_status") or "")) in OPEN and re.sub(r"\s+","",str(a.get("source_status") or "")) in CLOSED)
+    return all(not known(a.get(k)) or not known(b.get(k)) or norm(str(a[k]))==norm(str(b[k])) for k in ("registered_date","start","deadline","deadline_time","region","employment","pay")) and not (re.sub(r"\s+","",str(a.get("source_status") or "")) in OPEN and re.sub(r"\s+","",str(b.get("source_status") or "")) in CLOSED or re.sub(r"\s+","",str(b.get("source_status") or "")) in OPEN and re.sub(r"\s+","",str(a.get("source_status") or "")) in CLOSED)
 
 def audit(d,now,previous=None,checker=probe,check_links=True):
     validate(d)

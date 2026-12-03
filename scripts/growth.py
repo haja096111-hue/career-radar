@@ -199,7 +199,21 @@ def refresh(d,old,now,seoul_path,key="",allowed=False):
     if states["dart_finance"]["status"]=="success":
         for id in ("dart_finance","dart_staff"):states[id].update({k:v for k,v in dart_state.items() if k in ("cursor","requested_companies","eligible_companies")})
     rows=sorted(unique(rows+calculations(rows)),key=lambda x:x["id"]);validate(rows)
-    return {"version":"1.0","generated_at":now.isoformat(),"records":rows,"sources":states,"summary":summarize(rows)}
+    coverage=dict(prev.get("finance_coverage",{}))
+    try:
+        incoming=json.loads(pathlib.Path("/tmp/alio-finance-coverage.json").read_text())
+        if not isinstance(incoming["codes"],list) or any(not re.fullmatch(r"C\d{4}",x) for x in incoming["codes"]):raise ValueError("invalid directory codes")
+        coverage.update(incoming)
+    except (OSError,ValueError,KeyError,TypeError):pass
+    from urllib.parse import parse_qs,urlparse
+    by_kind=defaultdict(set)
+    for r in rows:
+        if r["source_id"]=="alio_financial_statements":
+            q=parse_qs(urlparse(r["source_url"]).query)
+            if q.get("apbaId") and q.get("reportFormRootNo"):by_kind[q["apbaId"][0]].add(q["reportFormRootNo"][0])
+    coverage.update(collected_codes=sorted(by_kind),both_statements_codes=sorted(k for k,v in by_kind.items() if {"3120","3130"}<=v))
+    print("FINANCE COVERAGE:",json.dumps({k:v for k,v in coverage.items() if k not in ("codes","collected_codes","both_statements_codes")},ensure_ascii=False),"collected",len(by_kind),"both",len(coverage["both_statements_codes"]))
+    return {"version":"1.0","generated_at":now.isoformat(),"records":rows,"sources":states,"summary":summarize(rows),"finance_coverage":coverage}
 
 def sqlite_build(g,path):
     validate(g["records"]);p=pathlib.Path(path);tmp=p.with_suffix(".tmp");tmp.unlink(missing_ok=True)

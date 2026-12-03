@@ -1,13 +1,13 @@
 name: V2.0 growth preflight (no deployment)
 on:
   push:
-    branches: [v2.0-growth-welfare, v2.0-finance-policy]
+    branches: [v2.0-growth-welfare, v2.0-finance-policy, v2.1-company-strategy]
 permissions:
   contents: read
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - run: pip install openpyxl==3.1.5
@@ -44,6 +44,7 @@ jobs:
           assert {r['id'] for r in old['growth']['records']} <= {r['id'] for r in new['growth']['records']}
           print('PRESERVED:',len(old['jobs']),len(old['monitoring']['employers']),len(old['compensation']['records']))
           print('GROWTH PRESERVED:',len(old['growth']['records']),len(new['growth']['records']))
+          assert new['growth']['finance_coverage']['attempted_codes']
           print('SOURCE STATUS:',new['growth']['sources'])
           PY
       - name: Stage and test

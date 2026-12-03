@@ -1,13 +1,45 @@
 import {chromium} from "playwright";
-import {writeFileSync,unlinkSync} from "node:fs";
+import {writeFileSync,unlinkSync,readFileSync} from "node:fs";
 const path="/tmp/alio-finance.json";try{unlinkSync(path)}catch(e){if(e.code!=="ENOENT")throw e}
 const browser=await chromium.launch({headless:true,...(process.env.CHROME_BIN?{executablePath:process.env.CHROME_BIN}:{})});
 const entries=[];
+const snapshot=JSON.parse(readFileSync("data/jobs.json","utf8"));
+const seed=["C0388","C0396","C0257","C0127","C0240","C0399","C0102","C0130","C0415","C1060","C0407","C0010","C0441","C1033","C0857","C0454","C0112"];
+const listUrl="https://alio.go.kr/item/itemList.do";
+const found=new Set();let discovery="failed";
+const discover=await browser.newPage({locale:"ko-KR"});
+try{
+ for(const url of [listUrl,"https://alio.go.kr/mobile/item/itemList.do","https://alio.go.kr/organ/organDisclosureDtl.do?apbaId=C0388"]){
+  try{
+   await discover.goto(url,{waitUntil:"domcontentloaded",timeout:25000});
+   await discover.waitForTimeout(700);
+   const vals=await discover.evaluate(()=>[...document.querySelectorAll("option,a,button,input,[onclick]")].flatMap(e=>{
+    const raw=[e.value,e.getAttribute("href"),e.getAttribute("onclick")].filter(Boolean).join(" ");
+    return [...raw.matchAll(/(?:^|[^A-Z0-9])(C\d{4})(?!\d)/g)].map(x=>x[1]);
+   }));
+   vals.forEach(x=>found.add(x));
+   console.log("FINANCE DIRECTORY",url,vals.length,found.size);
+   if(found.size>=250)break;
+  }catch(e){console.log("FINANCE DIRECTORY FAILED",String(e).slice(0,160))}
+ }
+ if(found.size>=250)discovery="official_directory";
+ else if(found.size>0)discovery="partial_directory";
+}finally{await discover.close()}
+const previous=snapshot.growth?.finance_coverage||{};
+const candidates=[...new Set([...found,...(previous.codes||[]),...seed])].sort();
+const done=new Set((snapshot.growth?.records||[]).filter(x=>x.source_id==="alio_financial_statements").flatMap(x=>x.source_url.match(/apbaId=(C\d{4})/)?.slice(1)||[]));
+const cursor=Number(previous.cursor)||0;
+const rotation=[...candidates.slice(cursor%candidates.length),...candidates.slice(0,cursor%candidates.length)];
+const batch=[...rotation.filter(x=>!done.has(x)),...rotation.filter(x=>done.has(x))].slice(0,24);
+const coverage={directory_url:listUrl,discovery,codes:candidates,attempted_codes:batch,cursor:(cursor+batch.length)%candidates.length,registry_count:snapshot.monitoring?.registry_rows?.length||0};
+writeFileSync("/tmp/alio-finance-coverage.json",JSON.stringify(coverage));
+console.log("FINANCE COVERAGE PLAN",JSON.stringify({...coverage,codes:undefined}));
+
 try{
  // Seed official report IDs observed in the public disclosure index. Names extracted from report, never guessed.
- const codes=["C0388","C0396","C0257","C0127","C0240","C0399","C0102","C0130","C0415","C1060"];
+ const codes=batch;
  // Two workers only, bounded request rate.
- await Promise.all([codes.slice(0,5),codes.slice(5)].map(async batch=>{for(const code of batch){
+ await Promise.all([codes.filter((_,i)=>i%2===0),codes.filter((_,i)=>i%2===1)].map(async batch=>{for(const code of batch){
   for(const kind of ["balance","income"]){
    const url="https://alio.go.kr/item/itemReportTerm.do?apbaId="+code+"&reportFormRootNo="+(kind==="balance"?"3120":"3130");
    const p=await browser.newPage({locale:"ko-KR"});

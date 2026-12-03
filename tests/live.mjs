@@ -8,7 +8,7 @@ try{
  const p=await browser.newPage(),errors=[];p.on("pageerror",e=>errors.push(String(e)));
  await p.goto(url+"?release="+Date.now(),{waitUntil:"domcontentloaded"});
  await p.waitForFunction(()=>document.querySelector("#healthmetrics")?.children.length===4);
- assert.match(await p.locator("header").innerText(),/V2\.0/);
+ assert.match(await p.locator("header").innerText(),/V2\.1/);
  const r=await p.request.get(url+"data/jobs.json?release="+Date.now());assert.ok(r.ok());
  const actual=await r.json();assert.deepEqual(actual,expected);
  await p.locator('nav [data-tab="health"]').click();
@@ -32,6 +32,9 @@ try{
  await p.locator('nav [data-tab="growth"]').click();
  assert.equal(await p.locator("#growthmetrics .metric strong").first().innerText(),String(expected.growth.records.length));
  const growth=await p.request.get(url+"data/growth.sqlite?release="+Date.now());assert.ok(growth.ok());assert.deepEqual(await growth.body(),readFileSync("public/data/growth.sqlite"));
+ await p.locator('nav [data-tab="strategy"]').click();
+ assert.match(await p.locator("#strategystatus").innerText(),/기업/);
+ assert.equal(await p.locator("#strategycards table").count(),1);
  assert.deepEqual(errors,[]);
- console.log("LIVE PASS: deployed V2.0, matching public snapshot, working UI and health dashboard");
+ console.log("LIVE PASS: deployed V2.1, matching public snapshot, working UI and health dashboard");
 }finally{await browser.close()}

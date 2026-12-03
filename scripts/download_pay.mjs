@@ -14,11 +14,15 @@ async function download(kind,url,path){
   await view.waitForLoadState("domcontentloaded").catch(()=>{});
   console.log("ALIO download view:",(await view.locator("body").innerText()).slice(-3000));
   const item=view.getByText(/^직원\s*평균\s*보수$/).filter({visible:true}).last();
-  const dl=view.waitForEvent("download",{timeout:30000});
-  await item.click({timeout:12000});
-  const first=await Promise.race([dl.then(d=>({d})).catch(()=>({})),new Promise(r=>setTimeout(()=>r({}),3000))]);
-  if(first.d)await first.d.saveAs(path);
-  else{const btn=view.getByText(/^(다운로드|엑셀 다운로드|확인)$/).filter({visible:true}).last();await btn.click({timeout:10000});await (await dl).saveAs(path)}
+  let button=null;
+  for(let i=1;i<=4;i++){
+   const parent=item.locator("xpath="+"../".repeat(i).replace(/\/$/,""));
+   const hits=parent.getByText("엑셀 다운로드",{exact:true});
+   if(await hits.count()===1){button=hits;break}
+  }
+  if(!button)throw Error("cannot uniquely locate salary download button");
+  const [d]=await Promise.all([view.waitForEvent("download",{timeout:35000}),button.click({timeout:12000})]);await d.saveAs(path);
+  console.log("ALIO filename: "+d.suggestedFilename());
   if(popup)await popup.close();
  }else{
   const btn=page.getByText("다운로드",{exact:true}).filter({visible:true}).first();

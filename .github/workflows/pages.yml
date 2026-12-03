@@ -70,6 +70,8 @@ jobs:
           node scripts/download_employers.mjs
       - name: Build and verify employer monitoring directory
         run: python3 -m scripts.monitor
+      - name: Audit data quality and bounded live link checks
+        run: python3 -m scripts.quality --previous /tmp/previous-jobs.json
       - name: Persist normalized public snapshot
         run: |
           git config user.name "github-actions[bot]"
@@ -117,6 +119,7 @@ jobs:
           cp index.html app.js public/
           cp data/jobs.json public/data/
           python3 -m scripts.database --data public/data/jobs.json --validate-only --sqlite public/data/recruitment.sqlite
+          python3 -c 'import json; from scripts.quality import verify; verify(json.load(open("public/data/jobs.json")))'
       - name: Install browser test dependency
         run: |
           npm install --no-save --package-lock=false playwright@1.56.1

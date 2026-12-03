@@ -32,9 +32,12 @@ try{
  await p.locator('nav [data-tab="growth"]').click();
  assert.equal(await p.locator("#growthmetrics .metric strong").first().innerText(),String(expected.growth.records.length));
  const growth=await p.request.get(url+"data/growth.sqlite?release="+Date.now());assert.ok(growth.ok());assert.deepEqual(await growth.body(),readFileSync("public/data/growth.sqlite"));
+ const coverage=expected.growth.sources?.alio_financial_statements?.coverage;
+ if(coverage)assert.match(await p.locator("#growthstate").innerText(),new RegExp("ALIO 전체 기관 "+coverage.catalog_total+"개"));
  await p.locator('nav [data-tab="strategy"]').click();
  assert.match(await p.locator("#strategystatus").innerText(),/기업/);
  assert.equal(await p.locator("#strategycards table").count(),1);
+ if(coverage)assert.match(await p.locator("#strategycoverage").innerText(),new RegExp("발견 기관코드 "+coverage.catalog_total));
  assert.deepEqual(errors,[]);
  console.log("LIVE PASS: deployed V2.1, matching public snapshot, working UI and health dashboard");
 }finally{await browser.close()}

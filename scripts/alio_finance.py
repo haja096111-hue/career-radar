@@ -35,7 +35,42 @@ def parse_table(entry,now):
 def finance_rows(path,now):
     entries=json.loads(path.read_text(encoding="utf-8"))
     out=[]
-    for entry in entries:out.extend(parse_table(entry,now))
+    # Conflicting disclosures within one institution/report must not erase all other institutions.
+    groups={}
+    for entry in entries:
+        groups.setdefault((entry["code"],entry["kind"]),[]).append(entry)
+    for identity,group in groups.items():
+        try:out.extend(unique([r for entry in group for r in parse_table(entry,now)]))
+        except (ValueError,KeyError,TypeError) as e:print("ALIO FINANCE REJECTED",identity,str(e)[:120])
     out=unique(out)
-    if not {"assets","liabilities","equity","public_statement_revenue","operating_profit","net_income"}<={r["metric"] for r in out}:raise ValueError("incomplete annual statements")
+    if not out:raise ValueError("no valid annual statement records")
     return out
+
+def finance_coverage(manifest, previous, records):
+    """Separate actual parsed records from attempts, empty reports and request errors."""
+    codes=manifest["catalog_codes"];batch=manifest["batch_codes"];updates=manifest["outcomes"]
+    if len(codes)<100 or len(codes)>1000 or len(set(codes))!=len(codes) or any(not re.fullmatch(r"C\d{4}",c) for c in codes):
+        raise ValueError("invalid coverage catalog")
+    if manifest["catalog_source"]!="https://alio.go.kr/organ/organDisclosureList.do":raise ValueError("invalid coverage source")
+    if not batch or len(batch)>80 or len(batch)!=len(set(batch)) or not set(batch)<=set(codes) or set(updates)!=set(batch):
+        raise ValueError("invalid coverage batch")
+    history={c:dict(v) for c,v in previous.get("outcomes",{}).items() if c in codes}
+    valid={}
+    for r in records:
+        if r["source_id"]!="alio_financial_statements" or r["derived_from"]:continue
+        m=re.fullmatch(r"https://alio\.go\.kr/item/itemReportTerm\.do\?apbaId=(C\d{4})&reportFormRootNo=(3120|3130)",r["source_url"])
+        if m and m[1] in codes:
+            valid.setdefault(m[1],set()).add("balance" if m[2]=="3120" else "income")
+    for c in batch:
+        if set(updates[c])!={"balance","income"}:raise ValueError("incomplete report attempts")
+        for k,item in updates[c].items():
+            if item["status"] not in ("table_found","no_valid_table","request_error") or type(item["tables"]) is not int or item["tables"]<0 or not item["attempted_at"]:
+                raise ValueError("invalid report outcome")
+            if (item["status"]=="table_found")!=(item["tables"]>0):raise ValueError("inconsistent table count")
+        history[c]=updates[c]
+    return dict(catalog_source=manifest["catalog_source"],catalog_total=len(codes),catalog_codes=sorted(codes),
+        batch_attempted=len(batch),attempted_count=sum(set(history.get(c,{}))=={"balance","income"} for c in codes),
+        any_report_count=len(valid),both_report_count=sum(v=={"balance","income"} for v in valid.values()),
+        balance_count=sum("balance" in v for v in valid.values()),income_count=sum("income" in v for v in valid.values()),
+        request_error_count=sum(any(x.get("status")=="request_error" for x in v.values()) for v in history.values()),
+        outcomes=history)

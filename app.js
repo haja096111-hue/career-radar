@@ -266,6 +266,8 @@ function renderGrowth(){
  root.replaceChildren();for(const [k,v] of [["공식·계산 근거",rows.length],["출처별 기관 수",g.summary?.employers||0],["확보 지표",Object.keys(g.summary?.metrics||{}).length]]){const e=el("div",null,"metric");e.append(el("small",k),el("strong",v));root.append(e)}
  $("growthstate").replaceChildren();for(const [id,n] of Object.entries(growthSources)){const s=g.sources?.[id]||{};$("growthstate").append(el("p",n+" · "+({success:"수집 성공",skipped:"미연동",failed_retained:"실패 · 보존",upstream_retained:"기존 공식 자료 사용",upstream_reused:"공식 보수 자료 재가공"}[s.status]||"미실행")+" · "+(g.summary?.sources?.[id]||0)+"건 · 최근 성공 "+(s.last_success_at||"없음"),"muted"))}
  let a=rows.filter(r=>r.metric===metric&&r.basis===basis);
+ const coverage=g.sources?.alio_financial_statements?.coverage;
+ if(coverage) $("growthstate").append(el("p","ALIO 전체 기관 "+coverage.catalog_total+"개 · 양쪽 보고서 요청 "+coverage.attempted_count+"개 · 재무 데이터 확보 "+coverage.any_report_count+"개 · 양쪽 확보 "+coverage.both_report_count+"개 · 요청 오류 "+coverage.request_error_count+"개","muted"));
  growthOptions("growthsource",[...new Set(a.map(r=>r.source_id))].sort().map(x=>[x,growthSources[x]||x]));a=a.filter(r=>r.source_id===$("growthsource").value);
  growthOptions("growthscope",[...new Set(a.map(r=>r.scope))].sort().map(x=>[x,x]));a=a.filter(r=>r.scope===$("growthscope").value);
  growthOptions("growthyear",[...new Set(a.map(r=>r.year))].sort((a,b)=>b-a).map(y=>[String(y),y+"년"]));a=a.filter(r=>String(r.year)===$("growthyear").value&&(!q||[r.company,r.region].join(" ").toLowerCase().includes(q))).sort((a,b)=>b.value-a.value);
@@ -309,10 +311,10 @@ function strategyEvidence(cell,rows,isPay=false){if(!rows.length){cell.append(el
 function strategyTable(headers){const t=el("table",null,"comparison"),head=el("tr");for(const h of headers)head.append(el("th",h));t.append(head);return t}
 function renderStrategy(){
  if(strategyData!==data){strategyData=data;strategyCache=strategyIndex(data)}
- const p=strategyRead(),q=$("strategyquery").value.trim().toLowerCase(),all=strategyCache||[],cov=data.growth?.finance_coverage||{};
+ const p=strategyRead(),q=$("strategyquery").value.trim().toLowerCase(),all=strategyCache||[],cov=data.growth?.sources?.alio_financial_statements?.coverage||{};
  const matches=all.map(r=>({...r,...strategyMatch(r,p),salary:strategySalary(r,p.basis)})).filter(r=>r.e.name.toLowerCase().includes(q)&&(!p.active||r.active.length));
  matches.sort((a,b)=>p.sort==="name"?a.e.name.localeCompare(b.e.name,"ko"):p.sort==="pay"?(b.salary.length===1?b.salary[0].amount_krw:-1)-(a.salary.length===1?a.salary[0].amount_krw:-1):b.matches.length-a.matches.length||a.e.name.localeCompare(b.e.name,"ko"));
- $("strategycoverage").textContent="ALIO 재무: 발견 기관코드 "+(cov.codes?.length??"미확인")+" · 수집된 코드 "+(cov.collected_codes?.length??"미확인")+" · 양쪽 재무제표 수집 "+(cov.both_statements_codes?.length??"미확인")+" · 공식 등록기관 "+(cov.registry_count??data.monitoring?.registry_rows?.length??"미확인")+" (목록 범위와 공시 범위 차이 가능)";
+ $("strategycoverage").textContent="ALIO 재무: 발견 기관코드 "+(cov.catalog_total??"미확인")+" · 수집된 코드 "+(cov.any_report_count??"미확인")+" · 양쪽 재무제표 수집 "+(cov.both_report_count??"미확인")+" · 공식 등록기관 "+(data.monitoring?.registry_rows?.length??"미확인")+" (목록 범위와 공시 범위 차이 가능)";
  $("strategystatus").textContent=matches.length+"개 기업 · 조건 일치 접수 공고 보유 "+matches.filter(r=>r.matches.length).length+"개 · 선택 "+strategySelected.size+"개";
  const t=strategyTable(["선택 · 기업","등록 접수 공고 / 일치","보수 근거","목표 보수 확인","다음 행동"]);
  for(const r of matches.slice(0,strategyLimit)){

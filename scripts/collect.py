@@ -17,15 +17,18 @@ try:
         for j in d.get("jobs",{}).get("job",[]):
             pos=j.get("position",{})
             ts=j.get("expiration-timestamp")
+            start_ts=j.get("opening-timestamp")
+            start=datetime.datetime.fromtimestamp(int(start_ts),now.tzinfo).date().isoformat() if start_ts else ""
             deadline=datetime.datetime.fromtimestamp(int(ts),now.tzinfo).date().isoformat() if ts else ""
             if deadline and deadline<now.date().isoformat(): continue
             company=j.get("company",{}).get("detail",{}).get("name","")
             url=j.get("url","")
             if not url.startswith("https://"): continue
             ident=str(j.get("id") or url)
-            jobs[ident]={"id":ident,"company":company,"title":pos.get("title",""),"region":pos.get("location",{}).get("name","").replace("&gt;",">"),"salary":j.get("salary",{}).get("name","연봉 미확인"),"pay":None,"deadline":deadline,"url":url,"source":"사람인","description":pos.get("job-code",{}).get("name","")}
+            jobs[ident]={"id":ident,"company":company,"title":pos.get("title",""),"region":pos.get("location",{}).get("name","").replace("&gt;",">"),"salary":j.get("salary",{}).get("name","연봉 미확인"),"pay":None,"start":start,"employment":pos.get("job-type",{}).get("name",""),"deadline":deadline,"url":url,"source":"사람인","description":pos.get("job-code",{}).get("name","")}
         time.sleep(1)
 except Exception as e:
     print("Collection failed:",type(e).__name__)
     raise SystemExit(1)
-p.write_text(json.dumps({"updated_at":now.isoformat(),"status":"사람인 검색 표본 (최대 320건 요청); 연봉 정량 확인 필요","jobs":list(jobs.values())},ensure_ascii=False,indent=2),encoding="utf-8")
+manual=[j for j in old.get("jobs",[]) if j.get("source","").startswith("수동") and (not j.get("deadline") or j["deadline"]>=now.date().isoformat())]
+p.write_text(json.dumps({"updated_at":now.isoformat(),"status":"사람인 검색 표본 (최대 320건 요청) + 수동 확인 공고; 연봉 정량 확인 필요","jobs":manual+list(jobs.values())},ensure_ascii=False,indent=2),encoding="utf-8")

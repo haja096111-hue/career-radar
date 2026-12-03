@@ -1,5 +1,48 @@
 {
   "updated_at": null,
-  "status": "자동 수집 미설정. 승인된 API 및 재배포 허용 여부 확인 필요.",
-  "jobs": []
+  "status": "2026-12-03 수동 확인 공고 3건. 자동 수집은 승인된 API 인증키 등록 전까지 비활성화.",
+  "jobs": [
+    {
+      "id": "verified-corning-20261201",
+      "company": "코닝정밀소재",
+      "title": "2027년 대졸 정규직 신입 — 제조·기술·품질·인프라",
+      "region": "충남 아산",
+      "salary": "공고에서 처우 확인 필요",
+      "pay": null,
+      "deadline": "2026-12-15",
+      "url": "https://materials.careerlink.kr/",
+      "source": "수동 확인 · 목포대 취업공지 / 채용 홈페이지",
+      "description": "제조 공정, 기술, 품질, 인프라. 기계·전기전자 등 이공계.",
+      "verified_at": "2026-12-03",
+      "evidence": "https://www.jobkorea.co.kr/Recruit/GI_Read/50469303"
+    },
+    {
+      "id": "verified-amkor-20261125",
+      "company": "앰코테크놀로지코리아",
+      "title": "2027년 상반기 대졸 공채 — 공장자동화 H/W·공정·품질",
+      "region": "인천·광주",
+      "salary": "미확인",
+      "pay": null,
+      "deadline": "2026-12-06",
+      "url": "https://job.pusan.ac.kr/ko/recruit/board/view/118703",
+      "source": "수동 확인 · 부산대 취업공지 / GIST",
+      "description": "공장자동화 H/W 개발: 기계, 전기전자, 메카트로닉스 관련 전공. 직무별 자격과 인원은 원문 확인.",
+      "verified_at": "2026-12-03",
+      "evidence": "https://www.gist.ac.kr/kr/html/sub06/060104.html?GotoPage=1&mode=V&no=224840"
+    },
+    {
+      "id": "verified-iae-20261125",
+      "company": "인천공항에너지",
+      "title": "2026년 하반기 신입 일반직 — 기술직(기계)",
+      "region": "인천",
+      "salary": "미확인",
+      "pay": null,
+      "deadline": "2026-12-09",
+      "url": "https://www.iae.co.kr/intro/job/index",
+      "source": "수동 확인 · 기업 공식 채용 게시판",
+      "description": "기계 기술직 신입. 접수 마감 17:00, 세부 자격은 원문 확인.",
+      "verified_at": "2026-12-03",
+      "evidence": "https://lab.incruit.com/jobs/2611240001108"
+    }
+  ]
 }

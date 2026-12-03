@@ -16,9 +16,9 @@ from urllib.parse import urlsplit
 from scripts.collect import KST, atomic_write
 
 SCHEMA_VERSION = "1.4"
-FIELDS = ("company", "title", "region", "start", "deadline", "deadline_time", "employment", "salary", "pay", "description", "url", "evidence", "institution_type", "ncs", "education", "career_type", "recruit_count", "qualifications", "preferred", "selection_steps", "registered_date", "application_url", "source_status")
+FIELDS = ("company", "title", "region", "start", "deadline", "deadline_time", "employment", "salary", "pay", "description", "url", "evidence", "institution_type", "ncs", "education", "career_type", "recruit_count", "qualifications", "preferred", "selection_steps", "registered_date", "application_url", "source_status", "company_type", "industry", "deadline_text")
 SOURCES = {
-    "saramin": "사람인", "alio_jobs": "잡알리오 API", "alio_csv": "잡알리오 공개 CSV", "cleaneye": "클린아이 잡플러스", "work24": "고용24",
+    "saramin": "사람인", "alio_jobs": "잡알리오 API", "alio_csv": "잡알리오 공개 CSV", "cleaneye": "클린아이 잡플러스", "work24": "고용24", "work24_general":"고용24 일반채용 API", "work24_open":"고용24 공채속보 API",
     "jobkorea": "잡코리아", "incruit": "인크루트", "jasoseol": "자소설닷컴",
     "wanted": "원티드", "dart": "DART", "alio": "ALIO", "manual": "수동 등록",
 }
@@ -38,7 +38,7 @@ def safe_url(url):
     if p.scheme not in ("http","https") or not p.hostname or p.username or p.password:
         raise ValueError("invalid URL")
     # Do not publish common credential-bearing URLs.
-    if re.search(r"(?:^|[&;])(?:access[-_]?key|service[-_]?key|api[-_]?key|token|authorization|password|secret)=",p.query,re.I):
+    if re.search(r"(?:^|[&;])(?:access[-_]?key|service[-_]?key|api[-_]?key|auth[-_]?key|token|authorization|password|secret)=",p.query,re.I):
         raise ValueError("credential parameter prohibited")
     return p
 

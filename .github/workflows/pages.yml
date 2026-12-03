@@ -1,4 +1,4 @@
-name: Daily recruitment and Pages
+name: Career Radar tested collection and Pages
 on:
   push:
     branches: [main]
@@ -7,34 +7,105 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
-  pages: write
-  id-token: write
 concurrency:
   group: career-radar-pages
   cancel-in-progress: false
 jobs:
-  publish:
+  snapshot:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    outputs:
+      commit: ${{ steps.revision.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Collection unit tests (mock responses)
+        run: python3 -m unittest discover -s tests -p 'test_*.py' -v
+      - name: Check configuration or collect approved data
+        env:
+          SARAMIN_API_KEY: ${{ secrets.SARAMIN_API_KEY }}
+          SARAMIN_REDISTRIBUTION_ALLOWED: ${{ vars.SARAMIN_REDISTRIBUTION_ALLOWED }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = push ]; then
+            python3 scripts/collect.py --check-only
+          else
+            python3 scripts/collect.py
+          fi
+      - name: Persist scheduled or manual collection snapshot
+        if: github.event_name != 'push'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/jobs.json
+          if ! git diff --cached --quiet; then
+            git commit -m "data: update recruitment snapshot and collection status"
+            git push origin HEAD:main
+          fi
+      - name: Record tested source revision
+        id: revision
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: recruitment-snapshot
+          path: data/jobs.json
+          retention-days: 1
+  publish:
+    needs: snapshot
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - name: Collect approved public data
-        if: github.event_name != 'push'
-        env:
-          SARAMIN_API_KEY: ${{ secrets.SARAMIN_API_KEY }}
-          SARAMIN_REDISTRIBUTION_ALLOWED: ${{ vars.SARAMIN_REDISTRIBUTION_ALLOWED }}
-        run: python3 scripts/collect.py
-      - name: Prepare public files
+        with:
+          ref: ${{ needs.snapshot.outputs.commit }}
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: recruitment-snapshot
+          path: data
+      - name: Validate and stage public files
         run: |
+          node --check app.js
+          node --check tests/browser.mjs
+          node --check tests/live.mjs
+          python3 -m json.tool data/jobs.json >/dev/null
           mkdir -p public/data
           cp index.html app.js public/
           cp data/jobs.json public/data/
+      - name: Install browser test dependency
+        run: |
+          npm install --no-save --package-lock=false playwright@1.56.1
+          if command -v google-chrome >/dev/null; then
+            echo "CHROME_BIN=$(command -v google-chrome)" >> "$GITHUB_ENV"
+          else
+            npx playwright install --with-deps chromium
+          fi
+      - name: Chromium regression tests before deployment
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory public > /tmp/career-radar-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
+          node tests/browser.mjs
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public
       - uses: actions/deploy-pages@v4
         id: deployment
+      - name: Verify deployed public website
+        run: |
+          for attempt in {1..6}; do
+            if node tests/live.mjs; then exit 0; fi
+            sleep 10
+          done
+          exit 1

@@ -16,7 +16,7 @@ from urllib.parse import urlsplit
 from scripts.collect import KST, atomic_write
 
 SCHEMA_VERSION = "1.4"
-FIELDS = ("company", "title", "region", "start", "deadline", "deadline_time", "employment", "salary", "pay", "description", "url", "evidence", "institution_type", "ncs", "education", "career_type", "recruit_count", "qualifications", "preferred", "selection_steps", "registered_date", "application_url", "source_status", "company_type", "industry", "deadline_text")
+FIELDS = ("company", "title", "region", "start", "deadline", "deadline_time", "employment", "salary", "pay", "description", "url", "evidence", "institution_type", "ncs", "education", "career_type", "recruit_count", "qualifications", "preferred", "selection_steps", "registered_date", "application_url", "source_status", "company_type", "industry", "deadline_text", "source_collision")
 SOURCES = {
     "saramin": "사람인", "alio_jobs": "잡알리오 API", "alio_csv": "잡알리오 공개 CSV", "cleaneye": "클린아이 잡플러스", "work24": "고용24", "work24_general":"고용24 일반채용 API", "work24_open":"고용24 공채속보 API",
     "jobkorea": "잡코리아", "incruit": "인크루트", "jasoseol": "자소설닷컴",
@@ -70,6 +70,8 @@ def validate_job(j):
     if j.get("evidence"):safe_url(j["evidence"])
     start,end=date_value(j.get("start")),date_value(j.get("deadline"))
     date_value(j.get("verified_at"))
+    registered=date_value(j.get("registered_date"))
+    if registered and end and registered>end:raise ValueError("registration after deadline")
     if start and end and start>end:raise ValueError("reversed dates")
     if j.get("deadline_time"):
         if not end or not re.fullmatch(r"(?:[01]\d|2[0-3]):[0-5]\d",j["deadline_time"]):

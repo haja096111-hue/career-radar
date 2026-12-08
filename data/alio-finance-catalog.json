@@ -1,6 +1,6 @@
 {
   "catalog_source": "https://alio.go.kr/item/itemOrganList.do?reportFormRootNo=B1010",
-  "catalog_status": "fresh",
+  "catalog_status": "cached",
   "catalog_verified_at": "2026-12-07T04:12:52.733Z",
   "catalog_total": 355,
   "catalog_codes": [

@@ -78,7 +78,7 @@ def probe(kind,key):
                     code=root.findtext(".//resultCode") or root.findtext(".//errorCode") or ""
                     name=root.tag.rsplit("}",1)[-1]
                     error_text=" ".join((e.text or "") for e in root.iter() if e.tag=="error")
-                    categories=[label for label,pattern in (("auth",r"인증|auth|인증키"),("permission",r"권한|허가|승인|permission|denied"),("ip",r"\bIP\b|아이피"),("parameter",r"파라미터|필수|parameter|요청변수"),("quota",r"트래픽|횟수|초과|quota"),("service",r"서비스|시스템|장애|service")) if re.search(pattern,error_text,re.I)]
+                    categories=[label for label,pattern in (("membership",r"개인회원|기업회원|개인 회원|기업 회원|member"),("auth",r"인증|auth|인증키"),("permission",r"권한|허가|승인|permission|denied"),("ip",r"\bIP\b|아이피"),("parameter",r"파라미터|필수|parameter|요청변수"),("quota",r"트래픽|횟수|초과|quota"),("service",r"서비스|시스템|장애|service")) if re.search(pattern,error_text,re.I)]
                     print("WORK24 GENERAL DIAGNOSTIC",json.dumps({"error_categories":categories,"root":name if re.fullmatch(r"[A-Za-z_][A-Za-z0-9_-]{0,63}",name) else "other","code":code if re.fullmatch(r"[0-9]{1,8}",code) else None,"total_present":root.find("total") is not None,"fields":sorted({e.tag for e in root.iter() if re.fullmatch(r"[A-Za-z_][A-Za-z0-9_-]{0,63}",e.tag)})[:40],"known_error":next((v for v in ("INVALID_AUTH_KEY","SERVICE_KEY_IS_NOT_REGISTERED_ERROR","SERVICE_ACCESS_DENIED_ERROR","UNREGISTERED_KEY","NO_DATA") if any((e.text or "").strip()==v for e in root.iter())),None)}))
                 except ET.ParseError:print("WORK24 GENERAL DIAGNOSTIC non-XML")
                 raise

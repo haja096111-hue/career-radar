@@ -8,7 +8,7 @@ try{
  const p=await browser.newPage(),errors=[];p.on("pageerror",e=>errors.push(String(e)));
  await p.goto(url+"?release="+Date.now(),{waitUntil:"domcontentloaded"});
  await p.waitForFunction(()=>document.querySelector("#healthmetrics")?.children.length===4);
- assert.match(await p.locator("header").innerText(),/V2\.1/);
+ assert.match(await p.locator("header").innerText(),/V2\.2/);
  const r=await p.request.get(url+"data/jobs.json?release="+Date.now());assert.ok(r.ok());
  const actual=await r.json();assert.deepEqual(actual,expected);
  await p.locator('nav [data-tab="health"]').click();
@@ -40,6 +40,11 @@ try{
  assert.match(await p.locator("#strategystatus").innerText(),/기업/);
  assert.equal(await p.locator("#strategycards table").count(),1);
  if(coverage)assert.match(await p.locator("#strategycoverage").innerText(),new RegExp("발견 기관코드 "+coverage.catalog_total));
+ const coreResponse=await p.request.get(url+"data/core.json?release="+Date.now());assert.ok(coreResponse.ok());const core=await coreResponse.json();const ref=core.growth_ref;assert.ok(/^growth-[a-f0-9]{24}\.json$/.test(ref.file));delete core.growth_ref;
+ const side=await p.request.get(url+"data/"+ref.file);assert.ok(side.ok());core.growth=await side.json();assert.deepEqual(core,expected);
+ await p.locator('nav [data-tab="apilifecycle"]').click();await p.waitForFunction(()=>document.querySelector("#apilifemetrics")?.children.length===3);
+ assert.equal(await p.locator("#apilifelist tr").count(),35);
+ await p.locator('nav [data-tab="ftcdirectory"]').click();assert.equal(await p.locator("#ftclist tr").count(),1+(expected.ftc_directory?.records?.length||0));
  assert.deepEqual(errors,[]);
- console.log("LIVE PASS: deployed V2.1, matching public snapshot, working UI and health dashboard");
+ console.log("LIVE PASS: deployed V2.2, matching public snapshot, working UI and health dashboard");
 }finally{await browser.close()}

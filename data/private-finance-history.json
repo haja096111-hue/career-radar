@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-09T14:31:16.131282+09:00",
+  "generated_at": "2026-12-09T16:46:16.520306+09:00",
   "source": "https://www.data.go.kr/data/15043459/openapi.do",
   "summary": {
     "eligible": 1129,
@@ -11,11 +11,11 @@
     ],
     "attempted": 36,
     "verified": 36,
-    "nonempty": 30,
+    "nonempty": 7,
     "failed": 0,
-    "companies_with_records": 10,
-    "companies_all_three_years": 10,
-    "records": 60,
+    "companies_with_records": 13,
+    "companies_all_three_years": 12,
+    "records": 73,
     "verified_growth_rates": 0
   },
   "states": {
@@ -198,6 +198,186 @@
       "attempted_at": "2026-12-09T14:31:16.131282+09:00",
       "status": "empty",
       "last_success_at": "2026-12-09T14:31:16.131282+09:00"
+    },
+    "2301110114139:2025": {
+      "attempted_at": "2026-12-09T16:46:16.520306+09:00",
+      "status": "empty",
+      "last_success_at": "2026-12-09T16:46:16.520306+09:00"
+    },
+    "2301110114139:2024": {
+      "attempted_at": "2026-12-09T16:46:16.520306+09:00",
+      "status": "empty",
+      "last_success_at": "2026-12-09T16:46:16.520306+09:00"
+    },
+    "2301110114139:2023": {
+      "attempted_at": "2026-12-09T16:46:16.520306+09:00",
+      "status": "empty",
+      "last_success_at": "2026-12-09T16:46:16.520306+09:00"
+    },
+    "2101110058828:2025": {
+      "attempted_at": "2026-12-09T16:46:16.520306+09:00",
+      "status": "empty",
+      "last_success_at": "2026-12-09T16:46:16.520306+09:00"
+    },
+    "2101110058828:2024": {
+      "attempted_at": "2026-12-09T16:46:16.520306+09:00",
+      "status": "empty",
+      "last_success_at": "2026-12-09T16:46:16.520306+09:00"
+    },
+    "2101110058828:2023": {
+      "attempted_at": "2026-12-09T16:46:16.520306+09:00",
+      "status": "empty",
+      "last_success_at": "2026-12-09T16:46:16.520306+09:00"
+    },
+    "1311110056480:2025": {
+      "attempted_at": "2026-12-09T16:46:16.520306+09:00",
+      "status": "verified",
+      "last_success_at": "2026-12-09T16:46:16.520306+09:00"
+    },
+    "1311110056480:2024": {
+      "attempted_at": "2026-12-09T16:46:16.520306+09:00",
+      "status": "verified",
+      "last_success_at": "2026-12-09T16:46:16.520306+09:00"
+    },
+    "1311110056480:2023": {
+      "attempted_at": "2026-12-09T16:46:16.520306+09:00",
+      "status": "verified",
+      "last_success_at": "2026-12-09T16:46:16.520306+09:00"
+    },
+    "2001110166409:2025": {
+      "attempted_at": "2026-12-09T16:46:16.520306+09:00",
+      "status": "empty",
+      "last_success_at": "2026-12-09T16:46:16.520306+09:00"
+    },
+    "2001110166409:2024": {
+      "attempted_at": "2026-12-09T16:46:16.520306+09:00",
+      "status": "empty",
+      "last_success_at": "2026-12-09T16:46:16.520306+09:00"
+    },
+    "2001110166409:2023": {
+      "attempted_at": "2026-12-09T16:46:16.520306+09:00",
+      "status": "empty",
+      "last_success_at": "2026-12-09T16:46:16.520306+09:00"
+    },
+    "1358110125104:2025": {
+      "attempted_at": "2026-12-09T16:46:16.520306+09:00",
+      "status": "empty",
+      "last_success_at": "2026-12-09T16:46:16.520306+09:00"
+    },
+    "1358110125104:2024": {
+      "attempted_at": "2026-12-09T16:46:16.520306+09:00",
+      "status": "empty",
+      "last_success_at": "2026-12-09T16:46:16.520306+09:00"
+    },
+    "1358110125104:2023": {
+      "attempted_at": "2026-12-09T16:46:16.520306+09:00",
+      "status": "empty",
+      "last_success_at": "2026-12-09T16:46:16.520306+09:00"
+    },
+    "2052110034394:2025": {
+      "attempted_at": "2026-12-09T16:46:16.520306+09:00",
+      "status": "empty",
+      "last_success_at": "2026-12-09T16:46:16.520306+09:00"
+    },
+    "2052110034394:2024": {
+      "attempted_at": "2026-12-09T16:46:16.520306+09:00",
+      "status": "empty",
+      "last_success_at": "2026-12-09T16:46:16.520306+09:00"
+    },
+    "2052110034394:2023": {
+      "attempted_at": "2026-12-09T16:46:16.520306+09:00",
+      "status": "empty",
+      "last_success_at": "2026-12-09T16:46:16.520306+09:00"
+    },
+    "1101110144347:2025": {
+      "attempted_at": "2026-12-09T16:46:16.520306+09:00",
+      "status": "verified",
+      "last_success_at": "2026-12-09T16:46:16.520306+09:00"
+    },
+    "1101110144347:2024": {
+      "attempted_at": "2026-12-09T16:46:16.520306+09:00",
+      "status": "verified",
+      "last_success_at": "2026-12-09T16:46:16.520306+09:00"
+    },
+    "1101110144347:2023": {
+      "attempted_at": "2026-12-09T16:46:16.520306+09:00",
+      "status": "verified",
+      "last_success_at": "2026-12-09T16:46:16.520306+09:00"
+    },
+    "2014110024030:2025": {
+      "attempted_at": "2026-12-09T16:46:16.520306+09:00",
+      "status": "empty",
+      "last_success_at": "2026-12-09T16:46:16.520306+09:00"
+    },
+    "2014110024030:2024": {
+      "attempted_at": "2026-12-09T16:46:16.520306+09:00",
+      "status": "empty",
+      "last_success_at": "2026-12-09T16:46:16.520306+09:00"
+    },
+    "2014110024030:2023": {
+      "attempted_at": "2026-12-09T16:46:16.520306+09:00",
+      "status": "empty",
+      "last_success_at": "2026-12-09T16:46:16.520306+09:00"
+    },
+    "1712110045798:2025": {
+      "attempted_at": "2026-12-09T16:46:16.520306+09:00",
+      "status": "empty",
+      "last_success_at": "2026-12-09T16:46:16.520306+09:00"
+    },
+    "1712110045798:2024": {
+      "attempted_at": "2026-12-09T16:46:16.520306+09:00",
+      "status": "verified",
+      "last_success_at": "2026-12-09T16:46:16.520306+09:00"
+    },
+    "1712110045798:2023": {
+      "attempted_at": "2026-12-09T16:46:16.520306+09:00",
+      "status": "empty",
+      "last_success_at": "2026-12-09T16:46:16.520306+09:00"
+    },
+    "2001110350953:2025": {
+      "attempted_at": "2026-12-09T16:46:16.520306+09:00",
+      "status": "empty",
+      "last_success_at": "2026-12-09T16:46:16.520306+09:00"
+    },
+    "2001110350953:2024": {
+      "attempted_at": "2026-12-09T16:46:16.520306+09:00",
+      "status": "empty",
+      "last_success_at": "2026-12-09T16:46:16.520306+09:00"
+    },
+    "2001110350953:2023": {
+      "attempted_at": "2026-12-09T16:46:16.520306+09:00",
+      "status": "empty",
+      "last_success_at": "2026-12-09T16:46:16.520306+09:00"
+    },
+    "1201110504440:2025": {
+      "attempted_at": "2026-12-09T16:46:16.520306+09:00",
+      "status": "empty",
+      "last_success_at": "2026-12-09T16:46:16.520306+09:00"
+    },
+    "1201110504440:2024": {
+      "attempted_at": "2026-12-09T16:46:16.520306+09:00",
+      "status": "empty",
+      "last_success_at": "2026-12-09T16:46:16.520306+09:00"
+    },
+    "1201110504440:2023": {
+      "attempted_at": "2026-12-09T16:46:16.520306+09:00",
+      "status": "empty",
+      "last_success_at": "2026-12-09T16:46:16.520306+09:00"
+    },
+    "2014110019685:2025": {
+      "attempted_at": "2026-12-09T16:46:16.520306+09:00",
+      "status": "empty",
+      "last_success_at": "2026-12-09T16:46:16.520306+09:00"
+    },
+    "2014110019685:2024": {
+      "attempted_at": "2026-12-09T16:46:16.520306+09:00",
+      "status": "empty",
+      "last_success_at": "2026-12-09T16:46:16.520306+09:00"
+    },
+    "2014110019685:2023": {
+      "attempted_at": "2026-12-09T16:46:16.520306+09:00",
+      "status": "empty",
+      "last_success_at": "2026-12-09T16:46:16.520306+09:00"
     }
   },
   "companies": {
@@ -1361,6 +1541,315 @@
       "crno": "1201110581919",
       "name": "(주)비지에프에코솔루션",
       "group": "BGF",
+      "records": []
+    },
+    "2301110114139": {
+      "crno": "2301110114139",
+      "name": "(주)비지에프에코스페셜티",
+      "group": "BGF",
+      "records": []
+    },
+    "2101110058828": {
+      "crno": "2101110058828",
+      "name": "(주)비지에프푸드",
+      "group": "BGF",
+      "records": []
+    },
+    "1311110056480": {
+      "crno": "1311110056480",
+      "name": "(주)케이엔더블유",
+      "group": "BGF",
+      "records": [
+        {
+          "crno": "1311110056480",
+          "year": 2025,
+          "scope_code": "110",
+          "scope": "연결요약재무제표",
+          "currency": "KRW",
+          "base_date": "20251231",
+          "amounts": {
+            "revenue": "81058653134",
+            "operating_profit": "-2956124553",
+            "net_income": "-5767358399",
+            "assets": "267117721535",
+            "liabilities": "145052996158",
+            "equity": "122064725377",
+            "capital": "8030014000"
+          },
+          "source": "https://www.data.go.kr/data/15043459/openapi.do"
+        },
+        {
+          "crno": "1311110056480",
+          "year": 2025,
+          "scope_code": "120",
+          "scope": "별도요약재무제표",
+          "currency": "KRW",
+          "base_date": "20251231",
+          "amounts": {
+            "revenue": "24727466322",
+            "operating_profit": "2628535148",
+            "net_income": "-2852244197",
+            "assets": "151754491285",
+            "liabilities": "55896685792",
+            "equity": "95857805493",
+            "capital": "8030014000"
+          },
+          "source": "https://www.data.go.kr/data/15043459/openapi.do"
+        },
+        {
+          "crno": "1311110056480",
+          "year": 2024,
+          "scope_code": "120",
+          "scope": "별도요약재무제표",
+          "currency": "KRW",
+          "base_date": "20241231",
+          "amounts": {
+            "revenue": "24766945196",
+            "operating_profit": "3088615023",
+            "net_income": "1747521894",
+            "assets": "160698986888",
+            "liabilities": "61989306310",
+            "equity": "98709680578",
+            "capital": "8030014000"
+          },
+          "source": "https://www.data.go.kr/data/15043459/openapi.do"
+        },
+        {
+          "crno": "1311110056480",
+          "year": 2024,
+          "scope_code": "110",
+          "scope": "연결요약재무제표",
+          "currency": "KRW",
+          "base_date": "20241231",
+          "amounts": {
+            "revenue": "78463634109",
+            "operating_profit": "-2285023523",
+            "net_income": "3441506852",
+            "assets": "207622472352",
+            "liabilities": "79475008582",
+            "equity": "128147463770",
+            "capital": "8030014000"
+          },
+          "source": "https://www.data.go.kr/data/15043459/openapi.do"
+        },
+        {
+          "crno": "1311110056480",
+          "year": 2023,
+          "scope_code": "110",
+          "scope": "연결요약재무제표",
+          "currency": "KRW",
+          "base_date": "20231231",
+          "amounts": {
+            "revenue": "95369711653",
+            "operating_profit": "5220758004",
+            "net_income": "2052430873",
+            "assets": "151823599576",
+            "liabilities": "26714947169",
+            "equity": "125108652407",
+            "capital": "8030014000"
+          },
+          "source": "https://www.data.go.kr/data/15043459/openapi.do"
+        },
+        {
+          "crno": "1311110056480",
+          "year": 2023,
+          "scope_code": "120",
+          "scope": "별도요약재무제표",
+          "currency": "KRW",
+          "base_date": "20231231",
+          "amounts": {
+            "revenue": "24791708624",
+            "operating_profit": "1474806145",
+            "net_income": "749230891",
+            "assets": "115792732357",
+            "liabilities": "14377339826",
+            "equity": "101415392531",
+            "capital": "8030014000"
+          },
+          "source": "https://www.data.go.kr/data/15043459/openapi.do"
+        }
+      ]
+    },
+    "2001110166409": {
+      "crno": "2001110166409",
+      "name": "(주)라데빵스",
+      "group": "BS",
+      "records": []
+    },
+    "1358110125104": {
+      "crno": "1358110125104",
+      "name": "(주)레드건설",
+      "group": "BS",
+      "records": []
+    },
+    "2052110034394": {
+      "crno": "2052110034394",
+      "name": "(주)비에스산업",
+      "group": "BS",
+      "records": []
+    },
+    "1101110144347": {
+      "crno": "1101110144347",
+      "name": "(주)비에스한양",
+      "group": "BS",
+      "records": [
+        {
+          "crno": "1101110144347",
+          "year": 2025,
+          "scope_code": "110",
+          "scope": "연결요약재무제표",
+          "currency": "KRW",
+          "base_date": "20251231",
+          "amounts": {
+            "revenue": "1128639932876",
+            "operating_profit": "101984510822",
+            "net_income": "75443961009",
+            "assets": "2095783114030",
+            "liabilities": "1300207181845",
+            "equity": "795575932185",
+            "capital": "22571165000"
+          },
+          "source": "https://www.data.go.kr/data/15043459/openapi.do"
+        },
+        {
+          "crno": "1101110144347",
+          "year": 2025,
+          "scope_code": "120",
+          "scope": "별도요약재무제표",
+          "currency": "KRW",
+          "base_date": "20251231",
+          "amounts": {
+            "revenue": "1134222642547",
+            "operating_profit": "119961424721",
+            "net_income": "61455741200",
+            "assets": "1871389175823",
+            "liabilities": "1096355365993",
+            "equity": "775033809830",
+            "capital": "22571165000"
+          },
+          "source": "https://www.data.go.kr/data/15043459/openapi.do"
+        },
+        {
+          "crno": "1101110144347",
+          "year": 2024,
+          "scope_code": "110",
+          "scope": "연결요약재무제표",
+          "currency": "KRW",
+          "base_date": "20241231",
+          "amounts": {
+            "revenue": "901040431400",
+            "operating_profit": "19245898807",
+            "net_income": "29038090212",
+            "assets": "1752494641683",
+            "liabilities": "1029531314540",
+            "equity": "722963327143",
+            "capital": "22571165000"
+          },
+          "source": "https://www.data.go.kr/data/15043459/openapi.do"
+        },
+        {
+          "crno": "1101110144347",
+          "year": 2024,
+          "scope_code": "120",
+          "scope": "별도요약재무제표",
+          "currency": "KRW",
+          "base_date": "20241231",
+          "amounts": {
+            "revenue": "890273652280",
+            "operating_profit": "27037402301",
+            "net_income": "9952021770",
+            "assets": "1505752893755",
+            "liabilities": "789493616261",
+            "equity": "716259277494",
+            "capital": "22571165000"
+          },
+          "source": "https://www.data.go.kr/data/15043459/openapi.do"
+        },
+        {
+          "crno": "1101110144347",
+          "year": 2023,
+          "scope_code": "110",
+          "scope": "연결요약재무제표",
+          "currency": "KRW",
+          "base_date": "20231231",
+          "amounts": {
+            "revenue": "1131667536665",
+            "operating_profit": "45625511996",
+            "net_income": "21256865483",
+            "assets": "1555380399766",
+            "liabilities": "909479002344",
+            "equity": "645901397422",
+            "capital": "22571165000"
+          },
+          "source": "https://www.data.go.kr/data/15043459/openapi.do"
+        },
+        {
+          "crno": "1101110144347",
+          "year": 2023,
+          "scope_code": "120",
+          "scope": "별도요약재무제표",
+          "currency": "KRW",
+          "base_date": "20231231",
+          "amounts": {
+            "revenue": "1100045299230",
+            "operating_profit": "41117898206",
+            "net_income": "24416211711",
+            "assets": "1458774872932",
+            "liabilities": "787821529189",
+            "equity": "670953343743",
+            "capital": "22571165000"
+          },
+          "source": "https://www.data.go.kr/data/15043459/openapi.do"
+        }
+      ]
+    },
+    "2014110024030": {
+      "crno": "2014110024030",
+      "name": "(주)아영",
+      "group": "BS",
+      "records": []
+    },
+    "1712110045798": {
+      "crno": "1712110045798",
+      "name": "(주)앤유",
+      "group": "BS",
+      "records": [
+        {
+          "crno": "1712110045798",
+          "year": 2024,
+          "scope_code": "120",
+          "scope": "별도요약재무제표",
+          "currency": "KRW",
+          "base_date": "20241231",
+          "amounts": {
+            "revenue": "31236000",
+            "operating_profit": "-494553000",
+            "net_income": "-521410000",
+            "assets": "5302998000",
+            "liabilities": "1298662000",
+            "equity": "4004336000",
+            "capital": "1000000000"
+          },
+          "source": "https://www.data.go.kr/data/15043459/openapi.do"
+        }
+      ]
+    },
+    "2001110350953": {
+      "crno": "2001110350953",
+      "name": "(주)파인산업",
+      "group": "BS",
+      "records": []
+    },
+    "1201110504440": {
+      "crno": "1201110504440",
+      "name": "(주)한양글로벌디앤이",
+      "group": "BS",
+      "records": []
+    },
+    "2014110019685": {
+      "crno": "2014110019685",
+      "name": "(주)해남에너지솔루션",
+      "group": "BS",
       "records": []
     }
   },

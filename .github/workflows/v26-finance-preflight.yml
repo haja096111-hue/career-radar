@@ -20,30 +20,22 @@ jobs:
           node --test tests/alio-finance-plan.mjs
           node --check app.js
           node --check tests/live.mjs
-      - name: Official FSC pay and multi-year finance evidence
+      - name: Latest V2.5 operating snapshot and FSC finance evidence
         env:
-          FSC_CORP_API_KEY: ${{ secrets.FSC_CORP_API_KEY }}
           FSC_FINANCE_API_KEY: ${{ secrets.FSC_FINANCE_API_KEY }}
-          ALIO_API_KEY: ${{ secrets.ALIO_API_KEY }}
         run: |
           mkdir -p public/data
-          sha256sum data/jobs.json data/private-source-inventory.json >/tmp/v25-before
-          cp data/jobs.json public/data/jobs.json
-          if ! python3 -c 'import json; assert "alio_detail_summary" in json.load(open("public/data/jobs.json"))'; then
-            python3 -m scripts.alio_details --data public/data/jobs.json --previous data/jobs.json --limit 3 --require-success
-            python3 -m scripts.database --data public/data/jobs.json --previous data/jobs.json
-            python3 -m scripts.monitor --data public/data/jobs.json
-            python3 -m scripts.quality --data public/data/jobs.json --previous data/jobs.json --no-links
-          fi
-          python3 -m scripts.private_pay --out public/data/private-pay.json --require-success
+          sha256sum data/jobs.json data/private-source-inventory.json data/private-pay.json >/tmp/v26-before
+          cp data/jobs.json data/private-pay.json public/data/
           python3 -m scripts.private_finance_history --out public/data/private-finance-history.json --require-success
-          sha256sum -c /tmp/v25-before
+          sha256sum -c /tmp/v26-before
+          cmp data/jobs.json public/data/jobs.json
+          cmp data/private-pay.json public/data/private-pay.json
           python3 - <<'PY'
           import json
-          a=json.load(open('data/jobs.json'));b=json.load(open('public/data/jobs.json'))
-          assert {j['id'] for j in a['jobs']}=={j['id'] for j in b['jobs']}
-          assert all(a[k]==b[k] for k in ('growth','compensation','corporate_evidence','ftc_directory'))
-          print("V26 PRESERVATION PASS",len(b['jobs']),len(b['growth']['records']),len(b['compensation']['records']))
+          d=json.load(open('data/jobs.json'));p=json.load(open('data/private-pay.json'))
+          assert d.get('alio_detail_summary') and p['summary']['companies_with_observations']>0
+          print("V26 LATEST PRESERVATION PASS",len(d['jobs']),len(d['growth']['records']),len(d['compensation']['records']),p['summary']['observations'])
           PY
       - name: Stage verified snapshot
         run: |

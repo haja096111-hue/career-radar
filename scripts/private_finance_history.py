@@ -17,7 +17,9 @@ def run(d,inventory,previous,key,now,limit=LIMIT,fetch=read_https):
         try:return now-dt.datetime.fromisoformat(s["attempted_at"])>=dt.timedelta(days=90 if s.get("status") in ("verified","empty") else 7)
         except (KeyError,ValueError):return True
     # Finish all three years for each company before moving to the next.
-    batch=[(cr,y) for cr in ids for y in years if due(cr,y)][:max(0,min(LIMIT,limit))] if key else []
+    ordered=[(cr,y) for cr in ids for y in years if due(cr,y)]
+    ordered.sort(key=lambda task: (0 if task[0]+":"+str(task[1]) not in states else 1))
+    batch=ordered[:max(0,min(LIMIT,limit))] if key else []
     def one(task):
         cr,y=task
         try:

@@ -22,6 +22,7 @@ def rows(raw):
     items=root.findall(".//item")
     total=root.findtext(".//totalCount")
     if total is None or not total.strip().isdigit() or int(total)!=len(items):
+        print("CLEANEYE SHAPE",json.dumps({"items":len(items),"total":int(total) if total and total.strip().isdigit() else None}))
         raise ValueError("incomplete result")
     return [{child.tag:(child.text or "").strip() for child in item} for item in items]
 
@@ -72,14 +73,24 @@ def normalize(r,code,now,keys=()):
     return j
 
 def collect(key,sido_key,now,fetch=read_https):
-    codes=region_codes(sido_key,now.year,fetch)
+    try:codes=region_codes(sido_key,now.year,fetch)
+    except Exception as exc:
+        print("CLEANEYE REGION CATALOG ERROR",type(exc).__name__,str(exc) if type(exc) is ValueError and str(exc) in ("incomplete result","incomplete regional catalog","unexpected API status","unsafe XML") else "unclassified")
+        raise
     def one(code):
-        raw=rows(fetch(JOBS,{"serviceKey":key,"sidoCd":code,"type":"xml"}))
+        try:raw=rows(fetch(JOBS,{"serviceKey":key,"sidoCd":code,"type":"xml"}))
+        except Exception as exc:
+            print("CLEANEYE REGION RESPONSE ERROR",code,type(exc).__name__,str(exc) if type(exc) is ValueError and str(exc) in ("incomplete result","unexpected API status","unsafe XML") else "unclassified")
+            raise
         result={}
         for row in raw:
-            j=normalize(row,code,now,(key,sido_key))
+            try:j=normalize(row,code,now,(key,sido_key))
+            except ValueError as exc:
+                print("CLEANEYE ROW ERROR",code,str(exc) if str(exc) in ("missing posting identity","region mismatch","credential in row","invalid URL","credential parameter prohibited","reversed dates","invalid date") else "unclassified",{"id_present":bool(row.get("NO")),"company_present":bool(row.get("ENT_NAME")),"title_present":bool(row.get("ENT_TITLE"))})
+                raise
             if j["id"] in result and j!=result[j["id"]]:raise ValueError("conflicting posting ID")
             result[j["id"]]=j
+        print("CLEANEYE REGION OK",code,len(raw),len(result))
         return code,len(raw),list(result.values())
     with ThreadPoolExecutor(max_workers=3) as pool:
         results=list(pool.map(one,sorted(codes)))

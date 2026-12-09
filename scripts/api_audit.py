@@ -50,7 +50,19 @@ def probe(kind,key):
         valid=sum(1 for row in rows if public_jobs.normalize(row,now,public_jobs.API_SOURCE))
         return {"rows":len(rows),"normalized":valid,"reported_total":total}
     if kind in ("general","open"):
-        rows,total=private_jobs.request(key,private_jobs.GENERAL if kind=="general" else private_jobs.OPEN,{},1)
+        if kind=="general":
+            raw=read_https(private_jobs.ROOT+private_jobs.SPECS[private_jobs.GENERAL][0],{"authKey":key,"callTp":"L","returnType":"XML","startPage":1,"display":10,"coTp":"01"})
+            try:rows,total=private_jobs.parse_xml(raw,private_jobs.GENERAL)
+            except ValueError:
+                # Safe structural diagnosis: root tag, numeric status only.
+                try:
+                    root=ET.fromstring(raw)
+                    code=root.findtext(".//resultCode") or root.findtext(".//errorCode") or ""
+                    name=root.tag.rsplit("}",1)[-1]
+                    print("WORK24 GENERAL DIAGNOSTIC",json.dumps({"root":name if re.fullmatch(r"[A-Za-z_][A-Za-z0-9_-]{0,63}",name) else "other","code":code if re.fullmatch(r"[0-9]{1,8}",code) else None,"total_present":root.find("total") is not None}))
+                except ET.ParseError:print("WORK24 GENERAL DIAGNOSTIC non-XML")
+                raise
+        else:rows,total=private_jobs.request(key,private_jobs.OPEN,{},1)
         return {"rows":len(rows),"reported_total":total}
     if kind=="cleaneye":
         return xml_summary(read_https("https://apis.data.go.kr/B551982/openApiEmployInfo/openXmlEmployInfo",{"serviceKey":key,"sidoCd":"007001","type":"xml"}))
@@ -58,7 +70,15 @@ def probe(kind,key):
         year=dt.datetime.now(public_jobs.KST).year
         return xml_summary(read_https("https://apis.data.go.kr/B551982/openApiSidoCd3/openXmlSidoCd2",{"serviceKey":key,"pageNo":1,"numOfRows":300,"type":"xml","ac_year":year}))
     if kind=="ftc":
-        return xml_summary(read_https("https://apis.data.go.kr/1130000/appnGroupSttusList/appnGroupSttusListApi",{"ServiceKey":key,"pageNo":1,"numOfRows":10,"presentnYear":"202105"}))
+        month=str(dt.datetime.now(public_jobs.KST).year)+"05"
+        raw=read_https("https://apis.data.go.kr/1130000/appnGroupSttusList/appnGroupSttusListApi",{"ServiceKey":key,"pageNo":1,"numOfRows":10,"presentnYear":month})
+        try:return {**xml_summary(raw),"requested_month":month}
+        except ValueError:
+            try:
+                root=ET.fromstring(raw);code=root.findtext(".//resultCode") or root.findtext(".//returnReasonCode") or ""
+                print("FTC DIAGNOSTIC",json.dumps({"requested_month":month,"code":code if re.fullmatch(r"[0-9]{1,8}",code) else None}))
+            except ET.ParseError:print("FTC DIAGNOSTIC non-XML")
+            raise
     if kind=="dart":
         data=json.loads(read_https("https://opendart.fss.or.kr/api/company.json",{"crtfc_key":key,"corp_code":"00126380"}))
         if data.get("status")!="000" or not data.get("corp_code"):

@@ -60,6 +60,8 @@ jobs:
           DART_REDISTRIBUTION_ALLOWED: ${{ vars.DART_REDISTRIBUTION_ALLOWED }}
         run: python3 -m scripts.api_audit
       - name: Cleaneye real collection and preservation preflight
+        id: cleaneye
+        continue-on-error: true
         env:
           CLEANEYE_API_KEY: ${{ secrets.CLEANEYE_API_KEY }}
           CLEANEYE_SIDO_API_KEY: ${{ secrets.CLEANEYE_SIDO_API_KEY }}
@@ -81,6 +83,10 @@ jobs:
           print('V22 PRESERVATION PASS: previous',len(a['jobs']),'current',len(b['jobs']),'cleaneye',len(jobs),'growth',len(b['growth']['records']),'compensation',len(b['compensation']['records']))
           print('CLEANEYE QUALITY', {k:sum(bool(j.get(k)) for j in jobs) for k in ('region','deadline','employment','recruit_count','description','application_url')})
           PY
+      - name: Stage browser snapshot (use baseline if collection failed)
+        run: |
+          mkdir -p public/data
+          if [ '${{ steps.cleaneye.outcome }}' != success ]; then cp data/jobs.json public/data/jobs.json; python3 -m scripts.database --data public/data/jobs.json --validate-only --sqlite public/data/recruitment.sqlite; fi
           python3 -m scripts.compensation --data public/data/jobs.json --validate-only --sqlite public/data/compensation.sqlite
           python3 -m scripts.growth --data public/data/jobs.json --validate-only --sqlite public/data/growth.sqlite
           python3 -m scripts.split_snapshot
@@ -100,5 +106,8 @@ jobs:
           trap 'kill "$server" 2>/dev/null || true' EXIT
           for i in {1..20}; do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
           node tests/browser.mjs
+      - name: Require successful collection preflight
+        if: steps.cleaneye.outcome != 'success'
+        run: exit 1
       - name: Confirm tracked files unchanged
         run: git diff --exit-code

@@ -1,0 +1,64 @@
+name: V2.3 private source inventory preflight
+on:
+  push:
+    branches: [v2.3-private-sources]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: pip install openpyxl==3.1.5
+      - name: Unit and regression tests
+        run: |
+          python3 -m unittest discover -s tests -p 'test_*.py' -v
+          node --test tests/alio-finance-plan.mjs
+          node --check app.js
+          node --check tests/live.mjs
+      - name: Official FTC full industry and Incheon read-only verification
+        env:
+          FTC_COMPANY_API_KEY: ${{ secrets.FTC_COMPANY_API_KEY }}
+          INCHEON_JOBS_API_KEY: ${{ secrets.INCHEON_JOBS_API_KEY }}
+        run: |
+          mkdir -p public/data
+          sha256sum data/jobs.json >/tmp/v23-before
+          python3 -m scripts.private_sources --out public/data/private-source-inventory.json --force --require-industry --probe-incheon
+          sha256sum -c /tmp/v23-before
+          python3 - <<'PY'
+          import json
+          d=json.load(open('data/jobs.json'));s=json.load(open('public/data/private-source-inventory.json'))
+          assert len(s['rows'])==len(d['corporate_evidence']['affiliates']['records'])
+          assert s['summary']['automated_company_sources']==0
+          assert all(r['permission']=='unconfirmed' for r in s['rows'])
+          print("V23 PRESERVATION PASS",len(d['jobs']),len(d['growth']['records']),len(d['compensation']['records']))
+          PY
+      - name: Stage existing snapshot unchanged
+        run: |
+          cp index.html app.js public/
+          cp data/jobs.json public/data/
+          python3 -m scripts.split_snapshot
+          python3 -m scripts.api_lifecycle
+          python3 -m scripts.database --data public/data/jobs.json --validate-only --sqlite public/data/recruitment.sqlite
+          python3 -m scripts.compensation --data public/data/jobs.json --validate-only --sqlite public/data/compensation.sqlite
+          python3 -m scripts.growth --data public/data/jobs.json --validate-only --sqlite public/data/growth.sqlite
+      - name: Install Chromium
+        run: |
+          npm install --no-save --package-lock=false playwright@1.56.1
+          if command -v google-chrome >/dev/null; then
+            echo "CHROME_BIN=$(command -v google-chrome)" >> "$GITHUB_ENV"
+          else
+            npx playwright install --with-deps chromium
+          fi
+      - name: Browser regression with real source inventory
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory public >/tmp/v23-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
+          node tests/browser.mjs
+          git diff --exit-code

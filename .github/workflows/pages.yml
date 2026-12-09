@@ -23,7 +23,7 @@ jobs:
       contents: write
       actions: read
     env:
-      PUBLISH_ONLY: ${{ (github.event_name == 'push' && startsWith(github.event.head_commit.message, 'fix(pages): recover')) || (github.event_name == 'workflow_dispatch' && inputs.publish_only == true) }}
+      PUBLISH_ONLY: ${{ (github.event_name == 'push' && startsWith(github.event.head_commit.message, 'pages-recovery')) || (github.event_name == 'workflow_dispatch' && inputs.publish_only == true) }}
     outputs:
       commit: ${{ steps.revision.outputs.sha }}
     steps:

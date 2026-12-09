@@ -1,0 +1,64 @@
+name: V2.6 financial history preflight
+on:
+  push:
+    branches: [v2.6-financial-history]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: pip install openpyxl==3.1.5
+      - name: Unit and regression tests
+        run: |
+          python3 -m unittest discover -s tests -p 'test_*.py' -v
+          node --test tests/alio-finance-plan.mjs
+          node --check app.js
+          node --check tests/live.mjs
+      - name: Latest V2.5 operating snapshot and FSC finance evidence
+        env:
+          FSC_FINANCE_API_KEY: ${{ secrets.FSC_FINANCE_API_KEY }}
+        run: |
+          mkdir -p public/data
+          sha256sum data/jobs.json data/private-source-inventory.json data/private-pay.json >/tmp/v26-before
+          cp data/jobs.json data/private-pay.json public/data/
+          python3 -m scripts.private_finance_history --out public/data/private-finance-history.json --require-success
+          sha256sum -c /tmp/v26-before
+          cmp data/jobs.json public/data/jobs.json
+          cmp data/private-pay.json public/data/private-pay.json
+          python3 - <<'PY'
+          import json
+          d=json.load(open('data/jobs.json'));p=json.load(open('data/private-pay.json'))
+          assert d.get('alio_detail_summary') and p['summary']['companies_with_observations']>0
+          print("V26 LATEST PRESERVATION PASS",len(d['jobs']),len(d['growth']['records']),len(d['compensation']['records']),p['summary']['observations'])
+          PY
+      - name: Stage verified snapshot
+        run: |
+          cp index.html app.js public/
+          cp data/private-source-inventory.json public/data/
+          python3 -m scripts.split_snapshot
+          python3 -m scripts.api_lifecycle
+          python3 -m scripts.database --data public/data/jobs.json --validate-only --sqlite public/data/recruitment.sqlite
+          python3 -m scripts.compensation --data public/data/jobs.json --validate-only --sqlite public/data/compensation.sqlite
+          python3 -m scripts.growth --data public/data/jobs.json --validate-only --sqlite public/data/growth.sqlite
+      - name: Install Chromium
+        run: |
+          npm install --no-save --package-lock=false playwright@1.56.1
+          if command -v google-chrome >/dev/null; then
+            echo "CHROME_BIN=$(command -v google-chrome)" >> "$GITHUB_ENV"
+          else
+            npx playwright install --with-deps chromium
+          fi
+      - name: Browser regression with actual multi-year finance evidence
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory public >/tmp/v23-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
+          node tests/browser.mjs
+          git diff --exit-code

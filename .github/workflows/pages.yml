@@ -177,12 +177,17 @@ jobs:
         env:
           FSC_CORP_API_KEY: ${{ secrets.FSC_CORP_API_KEY }}
         run: python3 -m scripts.private_pay
+      - name: Refresh bounded multi-year private finance evidence
+        if: env.PUBLISH_ONLY != 'true'
+        env:
+          FSC_FINANCE_API_KEY: ${{ secrets.FSC_FINANCE_API_KEY }}
+        run: python3 -m scripts.private_finance_history
       - name: Persist normalized public snapshot
         if: env.PUBLISH_ONLY != 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/jobs.json data/private-source-inventory.json data/private-pay.json
+          git add data/jobs.json data/private-source-inventory.json data/private-pay.json data/private-finance-history.json
           if [ -f data/alio-finance-catalog.json ]; then git add data/alio-finance-catalog.json; fi
           if ! git diff --cached --quiet; then
             git commit -m "data: persist normalized recruitment snapshot and history"
@@ -196,6 +201,8 @@ jobs:
           from pathlib import Path
           d=json.loads(Path('data/jobs.json').read_bytes())
           p=json.loads(Path('data/private-pay.json').read_bytes())
+          h=json.loads(Path('data/private-finance-history.json').read_bytes())
+          assert isinstance(h['companies'],dict)
           assert d['jobs'] and d['growth']['records'] and d['compensation']['records']
           assert d.get('alio_detail_summary') and p['summary']['companies_with_observations'] > 0
           print("RECOVERY SNAPSHOT",len(d['jobs']),len(d['growth']['records']),len(d['compensation']['records']),p['summary']['observations'])
@@ -238,7 +245,7 @@ jobs:
           mkdir -p public/data
           cp index.html app.js public/
           cp data/jobs.json public/data/
-          cp data/private-source-inventory.json data/private-pay.json public/data/
+          cp data/private-source-inventory.json data/private-pay.json data/private-finance-history.json public/data/
           python3 -m scripts.split_snapshot
           python3 -m scripts.api_lifecycle
           python3 -m scripts.database --data public/data/jobs.json --validate-only --sqlite public/data/recruitment.sqlite

@@ -8,7 +8,7 @@ try{
  const p=await browser.newPage(),errors=[];p.on("pageerror",e=>errors.push(String(e)));
  await p.goto(url+"?release="+Date.now(),{waitUntil:"domcontentloaded"});
  await p.waitForFunction(()=>document.querySelector("#healthmetrics")?.children.length===4);
- assert.match(await p.locator("header").innerText(),/V2\.5/);
+ assert.match(await p.locator("header").innerText(),/V2\.6/);
  const r=await p.request.get(url+"data/jobs.json?release="+Date.now());assert.ok(r.ok());
  const actual=await r.json();assert.deepEqual(actual,expected);
  await p.locator('nav [data-tab="health"]').click();
@@ -49,6 +49,7 @@ try{
  const expectedSources=JSON.parse(readFileSync("public/data/private-source-inventory.json","utf8"));const sourceResponse=await p.request.get(url+"data/private-source-inventory.json?release="+Date.now());assert.ok(sourceResponse.ok());assert.deepEqual(await sourceResponse.json(),expectedSources);await p.locator('nav [data-tab="privatesources"]').click();await p.waitForFunction(()=>document.querySelector("#pslist table"));assert.equal(await p.locator("#pslist tr").count(),Math.min(60,expectedSources.rows.length)+1);
  await p.locator('nav [data-tab="quality"]').click();assert.match(await p.locator("#alio-detail-report").innerText(),/잡알리오 공식 상세 조회/);
  const expectedPay=JSON.parse(readFileSync("public/data/private-pay.json","utf8"));const privatePay=await p.request.get(url+"data/private-pay.json?release="+Date.now());assert.ok(privatePay.ok());assert.deepEqual(await privatePay.json(),expectedPay);await p.locator('nav [data-tab="privatepay"]').click();await p.waitForFunction(()=>document.querySelector("#pplist table"));assert.equal(await p.locator("#pplist tr").count(),1+Math.min(60,Object.keys(expectedPay.companies).length));
+ const expectedHistory=JSON.parse(readFileSync("public/data/private-finance-history.json","utf8"));const history=await p.request.get(url+"data/private-finance-history.json?release="+Date.now());assert.ok(history.ok());assert.deepEqual(await history.json(),expectedHistory);await p.locator('nav [data-tab="privatefinance"]').click();await p.waitForFunction(()=>document.querySelector("#pflist table"));assert.equal(await p.locator("#pflist tr").count(),1+Math.min(60,Object.keys(expectedHistory.companies).length));
  assert.deepEqual(errors,[]);
- console.log("LIVE PASS: deployed V2.5, matching public snapshot, working UI and health dashboard");
+ console.log("LIVE PASS: deployed V2.6, matching public snapshot, working UI and health dashboard");
 }finally{await browser.close()}

@@ -72,6 +72,10 @@ jobs:
           WORK24_OPEN_API_KEY: ${{ secrets.WORK24_OPEN_API_KEY }}
           WORK24_OPEN_REDISTRIBUTION_ALLOWED: ${{ vars.WORK24_OPEN_REDISTRIBUTION_ALLOWED }}
         run: python3 -m scripts.private_jobs
+      - name: Enrich verified ALIO recruitment details
+        env:
+          ALIO_API_KEY: ${{ secrets.ALIO_API_KEY }}
+        run: python3 -m scripts.alio_details --previous /tmp/previous-jobs.json
       - name: Normalize and validate canonical recruitment database
         run: python3 -m scripts.database --previous /tmp/previous-jobs.json
       - name: Download official public employer registry

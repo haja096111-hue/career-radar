@@ -27,7 +27,7 @@ jobs:
         run: |
           mkdir -p public/data
           sha256sum data/jobs.json >/tmp/v23-before
-          python3 -m scripts.private_sources --out public/data/private-source-inventory.json --force --require-industry
+          python3 -m scripts.private_sources --out public/data/private-source-inventory.json --force --require-industry --probe-incheon
           sha256sum -c /tmp/v23-before
           python3 - <<'PY'
           import json

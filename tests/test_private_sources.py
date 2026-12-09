@@ -19,3 +19,9 @@ class PrivateSourcesTests(unittest.TestCase):
     def test_probe_no_publication_or_key(self):
         def mock(url,params):return json.dumps({"status":"OK","data":{"count":1,"list":[{"rcrut_info_sn":"1","corp_nm":"Example","wage_amt":"5000"}]}}).encode()
         out=incheon_probe("secret-value",mock);self.assertEqual(out["status"],"response_verified");self.assertEqual(out["published"],0);self.assertNotIn("secret-value",str(out));self.assertNotIn("Example",str(out))
+
+    def test_direct_portal_overrides_group_only_exact(self):
+        d={"corporate_evidence":{"affiliates":{"month":"202605","reported_total":2,"records":[{"name":"A","group":"G","crno":"1234567890123"},{"name":"B","group":"G","crno":"1234567890124"}]}}}
+        policy={"portals":[{"group":"G","url":"https://example.com/group","scope":"group_portal","evidence":"https://example.com/group"}],"companies":[{"group":"G","name":"A","url":"https://example.com/company","scope":"single_company","evidence":"https://example.com/company"}],"api_policy":[]}
+        out=build(d,[],policy,[],dt.datetime(2026,12,9,tzinfo=KST))
+        self.assertEqual(out["rows"][0]["url"],"https://example.com/company");self.assertEqual(out["rows"][1]["url"],"https://example.com/group");self.assertTrue(all(x["permission"]=="unconfirmed" for x in out["rows"]))

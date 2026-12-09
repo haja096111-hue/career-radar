@@ -51,9 +51,9 @@
     },
     {
       "group": "포스코",
-      "url": "https://newsroom.posco.com/kr/",
+      "url": "https://recruit.posco.com/",
       "evidence": "https://newsroom.posco.com/kr/%ED%8F%AC%EC%8A%A4%EC%BD%94%EA%B7%B8%EB%A3%B9-%ED%8A%B8%EB%A6%AC%ED%94%8C-%EC%BD%94%EC%96%B4-%EC%9C%84%ED%95%9C-%EB%AF%B8%EB%9E%98-%EC%9D%B8%EC%9E%AC-%ED%99%95%EB%B3%B4-%EB%82%98%EC%84%A0%EB%8B%A4/",
-      "scope": "group_guide",
+      "scope": "group_portal",
       "permission": "unconfirmed",
       "mode": "link_only"
     },
@@ -69,6 +69,54 @@
       "group": "LS",
       "url": "https://www.lsholdings.com/ko/careers/recruitment-guide",
       "evidence": "https://www.lsholdings.com/ko/careers/recruitment-guide",
+      "scope": "group_guide",
+      "permission": "unconfirmed",
+      "mode": "link_only"
+    },
+    {
+      "group": "롯데",
+      "url": "https://recruit.lotte.co.kr/",
+      "evidence": "https://recruit.lotte.co.kr/",
+      "scope": "group_portal",
+      "permission": "unconfirmed",
+      "mode": "link_only"
+    },
+    {
+      "group": "CJ",
+      "url": "https://recruit.cj.net/recruit/ko/main/main/main.fo",
+      "evidence": "https://recruit.cj.net/recruit/ko/main/main/main.fo",
+      "scope": "group_portal",
+      "permission": "unconfirmed",
+      "mode": "link_only"
+    },
+    {
+      "group": "DL",
+      "url": "https://www.dlholdings.co.kr/ko/careers/careersInfo.do",
+      "evidence": "https://www.dlholdings.co.kr/ko/careers/careersInfo.do",
+      "scope": "group_guide",
+      "permission": "unconfirmed",
+      "mode": "link_only"
+    },
+    {
+      "group": "효성",
+      "url": "https://hyosung.recruiter.co.kr/",
+      "evidence": "https://hyosung.recruiter.co.kr/app/jobnotice/view?jobnoticeSn=265361&systemKindCode=MRS2",
+      "scope": "group_portal",
+      "permission": "unconfirmed",
+      "mode": "link_only"
+    },
+    {
+      "group": "코오롱",
+      "url": "https://www.kolon.com/",
+      "evidence": "https://www.kolon.com/",
+      "scope": "group_guide",
+      "permission": "unconfirmed",
+      "mode": "link_only"
+    },
+    {
+      "group": "동국제강",
+      "url": "https://www.dongkuk.com/ko/recruit/index",
+      "evidence": "https://www.dongkuk.com/ko/recruit/index",
       "scope": "group_guide",
       "permission": "unconfirmed",
       "mode": "link_only"
@@ -104,6 +152,71 @@
       "mode": "pending",
       "reason": "승인 및 고정 IP 이용조건 확인 필요.",
       "reference": "https://job.gg.go.kr/jobabaApi/apiMain.do"
+    }
+  ],
+  "companies": [
+    {
+      "group": "현대자동차",
+      "name": "현대모비스",
+      "url": "https://careers.mobis.com/jobs",
+      "evidence": "https://careers.mobis.com/jobs",
+      "scope": "single_company",
+      "permission": "unconfirmed",
+      "mode": "link_only"
+    },
+    {
+      "group": "현대자동차",
+      "name": "기아",
+      "url": "https://career.kia.com/job/jobs.kc",
+      "evidence": "https://career.kia.com/job/jobs.kc",
+      "scope": "single_company",
+      "permission": "unconfirmed",
+      "mode": "link_only"
+    },
+    {
+      "group": "현대자동차",
+      "name": "현대로템",
+      "url": "https://hyundai-rotem.recruiter.co.kr/",
+      "evidence": "https://www.hyundai-rotem.co.kr/ko/main/index.do",
+      "scope": "single_company",
+      "permission": "unconfirmed",
+      "mode": "link_only"
+    },
+    {
+      "group": "LS",
+      "name": "LS일렉트릭",
+      "url": "https://lselectric.recruiter.co.kr/",
+      "evidence": "https://lselectric.recruiter.co.kr/",
+      "scope": "single_company",
+      "permission": "unconfirmed",
+      "mode": "link_only"
+    },
+    {
+      "group": "동국제강",
+      "name": "동국제강",
+      "url": "https://www.dongkuksteel.com/ko/recruit/index",
+      "evidence": "https://www.dongkuksteel.com/ko/recruit/index",
+      "scope": "single_company",
+      "permission": "unconfirmed",
+      "mode": "link_only"
+    },
+    {
+      "group": "GS",
+      "name": "GS",
+      "url": "https://www.gs.co.kr/ko/career",
+      "evidence": "https://www.gs.co.kr/ko/career",
+      "scope": "single_company",
+      "permission": "unconfirmed",
+      "mode": "link_only"
+    },
+    {
+      "group": "한국앤컴퍼니",
+      "name": "한국타이어앤테크놀로지",
+      "url": "https://www.hankooktire.com/kr/ko/company/career/process.html",
+      "evidence": "https://www.hankooktire.com/kr/ko/company/career/process.html",
+      "scope": "single_company",
+      "permission": "unconfirmed",
+      "mode": "link_only"
     }
   ]
 }

@@ -48,6 +48,7 @@ def build(d,seeds,policy,industry,now):
             seed_index[norm(s["name"])].append(s)
     name_counts=Counter(norm(r["name"]) for r in rows)
     portals={p["group"]:p for p in policy["portals"]}
+    companies={(p["group"],norm(p["name"])):p for p in policy.get("companies",[])}
     out=[]
     for i,r in enumerate(rows):
         c=industry_index[(r["crno"],r["group"])] if r["crno"] else set()
@@ -60,11 +61,13 @@ def build(d,seeds,policy,industry,now):
         priority="technical_industry" if technical else "seed_candidate" if seed else "other_or_unknown"
         portal=portals.get(r["group"])
         if portal and portal["scope"]=="single_company" and norm(r["name"])!=norm(r["group"]):portal=None
+        direct=companies.get((r["group"],norm(r["name"]))) if name_counts[norm(r["name"])]==1 else None
+        if direct:portal=direct
         url=portal["url"] if portal else (seed.get("career_url") if seed else None)
         source_state="official_group_or_company_link" if portal else "existing_link_unreviewed" if url else "unresearched"
         out.append({"row":i,"name":r["name"],"group":r["group"],"crno":r["crno"],"industry":ind,"industry_code":code,"priority":priority,"seed_name_candidate":bool(seed),"url":url,"source_state":source_state,"scope":portal["scope"] if portal else (seed.get("link_kind") if seed else None),"evidence":portal["evidence"] if portal else None,"collection_mode":"link_only" if url else "unresearched","permission":"unconfirmed","industry_source":SOURCE if ind or code else None})
     summary={"affiliates":len(out),"groups":len({r["group"] for r in out}),"industry_matched":sum(bool(r["industry"] or r["industry_code"]) for r in out),"priorities":dict(Counter(r["priority"] for r in out)),"source_states":dict(Counter(r["source_state"] for r in out)),"automated_company_sources":0}
-    return {"month":aff["month"],"generated_at":now.isoformat(),"summary":summary,"rows":out,"portals":policy["portals"],"api_policy":policy["api_policy"]}
+    return {"month":aff["month"],"generated_at":now.isoformat(),"summary":summary,"rows":out,"portals":policy["portals"],"companies":policy.get("companies",[]),"api_policy":policy["api_policy"]}
 def incheon_probe(key,fetch=read_https):
     if not key:return {"status":"missing_key"}
     try:
@@ -76,7 +79,7 @@ def incheon_probe(key,fetch=read_https):
         return {"status":"response_verified","page_rows":len(rows),"reported_count":d["data"].get("count") if str(d["data"].get("count")).isdigit() else None,"field_counts":{f:sum(bool(txt(x.get(f))) for x in rows) for f in fields},"published":0}
     except Exception as e:return {"status":"failed","error_type":type(e).__name__}
 def main():
-    p=argparse.ArgumentParser();p.add_argument("--data",default="data/jobs.json");p.add_argument("--out",default="data/private-source-inventory.json");p.add_argument("--force",action="store_true");p.add_argument("--require-industry",action="store_true");a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument("--data",default="data/jobs.json");p.add_argument("--out",default="data/private-source-inventory.json");p.add_argument("--force",action="store_true");p.add_argument("--require-industry",action="store_true");p.add_argument("--probe-incheon",action="store_true");a=p.parse_args()
     now=dt.datetime.now(KST);path=pathlib.Path(a.out);d=json.loads(pathlib.Path(a.data).read_bytes())
     seeds=json.loads((ROOT/"data/employer-seeds.json").read_bytes())["rows"];policy=json.loads((ROOT/"config/private-source-policy.json").read_bytes())
     prev=json.loads(path.read_bytes()) if path.exists() else {};month=d["corporate_evidence"]["affiliates"]["month"]
@@ -101,5 +104,5 @@ def main():
     if a.require_industry and not out["summary"]["industry_matched"]:raise SystemExit("no exact legal ID industry matches")
     path.parent.mkdir(parents=True,exist_ok=True);atomic_write(path,out)
     print("PRIVATE SOURCE INVENTORY",json.dumps({"industry_state":state,**out["summary"]},ensure_ascii=False))
-    print("INCHEON PROBE",json.dumps(incheon_probe(os.getenv("INCHEON_JOBS_API_KEY","").strip()),ensure_ascii=False))
+    if a.probe_incheon:print("INCHEON PROBE",json.dumps(incheon_probe(os.getenv("INCHEON_JOBS_API_KEY","").strip()),ensure_ascii=False))
 if __name__=="__main__":main()

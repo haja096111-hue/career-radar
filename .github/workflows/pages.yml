@@ -136,7 +136,6 @@ jobs:
       - name: Refresh V2.3 industry and permission inventory
         env:
           FTC_COMPANY_API_KEY: ${{ secrets.FTC_COMPANY_API_KEY }}
-          INCHEON_JOBS_API_KEY: ${{ secrets.INCHEON_JOBS_API_KEY }}
         run: python3 -m scripts.private_sources
       - name: Persist normalized public snapshot
         run: |

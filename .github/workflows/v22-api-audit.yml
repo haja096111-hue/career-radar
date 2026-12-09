@@ -91,6 +91,7 @@ jobs:
           python3 -m scripts.compensation --data public/data/jobs.json --validate-only --sqlite public/data/compensation.sqlite
           python3 -m scripts.growth --data public/data/jobs.json --validate-only --sqlite public/data/growth.sqlite
           python3 -m scripts.split_snapshot
+          python3 -m scripts.api_lifecycle
           cp index.html app.js public/
       - name: Install browser
         run: |

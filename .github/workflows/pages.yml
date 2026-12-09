@@ -171,6 +171,7 @@ jobs:
           cp index.html app.js public/
           cp data/jobs.json public/data/
           python3 -m scripts.split_snapshot
+          python3 -m scripts.api_lifecycle
           python3 -m scripts.database --data public/data/jobs.json --validate-only --sqlite public/data/recruitment.sqlite
           python3 -c 'import json; from scripts.quality import verify; verify(json.load(open("public/data/jobs.json")))'
           python3 -m scripts.compensation --data public/data/jobs.json --validate-only --sqlite public/data/compensation.sqlite

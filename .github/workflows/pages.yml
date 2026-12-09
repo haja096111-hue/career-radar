@@ -36,7 +36,7 @@ jobs:
       - name: Collection unit tests (mock responses)
         run: |
           python3 -m unittest discover -s tests -p 'test_*.py' -v
-          node --test tests/alio-finance-plan.mjs
+          node --test tests/alio-finance-plan.mjs tests/recommendation.mjs
       - name: Preserve previous snapshot for change tracking
         if: env.PUBLISH_ONLY != 'true'
         run: cp data/jobs.json /tmp/previous-jobs.json
@@ -239,11 +239,12 @@ jobs:
       - name: Validate and stage public files
         run: |
           node --check app.js
+          node --check recommendation.js
           node --check tests/browser.mjs
           node --check tests/live.mjs
           python3 -m json.tool data/jobs.json >/dev/null
           mkdir -p public/data
-          cp index.html app.js public/
+          cp index.html app.js recommendation.js public/
           cp data/jobs.json public/data/
           cp data/private-source-inventory.json data/private-pay.json data/private-finance-history.json public/data/
           python3 -m scripts.split_snapshot

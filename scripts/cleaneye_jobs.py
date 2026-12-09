@@ -19,6 +19,11 @@ def rows(raw, unpaged=False):
     root=ET.fromstring(raw)
     code=(root.findtext(".//resultCode") or "").strip()
     items=root.findall(".//item")
+    message=(root.findtext(".//resultMsg") or "").strip()
+    no_data=bool(re.search(r"NO[_ ]?DATA|NODATA|데이터.{0,8}없|조회.{0,8}없|결과.{0,8}없",message,re.I))
+    if root.tag=="response" and unpaged and code in ("3","03") and not items and no_data:
+        print("CLEANEYE CONFIRMED EMPTY RESPONSE")
+        return []
     if root.tag!="response" or code not in ("0","00","0000"):
         print("CLEANEYE STATUS",code if re.fullmatch(r"[0-9]{1,4}",code) else "unknown","items",len(items))
         raise ValueError("unexpected API status")
@@ -46,8 +51,9 @@ def normalize(r,code,now,keys=()):
     title=val(r,"ENT_TITLE")
     if not re.fullmatch(r"[A-Za-z0-9_-]{1,80}",ident) or not company or not title:
         raise ValueError("missing posting identity")
-    if val(r,"SIDO_CD") and val(r,"SIDO_CD")!=code:
-        raise ValueError("region mismatch")
+    # SIDO_CD in the response has a different representation from the request catalog.
+    # The request code is provenance, not a claim about actual work location.
+    # NO is the documented unique posting number; deduplicate across query regions.
     url=val(r,"URL")
     try:
         p=safe_url(url)
@@ -61,7 +67,7 @@ def normalize(r,code,now,keys=()):
     career=" · ".join(dict.fromkeys(x for x in rawtypes if re.search("신입|경력",x)))
     posted=safe_date(val(r,"PUB_DATE"))
     deadline=safe_date(val(r,"PUB_END_DATE"))
-    j={"id":"cleaneye:"+code+":"+ident,"company":company,"title":title,"url":url or SEARCH,
+    j={"id":"cleaneye:"+ident,"company":company,"title":title,"url":url or SEARCH,
        "application_url":url,"evidence":SOURCE,"source":"클린아이 지방공공기관 채용 API","source_id":"cleaneye",
        "collection_method":"api","public_sector":True,"institution_type":" · ".join(x for x in (val(r,"ENT_GB"),val(r,"ENT_KIND")) if x),
        "region":val(r,"WORK_PLACE"),"employment":hire,"career_type":career,
@@ -86,14 +92,18 @@ def collect(key,sido_key,now,fetch=read_https):
             print("CLEANEYE REGION RESPONSE ERROR",code,type(exc).__name__,str(exc) if type(exc) is ValueError and str(exc) in ("incomplete result","unexpected API status","unsafe XML") else "unclassified")
             raise
         result={}
+        mismatch=0
         for row in raw:
+            raw_code=val(row,"SIDO_CD")
+            if raw_code and raw_code!=code:
+                mismatch+=1
             try:j=normalize(row,code,now,(key,sido_key))
             except ValueError as exc:
                 print("CLEANEYE ROW ERROR",code,str(exc) if str(exc) in ("missing posting identity","region mismatch","credential in row","invalid URL","credential parameter prohibited","reversed dates","invalid date") else "unclassified",{"id_present":bool(row.get("NO")),"company_present":bool(row.get("ENT_NAME")),"title_present":bool(row.get("ENT_TITLE"))})
                 raise
             if j["id"] in result and j!=result[j["id"]]:raise ValueError("conflicting posting ID")
             result[j["id"]]=j
-        print("CLEANEYE REGION OK",code,len(raw),len(result))
+        print("CLEANEYE REGION OK",code,len(raw),len(result),"region representation differences",mismatch)
         return code,len(raw),list(result.values())
     def attempt(code):
         for i in range(2):
@@ -106,9 +116,17 @@ def collect(key,sido_key,now,fetch=read_https):
         return code,{"status":"failed","error_type":failure},[]
     with ThreadPoolExecutor(max_workers=3) as pool:
         results=list(pool.map(attempt,sorted(codes)))
-    jobs=[j for _,_,items in results for j in items]
+    jobs={}
+    conflicts=set()
+    for _,_,items in results:
+        for j in items:
+            ident=j["id"]
+            if ident in jobs and j!=jobs[ident]:conflicts.add(ident)
+            jobs[ident]=j
+    for ident in conflicts:jobs.pop(ident,None)
+    print("CLEANEYE CROSS-REGION CONFLICTS",len(conflicts))
     if not jobs:raise ValueError("all regions empty")
-    return jobs,{code:info for code,info,_ in results}
+    return list(jobs.values()),{code:info for code,info,_ in results}
 
 def run(d,now,key,sido_key,fetch=read_https):
     coverage={}

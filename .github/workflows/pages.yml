@@ -60,6 +60,11 @@ jobs:
         env:
           ALIO_API_KEY: ${{ secrets.ALIO_API_KEY }}
         run: python3 -m scripts.public_jobs
+      - name: Collect official Cleaneye regional recruitment
+        env:
+          CLEANEYE_API_KEY: ${{ secrets.CLEANEYE_API_KEY }}
+          CLEANEYE_SIDO_API_KEY: ${{ secrets.CLEANEYE_SIDO_API_KEY }}
+        run: python3 -m scripts.cleaneye_jobs
       - name: Collect approved Work24 private recruitment
         env:
           WORK24_JOBS_API_KEY: ${{ secrets.WORK24_JOBS_API_KEY }}
@@ -118,6 +123,16 @@ jobs:
           assert {r['id'] for r in old.get('growth',{}).get('records',[])} <= {r['id'] for r in new['growth']['records']}
           print("GROWTH RECORD IDS PRESERVED")
           PY
+      - name: Refresh official FTC group directory monthly
+        env:
+          FTC_GROUP_API_KEY: ${{ secrets.FTC_GROUP_API_KEY }}
+        run: python3 -m scripts.ftc_directory
+      - name: Refresh verified affiliate and corporate finance evidence
+        env:
+          FTC_AFFILIATE_API_KEY: ${{ secrets.FTC_AFFILIATE_API_KEY }}
+          FSC_CORP_API_KEY: ${{ secrets.FSC_CORP_API_KEY }}
+          FSC_FINANCE_API_KEY: ${{ secrets.FSC_FINANCE_API_KEY }}
+        run: python3 -m scripts.corporate_evidence
       - name: Persist normalized public snapshot
         run: |
           git config user.name "github-actions[bot]"
@@ -165,6 +180,8 @@ jobs:
           mkdir -p public/data
           cp index.html app.js public/
           cp data/jobs.json public/data/
+          python3 -m scripts.split_snapshot
+          python3 -m scripts.api_lifecycle
           python3 -m scripts.database --data public/data/jobs.json --validate-only --sqlite public/data/recruitment.sqlite
           python3 -c 'import json; from scripts.quality import verify; verify(json.load(open("public/data/jobs.json")))'
           python3 -m scripts.compensation --data public/data/jobs.json --validate-only --sqlite public/data/compensation.sqlite

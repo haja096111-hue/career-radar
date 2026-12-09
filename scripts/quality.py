@@ -33,7 +33,7 @@ def detail_identity(url):
     return None
 
 def link_kind(j):
-    if j.get("source_id")=="alio_csv":return "search"
+    if j.get("source_id")=="alio_csv" or (j.get("source_id")=="cleaneye" and not j.get("application_url")):return "search"
     return "detail_id" if detail_identity(j["url"]) else "unverified_scope"
 
 def status(j,now):

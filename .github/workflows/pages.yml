@@ -123,6 +123,10 @@ jobs:
           assert {r['id'] for r in old.get('growth',{}).get('records',[])} <= {r['id'] for r in new['growth']['records']}
           print("GROWTH RECORD IDS PRESERVED")
           PY
+      - name: Refresh official FTC group directory monthly
+        env:
+          FTC_GROUP_API_KEY: ${{ secrets.FTC_GROUP_API_KEY }}
+        run: python3 -m scripts.ftc_directory
       - name: Persist normalized public snapshot
         run: |
           git config user.name "github-actions[bot]"

@@ -43,6 +43,24 @@ def xml_summary(raw):
     names=sorted({tag(el.tag) for el in root.iter() if re.fullmatch(r"[A-Za-z_][A-Za-z0-9_-]{0,63}",tag(el.tag))})
     return {"root":tag(root.tag) if re.fullmatch(r"[A-Za-z_][A-Za-z0-9_-]{0,63}",tag(root.tag)) else "other","fields":names[:100],"item_count":sum(tag(x.tag).lower() in ("item","row") for x in root.iter())}
 
+def ftc_groups(raw):
+    if len(raw)>8_000_000 or re.search(br"<!\\s*(DOCTYPE|ENTITY)",raw,re.I):raise ValueError("unsafe XML")
+    root=ET.fromstring(raw)
+    local=lambda tag:tag.rsplit("}",1)[-1]
+    statuses=[(el.text or "").strip() for el in root.iter() if local(el.tag)=="resultCode"]
+    if not statuses or any(code not in ("00","0","0000") for code in statuses):raise ValueError("FTC status")
+    groups=[]
+    for parent in root.iter():
+        fields={local(el.tag):(el.text or "").strip() for el in parent}
+        if fields.get("unityGrupCode") and fields.get("unityGrupNm"):
+            code=fields["unityGrupCode"]
+            if not re.fullmatch(r"[A-Za-z0-9]{1,20}",code):raise ValueError("FTC group code")
+            groups.append(code)
+    totals=[(el.text or "").strip() for el in root.iter() if local(el.tag)=="totalCount"]
+    total=int(totals[0]) if totals and totals[0].isdigit() else None
+    if not groups or len(set(groups))!=len(groups) or (total is not None and total<len(groups)):raise ValueError("FTC missing or inconsistent group rows")
+    return {"rows":len(groups),"reported_total":total}
+
 def probe(kind,key):
     if kind=="alio":
         rows,total=public_jobs.request(key,1)
@@ -51,7 +69,7 @@ def probe(kind,key):
         return {"rows":len(rows),"normalized":valid,"reported_total":total}
     if kind in ("general","open"):
         if kind=="general":
-            raw=read_https(private_jobs.ROOT+private_jobs.SPECS[private_jobs.GENERAL][0],{"authKey":key,"callTp":"L","returnType":"XML","startPage":1,"display":10,"coTp":"01"})
+            raw=read_https(private_jobs.ROOT+private_jobs.SPECS[private_jobs.GENERAL][0],{"authKey":key,"callTp":"L","returnType":"XML","startPage":1,"display":10})
             try:rows,total=private_jobs.parse_xml(raw,private_jobs.GENERAL)
             except ValueError:
                 # Safe structural diagnosis: root tag, numeric status only.
@@ -59,7 +77,7 @@ def probe(kind,key):
                     root=ET.fromstring(raw)
                     code=root.findtext(".//resultCode") or root.findtext(".//errorCode") or ""
                     name=root.tag.rsplit("}",1)[-1]
-                    print("WORK24 GENERAL DIAGNOSTIC",json.dumps({"root":name if re.fullmatch(r"[A-Za-z_][A-Za-z0-9_-]{0,63}",name) else "other","code":code if re.fullmatch(r"[0-9]{1,8}",code) else None,"total_present":root.find("total") is not None}))
+                    print("WORK24 GENERAL DIAGNOSTIC",json.dumps({"root":name if re.fullmatch(r"[A-Za-z_][A-Za-z0-9_-]{0,63}",name) else "other","code":code if re.fullmatch(r"[0-9]{1,8}",code) else None,"total_present":root.find("total") is not None,"fields":sorted({e.tag for e in root.iter() if re.fullmatch(r"[A-Za-z_][A-Za-z0-9_-]{0,63}",e.tag)})[:40],"known_error":next((v for v in ("INVALID_AUTH_KEY","SERVICE_KEY_IS_NOT_REGISTERED_ERROR","SERVICE_ACCESS_DENIED_ERROR","UNREGISTERED_KEY","NO_DATA") if any((e.text or "").strip()==v for e in root.iter())),None)}))
                 except ET.ParseError:print("WORK24 GENERAL DIAGNOSTIC non-XML")
                 raise
         else:rows,total=private_jobs.request(key,private_jobs.OPEN,{},1)
@@ -72,11 +90,11 @@ def probe(kind,key):
     if kind=="ftc":
         month=str(dt.datetime.now(public_jobs.KST).year)+"05"
         raw=read_https("https://apis.data.go.kr/1130000/appnGroupSttusList/appnGroupSttusListApi",{"ServiceKey":key,"pageNo":1,"numOfRows":10,"presentnYear":month})
-        try:return {**xml_summary(raw),"requested_month":month}
+        try:return {**ftc_groups(raw),"requested_month":month}
         except ValueError:
             try:
                 root=ET.fromstring(raw);code=root.findtext(".//resultCode") or root.findtext(".//returnReasonCode") or ""
-                print("FTC DIAGNOSTIC",json.dumps({"requested_month":month,"code":code if re.fullmatch(r"[0-9]{1,8}",code) else None}))
+                print("FTC DIAGNOSTIC",json.dumps({"requested_month":month,"code":code if re.fullmatch(r"[0-9]{1,8}",code) else None,"fields":sorted({e.tag for e in root.iter() if re.fullmatch(r"[A-Za-z_][A-Za-z0-9_-]{0,63}",e.tag)})[:60]}))
             except ET.ParseError:print("FTC DIAGNOSTIC non-XML")
             raise
     if kind=="dart":

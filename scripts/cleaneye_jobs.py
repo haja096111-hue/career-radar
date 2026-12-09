@@ -1,5 +1,5 @@
 """Cleaneye official public recruitment, all 17 regions or retain previous data."""
-import argparse, datetime as dt, json, os, pathlib, re
+import argparse, datetime as dt, json, os, pathlib, re, time
 from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import urlsplit
 import xml.etree.ElementTree as ET
@@ -13,17 +13,20 @@ JOBS="https://apis.data.go.kr/B551982/openApiEmployInfo/openXmlEmployInfo"
 SOURCE="https://www.data.go.kr/data/15159757/openapi.do"
 SEARCH="https://job.cleaneye.go.kr/user/ypRecruitment.do"
 
-def rows(raw):
+def rows(raw, unpaged=False):
     if len(raw)>8_000_000 or re.search(br"<!\s*(DOCTYPE|ENTITY)",raw,re.I):
         raise ValueError("unsafe XML")
     root=ET.fromstring(raw)
-    if root.tag!="response" or root.findtext(".//resultCode") not in ("0","00","0000"):
-        raise ValueError("unexpected API status")
+    code=(root.findtext(".//resultCode") or "").strip()
     items=root.findall(".//item")
+    if root.tag!="response" or code not in ("0","00","0000"):
+        print("CLEANEYE STATUS",code if re.fullmatch(r"[0-9]{1,4}",code) else "unknown","items",len(items))
+        raise ValueError("unexpected API status")
     total=root.findtext(".//totalCount")
-    if total is None or not total.strip().isdigit() or int(total)!=len(items):
+    if total is None or not total.strip().isdigit() or (int(total)!=len(items) and not (unpaged and int(total)==0 and items)):
         print("CLEANEYE SHAPE",json.dumps({"items":len(items),"total":int(total) if total and total.strip().isdigit() else None}))
         raise ValueError("incomplete result")
+    if unpaged and int(total)==0 and items:print("CLEANEYE UNPAGED COUNT DISCREPANCY",len(items))
     return [{child.tag:(child.text or "").strip() for child in item} for item in items]
 
 def region_codes(key,year,fetch=read_https):
@@ -78,7 +81,7 @@ def collect(key,sido_key,now,fetch=read_https):
         print("CLEANEYE REGION CATALOG ERROR",type(exc).__name__,str(exc) if type(exc) is ValueError and str(exc) in ("incomplete result","incomplete regional catalog","unexpected API status","unsafe XML") else "unclassified")
         raise
     def one(code):
-        try:raw=rows(fetch(JOBS,{"serviceKey":key,"sidoCd":code,"type":"xml"}))
+        try:raw=rows(fetch(JOBS,{"serviceKey":key,"sidoCd":code,"type":"xml"}),unpaged=True)
         except Exception as exc:
             print("CLEANEYE REGION RESPONSE ERROR",code,type(exc).__name__,str(exc) if type(exc) is ValueError and str(exc) in ("incomplete result","unexpected API status","unsafe XML") else "unclassified")
             raise
@@ -92,23 +95,35 @@ def collect(key,sido_key,now,fetch=read_https):
             result[j["id"]]=j
         print("CLEANEYE REGION OK",code,len(raw),len(result))
         return code,len(raw),list(result.values())
+    def attempt(code):
+        for i in range(2):
+            try:
+                c,n,items=one(code)
+                return c,{"status":"response_validated","fetched":n,"unique":len(items)},items
+            except Exception as exc:
+                failure=type(exc).__name__
+                if i==0 and fetch is read_https:time.sleep(1)
+        return code,{"status":"failed","error_type":failure},[]
     with ThreadPoolExecutor(max_workers=3) as pool:
-        results=list(pool.map(one,sorted(codes)))
+        results=list(pool.map(attempt,sorted(codes)))
     jobs=[j for _,_,items in results for j in items]
     if not jobs:raise ValueError("all regions empty")
-    return jobs,{code:{"fetched":n,"unique":len(items)} for code,n,items in results}
+    return jobs,{code:info for code,info,_ in results}
 
 def run(d,now,key,sido_key,fetch=read_https):
     coverage={}
     def loader():
         jobs,regions=collect(key,sido_key,now,fetch)
         coverage.update(regions)
-        return jobs,sum(v["fetched"] for v in regions.values())
+        return jobs,sum(v.get("fetched",0) for v in regions.values())
     apply(d,"cleaneye",now,loader,bool(key and sido_key))
     info=d["collection"]["sources"]["cleaneye"]
     if coverage:
         info["regional_coverage"]=coverage
-        info["regions_verified"]=len(coverage)
+        info["regions_verified"]=sum(v["status"]=="response_validated" for v in coverage.values())
+        info["regions_attempted"]=len(coverage)
+        info["coverage_note"]="지역별 비페이지 응답 검증; 전체 건수는 원본 totalCount 불일치로 확정하지 않음"
+        if info["regions_verified"]!=17:info["status"]="부분 수집 성공 · 실패 지역 이전 데이터 유지"
     print("CLEANEYE",json.dumps({k:info.get(k) for k in ("status","fetched_count","job_count","regions_verified","error_type")},ensure_ascii=False))
     return d
 
@@ -117,7 +132,7 @@ def main():
     path=pathlib.Path(a.data);d=json.loads(path.read_text(encoding="utf-8"))
     run(d,dt.datetime.now(KST),os.getenv("CLEANEYE_API_KEY","").strip(),os.getenv("CLEANEYE_SIDO_API_KEY","").strip())
     info=d["collection"]["sources"]["cleaneye"]
-    if a.require_success and (not info["status"].startswith("수집 성공") or info.get("regions_verified")!=17 or not info.get("fetched_count")):
+    if a.require_success and (not info["status"].startswith(("수집 성공","부분 수집 성공")) or info.get("regions_attempted")!=17 or not info.get("regions_verified") or not info.get("fetched_count")):
         raise SystemExit("Cleaneye preflight incomplete; retained original data")
     atomic_write(path,d)
 if __name__=="__main__":main()

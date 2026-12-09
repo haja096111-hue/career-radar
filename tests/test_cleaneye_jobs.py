@@ -31,3 +31,17 @@ class CleaneyeTests(unittest.TestCase):
         self.assertEqual(d["collection"]["sources"]["cleaneye"]["error_type"],"TimeoutError")
     def test_incomplete(self):
         with self.assertRaises(ValueError):rows(b"<response><header><resultCode>00</resultCode></header><body><totalCount>1</totalCount></body></response>")
+
+    def test_unpaged_count_discrepancy(self):
+        raw=xml([fixture("007001")]).replace(b"<totalCount>1",b"<totalCount>0")
+        self.assertEqual(len(rows(raw,unpaged=True)),1)
+        with self.assertRaises(ValueError):rows(raw)
+    def test_failed_region_retained(self):
+        def mixed(url,params):
+            if url==JOBS and params["sidoCd"]=="007001":raise TimeoutError()
+            return fetch(url,params)
+        d={"jobs":[{"id":"old"}]}
+        run(d,NOW,"a-long-test-key","b-long-test-key",mixed)
+        self.assertEqual(len(d["jobs"]),17)
+        self.assertEqual(d["collection"]["sources"]["cleaneye"]["regions_verified"],16)
+        self.assertTrue(d["collection"]["sources"]["cleaneye"]["status"].startswith("부분"))

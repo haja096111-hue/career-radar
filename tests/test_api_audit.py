@@ -27,3 +27,9 @@ class ApiAuditTest(unittest.TestCase):
         self.assertEqual(xml_summary(b"<response><header><resultCode>00</resultCode></header><body><items><item><title>secret text</title></item></items></body></response>")["item_count"],1)
         for raw in (b"<html/>",b"<response><header><resultCode>30</resultCode></header><body/></response>",b"<!DOCTYPE x><x/>"):
             with self.assertRaises(ValueError): xml_summary(raw)
+
+    def test_ftc_documented_rows(self):
+        from scripts.api_audit import ftc_groups
+        raw=b"<response><resultCode>00</resultCode><totalCount>2</totalCount><record><unityGrupCode>K1000032</unityGrupCode><unityGrupNm>test</unityGrupNm></record></response>"
+        self.assertEqual(ftc_groups(raw),{"rows":1,"reported_total":2})
+        with self.assertRaises(ValueError):ftc_groups(b"<response><resultCode>00</resultCode></response>")

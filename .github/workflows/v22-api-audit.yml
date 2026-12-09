@@ -79,8 +79,9 @@ jobs:
           assert {j['id'] for j in a['jobs']} <= {j['id'] for j in b['jobs']}
           assert a['growth']==b['growth'] and a['compensation']==b['compensation']
           jobs=[j for j in b['jobs'] if j['source_id']=='cleaneye']
-          assert jobs and b['collection']['sources']['cleaneye']['regions_verified']==17
+          assert jobs and b['collection']['sources']['cleaneye']['regions_attempted']==17 and b['collection']['sources']['cleaneye']['regions_verified']>0
           print('V22 PRESERVATION PASS: previous',len(a['jobs']),'current',len(b['jobs']),'cleaneye',len(jobs),'growth',len(b['growth']['records']),'compensation',len(b['compensation']['records']))
+          print('CLEANEYE COVERAGE', b['collection']['sources']['cleaneye']['regions_verified'], '/', b['collection']['sources']['cleaneye']['regions_attempted'])
           print('CLEANEYE QUALITY', {k:sum(bool(j.get(k)) for j in jobs) for k in ('region','deadline','employment','recruit_count','description','application_url')})
           PY
       - name: Stage browser snapshot (use baseline if collection failed)

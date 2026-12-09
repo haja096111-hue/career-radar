@@ -100,6 +100,21 @@ jobs:
           python3 -m scripts.ftc_directory --data public/data/jobs.json --force --require-success
           python3 -m scripts.split_snapshot
           python3 -m scripts.api_lifecycle
+      - name: Verify complete affiliate directory and FSC evidence
+        env:
+          FTC_AFFILIATE_API_KEY: ${{ secrets.FTC_AFFILIATE_API_KEY }}
+          FSC_CORP_API_KEY: ${{ secrets.FSC_CORP_API_KEY }}
+          FSC_FINANCE_API_KEY: ${{ secrets.FSC_FINANCE_API_KEY }}
+        run: |
+          cp public/data/jobs.json /tmp/pre-corporate.json
+          python3 -m scripts.corporate_evidence --data public/data/jobs.json --force --require-success
+          python3 - <<'PY'
+          import json
+          a=json.load(open('/tmp/pre-corporate.json')); b=json.load(open('public/data/jobs.json'))
+          assert all(a[k]==b[k] for k in a if k!='corporate_evidence')
+          print("CORPORATE PRESERVATION PASS")
+          PY
+          python3 -m scripts.split_snapshot
       - name: Install browser
         run: |
           npm install --no-save --package-lock=false playwright@1.56.1

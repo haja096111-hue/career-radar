@@ -41,10 +41,11 @@ try{
  assert.equal(await p.locator("#strategycards table").count(),1);
  if(coverage)assert.match(await p.locator("#strategycoverage").innerText(),new RegExp("발견 기관코드 "+coverage.catalog_total));
  const coreResponse=await p.request.get(url+"data/core.json?release="+Date.now());assert.ok(coreResponse.ok());const core=await coreResponse.json();const ref=core.growth_ref;assert.ok(/^growth-[a-f0-9]{24}\.json$/.test(ref.file));delete core.growth_ref;
- const side=await p.request.get(url+"data/"+ref.file);assert.ok(side.ok());core.growth=await side.json();assert.deepEqual(core,expected);
+ const side=await p.request.get(url+"data/"+ref.file);assert.ok(side.ok());core.growth=await side.json();if(core.corporate_ref){const c=core.corporate_ref;delete core.corporate_ref;const res=await p.request.get(url+'data/'+c.file);assert.ok(res.ok());core.corporate_evidence=await res.json()}assert.deepEqual(core,expected);
  await p.locator('nav [data-tab="apilifecycle"]').click();await p.waitForFunction(()=>document.querySelector("#apilifemetrics")?.children.length===3);
  assert.equal(await p.locator("#apilifelist tr").count(),35);
  await p.locator('nav [data-tab="ftcdirectory"]').click();assert.equal(await p.locator("#ftclist tr").count(),1+(expected.ftc_directory?.records?.length||0));
+ await p.locator('nav [data-tab="corporate"]').click();await p.waitForFunction(()=>document.querySelector("#corplist table"));assert.equal(await p.locator("#corplist tr").count(),1+Math.min(60,expected.corporate_evidence?.affiliates?.records?.length||0));
  assert.deepEqual(errors,[]);
  console.log("LIVE PASS: deployed V2.2, matching public snapshot, working UI and health dashboard");
 }finally{await browser.close()}

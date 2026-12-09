@@ -127,6 +127,12 @@ jobs:
         env:
           FTC_GROUP_API_KEY: ${{ secrets.FTC_GROUP_API_KEY }}
         run: python3 -m scripts.ftc_directory
+      - name: Refresh verified affiliate and corporate finance evidence
+        env:
+          FTC_AFFILIATE_API_KEY: ${{ secrets.FTC_AFFILIATE_API_KEY }}
+          FSC_CORP_API_KEY: ${{ secrets.FSC_CORP_API_KEY }}
+          FSC_FINANCE_API_KEY: ${{ secrets.FSC_FINANCE_API_KEY }}
+        run: python3 -m scripts.corporate_evidence
       - name: Persist normalized public snapshot
         run: |
           git config user.name "github-actions[bot]"

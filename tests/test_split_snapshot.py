@@ -14,3 +14,8 @@ class SplitTests(unittest.TestCase):
             self.assertEqual(core,d)
             d["growth"]["records"].append({"id":"g2"});split(d,tmp)
             self.assertNotEqual(json.loads((p/"core.json").read_bytes())["growth_ref"]["file"],ref["file"])
+
+    def test_corporate_sidecar(self):
+        d={"growth":{"records":[]},"corporate_evidence":{"affiliates":{"records":[{"name":"x"}]}}}
+        with tempfile.TemporaryDirectory() as tmp:
+            split(d,tmp);p=pathlib.Path(tmp);c=json.loads((p/"core.json").read_bytes());self.assertNotIn("corporate_evidence",c);self.assertEqual(json.loads((p/c["corporate_ref"]["file"]).read_bytes()),d["corporate_evidence"])

@@ -141,11 +141,15 @@ jobs:
         env:
           FTC_COMPANY_API_KEY: ${{ secrets.FTC_COMPANY_API_KEY }}
         run: python3 -m scripts.private_sources
+      - name: Refresh bounded official private pay evidence
+        env:
+          FSC_CORP_API_KEY: ${{ secrets.FSC_CORP_API_KEY }}
+        run: python3 -m scripts.private_pay
       - name: Persist normalized public snapshot
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/jobs.json data/private-source-inventory.json
+          git add data/jobs.json data/private-source-inventory.json data/private-pay.json
           if [ -f data/alio-finance-catalog.json ]; then git add data/alio-finance-catalog.json; fi
           if ! git diff --cached --quiet; then
             git commit -m "data: persist normalized recruitment snapshot and history"
@@ -188,7 +192,7 @@ jobs:
           mkdir -p public/data
           cp index.html app.js public/
           cp data/jobs.json public/data/
-          cp data/private-source-inventory.json public/data/
+          cp data/private-source-inventory.json data/private-pay.json public/data/
           python3 -m scripts.split_snapshot
           python3 -m scripts.api_lifecycle
           python3 -m scripts.database --data public/data/jobs.json --validate-only --sqlite public/data/recruitment.sqlite

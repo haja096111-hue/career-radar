@@ -1,0 +1,63 @@
+name: V2.2 read-only API inventory and verification
+on:
+  push:
+    branches: [v2.2-api-foundation]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install existing test dependency
+        run: pip install openpyxl==3.1.5
+      - name: Regression and audit unit tests
+        run: |
+          python3 -m unittest discover -s tests -p 'test_*.py' -v
+          node --test tests/alio-finance-plan.mjs
+      - name: Read-only API probes and lifecycle inventory
+        env:
+          ALIO_API_KEY: ${{ secrets.ALIO_API_KEY }}
+          WORK24_JOBS_API_KEY: ${{ secrets.WORK24_JOBS_API_KEY }}
+          WORK24_OPEN_API_KEY: ${{ secrets.WORK24_OPEN_API_KEY }}
+          CLEANEYE_API_KEY: ${{ secrets.CLEANEYE_API_KEY }}
+          CLEANEYE_SIDO_API_KEY: ${{ secrets.CLEANEYE_SIDO_API_KEY }}
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+          FTC_GROUP_API_KEY: ${{ secrets.FTC_GROUP_API_KEY }}
+          FTC_AFFILIATE_API_KEY: ${{ secrets.FTC_AFFILIATE_API_KEY }}
+          FTC_COMPANY_API_KEY: ${{ secrets.FTC_COMPANY_API_KEY }}
+          FTC_FINANCE_API_KEY: ${{ secrets.FTC_FINANCE_API_KEY }}
+          FTC_HOLDING_API_KEY: ${{ secrets.FTC_HOLDING_API_KEY }}
+          FSC_CORP_API_KEY: ${{ secrets.FSC_CORP_API_KEY }}
+          FSC_FINANCE_API_KEY: ${{ secrets.FSC_FINANCE_API_KEY }}
+          FSC_DISCLOSURE_API_KEY: ${{ secrets.FSC_DISCLOSURE_API_KEY }}
+          NTS_BUSINESS_API_KEY: ${{ secrets.NTS_BUSINESS_API_KEY }}
+          QNET_EXAM_API_KEY: ${{ secrets.QNET_EXAM_API_KEY }}
+          QNET_QUALIFICATION_API_KEY: ${{ secrets.QNET_QUALIFICATION_API_KEY }}
+          QNET_EXAM_STANDARD_API_KEY: ${{ secrets.QNET_EXAM_STANDARD_API_KEY }}
+          NCS_API_KEY: ${{ secrets.NCS_API_KEY }}
+          WORK_LEARNING_COMP_UNIT_API_KEY: ${{ secrets.WORK_LEARNING_COMP_UNIT_API_KEY }}
+          SKILL_COMPETITION_API_KEY: ${{ secrets.SKILL_COMPETITION_API_KEY }}
+          KOSIS_API_KEY: ${{ secrets.KOSIS_API_KEY }}
+          KOSIS_INDICATOR_API_KEY: ${{ secrets.KOSIS_INDICATOR_API_KEY }}
+          BUSAN_JOBS_API_KEY: ${{ secrets.BUSAN_JOBS_API_KEY }}
+          SEOUL_EDU_JOBS_API_KEY: ${{ secrets.SEOUL_EDU_JOBS_API_KEY }}
+          INCHEON_JOBS_API_KEY: ${{ secrets.INCHEON_JOBS_API_KEY }}
+          WORK24_TRAINING_API_KEY: ${{ secrets.WORK24_TRAINING_API_KEY }}
+          WORK24_CONSORTIUM_API_KEY: ${{ secrets.WORK24_CONSORTIUM_API_KEY }}
+          WORK24_WORK_LEARNING_API_KEY: ${{ secrets.WORK24_WORK_LEARNING_API_KEY }}
+          WORK24_EMPLOYMENT_PROGRAM_API_KEY: ${{ secrets.WORK24_EMPLOYMENT_PROGRAM_API_KEY }}
+          WORK24_OCCUPATION_API_KEY: ${{ secrets.WORK24_OCCUPATION_API_KEY }}
+          WORK24_CODE_API_KEY: ${{ secrets.WORK24_CODE_API_KEY }}
+          WORK24_DUTY_API_KEY: ${{ secrets.WORK24_DUTY_API_KEY }}
+          WORK24_YOUTH_COMPANY_API_KEY: ${{ secrets.WORK24_YOUTH_COMPANY_API_KEY }}
+          WORK24_JOBS_REDISTRIBUTION_ALLOWED: ${{ vars.WORK24_JOBS_REDISTRIBUTION_ALLOWED }}
+          WORK24_OPEN_REDISTRIBUTION_ALLOWED: ${{ vars.WORK24_OPEN_REDISTRIBUTION_ALLOWED }}
+          DART_REDISTRIBUTION_ALLOWED: ${{ vars.DART_REDISTRIBUTION_ALLOWED }}
+        run: python3 -m scripts.api_audit
+      - name: Confirm tracked files unchanged
+        run: git diff --exit-code

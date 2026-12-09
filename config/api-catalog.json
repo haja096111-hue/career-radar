@@ -1,0 +1,352 @@
+{
+  "version": 1,
+  "policy": "등록 여부·인증 응답·재게시 허가·운영 활성화를 독립 관리. 미승인 서비스 제외. expiry null = unknown. Proposed cadence only, not enabled.",
+  "sources": [
+    {
+      "secret": "ALIO_API_KEY",
+      "name": "ALIO 채용",
+      "tier": "S",
+      "cadence": "daily",
+      "expires_on": null,
+      "reference": "https://www.data.go.kr/data/15125273/openapi.do",
+      "probe": "alio",
+      "permission": null
+    },
+    {
+      "secret": "WORK24_JOBS_API_KEY",
+      "name": "고용24 일반채용",
+      "tier": "S",
+      "cadence": "daily",
+      "expires_on": null,
+      "reference": "https://www.work24.go.kr/cm/e/a/0110/selectOpenApiSvcInfo.do?fullApiSvcId=000000000000000000000000000000",
+      "probe": "general",
+      "permission": "WORK24_JOBS_REDISTRIBUTION_ALLOWED"
+    },
+    {
+      "secret": "WORK24_OPEN_API_KEY",
+      "name": "고용24 공채속보",
+      "tier": "S",
+      "cadence": "daily",
+      "expires_on": null,
+      "reference": "https://www.work24.go.kr/cm/e/a/0110/selectOpenApiSvcInfo.do?fullApiSvcId=000000000000000000000000000000",
+      "probe": "open",
+      "permission": "WORK24_OPEN_REDISTRIBUTION_ALLOWED"
+    },
+    {
+      "secret": "CLEANEYE_API_KEY",
+      "name": "클린아이 채용",
+      "tier": "S",
+      "cadence": "daily",
+      "expires_on": "2028-12-07",
+      "reference": "https://www.data.go.kr/data/15159757/openapi.do",
+      "probe": "cleaneye",
+      "permission": null
+    },
+    {
+      "secret": "CLEANEYE_SIDO_API_KEY",
+      "name": "클린아이 시도코드",
+      "tier": "A",
+      "cadence": "monthly",
+      "expires_on": "2028-12-07",
+      "reference": "https://www.data.go.kr/data/15061217/openapi.do",
+      "probe": "sido",
+      "permission": null
+    },
+    {
+      "secret": "DART_API_KEY",
+      "name": "OpenDART",
+      "tier": "A",
+      "cadence": "weekly",
+      "expires_on": null,
+      "reference": "https://opendart.fss.or.kr/",
+      "probe": "dart",
+      "permission": "DART_REDISTRIBUTION_ALLOWED"
+    },
+    {
+      "secret": "FTC_GROUP_API_KEY",
+      "name": "공정위 기업집단",
+      "tier": "A",
+      "cadence": "monthly",
+      "expires_on": null,
+      "reference": "https://www.data.go.kr/data/15091886/openapi.do",
+      "probe": "ftc",
+      "permission": null
+    },
+    {
+      "secret": "FTC_AFFILIATE_API_KEY",
+      "name": "공정위 소속회사",
+      "tier": "A",
+      "cadence": "monthly",
+      "expires_on": "2028-12-08",
+      "reference": "https://www.data.go.kr/data/15091891/openapi.do",
+      "probe": null,
+      "permission": null
+    },
+    {
+      "secret": "FTC_COMPANY_API_KEY",
+      "name": "공정위 소속회사 개요",
+      "tier": "A",
+      "cadence": "monthly",
+      "expires_on": "2028-12-08",
+      "reference": "https://www.data.go.kr/data/15091894/openapi.do",
+      "probe": null,
+      "permission": null
+    },
+    {
+      "secret": "FTC_FINANCE_API_KEY",
+      "name": "공정위 재무",
+      "tier": "A",
+      "cadence": "monthly",
+      "expires_on": "2028-12-08",
+      "reference": "https://www.data.go.kr/data/15091895/openapi.do",
+      "probe": null,
+      "permission": null
+    },
+    {
+      "secret": "FTC_HOLDING_API_KEY",
+      "name": "공정위 지주회사",
+      "tier": "B",
+      "cadence": "on_demand",
+      "expires_on": "2028-12-08",
+      "reference": "https://www.data.go.kr/data/15091909/openapi.do",
+      "probe": null,
+      "permission": null
+    },
+    {
+      "secret": "FSC_CORP_API_KEY",
+      "name": "금융위 기업기본",
+      "tier": "A",
+      "cadence": "monthly",
+      "expires_on": null,
+      "reference": "https://www.data.go.kr/data/15043184/openapi.do",
+      "probe": null,
+      "permission": null
+    },
+    {
+      "secret": "FSC_FINANCE_API_KEY",
+      "name": "금융위 기업재무",
+      "tier": "A",
+      "cadence": "monthly",
+      "expires_on": "2028-12-08",
+      "reference": "https://www.data.go.kr/data/15043459/openapi.do",
+      "probe": null,
+      "permission": null
+    },
+    {
+      "secret": "FSC_DISCLOSURE_API_KEY",
+      "name": "금융위 공시",
+      "tier": "B",
+      "cadence": "on_demand",
+      "expires_on": "2028-12-08",
+      "reference": "https://www.data.go.kr/data/15059649/openapi.do",
+      "probe": null,
+      "permission": null
+    },
+    {
+      "secret": "NTS_BUSINESS_API_KEY",
+      "name": "국세청 사업자상태",
+      "tier": "A",
+      "cadence": "monthly",
+      "expires_on": null,
+      "reference": "https://www.data.go.kr/data/15081808/openapi.do",
+      "probe": null,
+      "permission": null
+    },
+    {
+      "secret": "QNET_EXAM_API_KEY",
+      "name": "Q-Net 시험일정",
+      "tier": "B",
+      "cadence": "on_demand",
+      "expires_on": null,
+      "reference": "https://www.data.go.kr/data/15003029/openapi.do",
+      "probe": null,
+      "permission": null
+    },
+    {
+      "secret": "QNET_QUALIFICATION_API_KEY",
+      "name": "Q-Net 관심자격",
+      "tier": "B",
+      "cadence": "on_demand",
+      "expires_on": "2028-12-08",
+      "reference": "https://www.data.go.kr/data/15064547/openapi.do",
+      "probe": null,
+      "permission": null
+    },
+    {
+      "secret": "QNET_EXAM_STANDARD_API_KEY",
+      "name": "Q-Net 공통기준",
+      "tier": "C",
+      "cadence": "disabled",
+      "expires_on": "2028-12-09",
+      "reference": "https://www.data.go.kr/data/15150358/openapi.do",
+      "probe": null,
+      "permission": null
+    },
+    {
+      "secret": "NCS_API_KEY",
+      "name": "NCS 기준정보",
+      "tier": "B",
+      "cadence": "on_demand",
+      "expires_on": "2028-12-09",
+      "reference": "https://www.data.go.kr/data/15128213/openapi.do",
+      "probe": null,
+      "permission": null
+    },
+    {
+      "secret": "WORK_LEARNING_COMP_UNIT_API_KEY",
+      "name": "일학습병행 신기술",
+      "tier": "C",
+      "cadence": "disabled",
+      "expires_on": "2028-12-09",
+      "reference": "https://www.data.go.kr/data/15114413/openapi.do",
+      "probe": null,
+      "permission": null
+    },
+    {
+      "secret": "SKILL_COMPETITION_API_KEY",
+      "name": "기능경기",
+      "tier": "C",
+      "cadence": "disabled",
+      "expires_on": "2028-12-09",
+      "reference": "https://www.data.go.kr/data/15064898/openapi.do",
+      "probe": null,
+      "permission": null
+    },
+    {
+      "secret": "KOSIS_API_KEY",
+      "name": "KOSIS 통계",
+      "tier": "B",
+      "cadence": "on_demand",
+      "expires_on": "2028-12-09",
+      "reference": "https://kosis.kr/openapi/index/index.jsp",
+      "probe": null,
+      "permission": null
+    },
+    {
+      "secret": "KOSIS_INDICATOR_API_KEY",
+      "name": "KOSIS 지표",
+      "tier": "B",
+      "cadence": "on_demand",
+      "expires_on": "2028-12-09",
+      "reference": "https://www.data.go.kr/data/15127763/openapi.do",
+      "probe": null,
+      "permission": null
+    },
+    {
+      "secret": "BUSAN_JOBS_API_KEY",
+      "name": "부산 공공채용",
+      "tier": "B",
+      "cadence": "on_demand",
+      "expires_on": "2028-12-09",
+      "reference": "https://www.data.go.kr/data/15034072/openapi.do",
+      "probe": null,
+      "permission": null
+    },
+    {
+      "secret": "SEOUL_EDU_JOBS_API_KEY",
+      "name": "서울 교육채용",
+      "tier": "C",
+      "cadence": "disabled",
+      "expires_on": "2028-12-09",
+      "reference": "https://www.data.go.kr/data/15178506/openapi.do",
+      "probe": null,
+      "permission": null
+    },
+    {
+      "secret": "INCHEON_JOBS_API_KEY",
+      "name": "인천 채용",
+      "tier": "B",
+      "cadence": "on_demand",
+      "expires_on": null,
+      "reference": "https://www.incheon.go.kr/jobs/main/open_api/view.do?api_mng_se=rcrut",
+      "probe": null,
+      "permission": null
+    },
+    {
+      "secret": "WORK24_TRAINING_API_KEY",
+      "name": "고용24 국민내일배움카드",
+      "tier": "C",
+      "cadence": "disabled",
+      "expires_on": null,
+      "reference": "https://www.work24.go.kr/cm/e/a/0110/selectOpenApiIntro.do",
+      "probe": null,
+      "permission": null
+    },
+    {
+      "secret": "WORK24_CONSORTIUM_API_KEY",
+      "name": "고용24 컨소시엄",
+      "tier": "C",
+      "cadence": "disabled",
+      "expires_on": null,
+      "reference": "https://www.work24.go.kr/cm/e/a/0110/selectOpenApiIntro.do",
+      "probe": null,
+      "permission": null
+    },
+    {
+      "secret": "WORK24_WORK_LEARNING_API_KEY",
+      "name": "고용24 일학습병행",
+      "tier": "C",
+      "cadence": "disabled",
+      "expires_on": null,
+      "reference": "https://www.work24.go.kr/cm/e/a/0110/selectOpenApiIntro.do",
+      "probe": null,
+      "permission": null
+    },
+    {
+      "secret": "WORK24_EMPLOYMENT_PROGRAM_API_KEY",
+      "name": "고용24 취업역량 프로그램",
+      "tier": "C",
+      "cadence": "disabled",
+      "expires_on": null,
+      "reference": "https://www.work24.go.kr/cm/e/a/0110/selectOpenApiIntro.do",
+      "probe": null,
+      "permission": null
+    },
+    {
+      "secret": "WORK24_OCCUPATION_API_KEY",
+      "name": "고용24 직업정보",
+      "tier": "B",
+      "cadence": "on_demand",
+      "expires_on": null,
+      "reference": "https://www.work24.go.kr/cm/e/a/0110/selectOpenApiIntro.do",
+      "probe": null,
+      "permission": null
+    },
+    {
+      "secret": "WORK24_CODE_API_KEY",
+      "name": "고용24 공통코드",
+      "tier": "B",
+      "cadence": "on_demand",
+      "expires_on": null,
+      "reference": "https://www.work24.go.kr/cm/e/a/0110/selectOpenApiIntro.do",
+      "probe": null,
+      "permission": null
+    },
+    {
+      "secret": "WORK24_DUTY_API_KEY",
+      "name": "고용24 직무정보",
+      "tier": "B",
+      "cadence": "on_demand",
+      "expires_on": null,
+      "reference": "https://www.work24.go.kr/cm/e/a/0110/selectOpenApiIntro.do",
+      "probe": null,
+      "permission": null
+    },
+    {
+      "secret": "WORK24_YOUTH_COMPANY_API_KEY",
+      "name": "고용24 청년일자리강소기업",
+      "tier": "C",
+      "cadence": "disabled",
+      "expires_on": null,
+      "reference": "https://www.work24.go.kr/cm/e/a/0110/selectOpenApiIntro.do",
+      "probe": null,
+      "permission": null
+    }
+  ],
+  "deferred": [
+    "사람인 (승인 대기)",
+    "잡아바 (승인 대기)",
+    "나라일터 (승인 확인 필요)",
+    "커리어넷 (보류)"
+  ]
+}

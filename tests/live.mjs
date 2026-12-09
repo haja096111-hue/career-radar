@@ -30,11 +30,13 @@ try{
  assert.equal(await p.locator("#compmetrics .metric strong").first().innerText(),String(expected.compensation.records.length));
  const pay=await p.request.get(url+"data/compensation.sqlite?release="+Date.now());assert.ok(pay.ok());assert.deepEqual(await pay.body(),readFileSync("public/data/compensation.sqlite"));
  await p.locator('nav [data-tab="growth"]').click();
+ await p.waitForFunction(()=>document.querySelector("#growthmetrics")?.children.length>0);
  assert.equal(await p.locator("#growthmetrics .metric strong").first().innerText(),String(expected.growth.records.length));
  const growth=await p.request.get(url+"data/growth.sqlite?release="+Date.now());assert.ok(growth.ok());assert.deepEqual(await growth.body(),readFileSync("public/data/growth.sqlite"));
  const coverage=expected.growth.sources?.alio_financial_statements?.coverage;
  if(coverage)assert.match(await p.locator("#growthstate").innerText(),new RegExp("ALIO 전체 기관 "+coverage.catalog_total+"개"));
  await p.locator('nav [data-tab="strategy"]').click();
+ await p.waitForFunction(()=>document.querySelector("#strategycards table"));
  assert.match(await p.locator("#strategystatus").innerText(),/기업/);
  assert.equal(await p.locator("#strategycards table").count(),1);
  if(coverage)assert.match(await p.locator("#strategycoverage").innerText(),new RegExp("발견 기관코드 "+coverage.catalog_total));

@@ -1,0 +1,112 @@
+"""Cleaneye official public recruitment, all 17 regions or retain previous data."""
+import argparse, datetime as dt, json, os, pathlib, re
+from concurrent.futures import ThreadPoolExecutor
+from urllib.parse import urlsplit
+import xml.etree.ElementTree as ET
+from scripts.api_audit import read_https
+from scripts.collect import KST, atomic_write
+from scripts.database import safe_url, validate_job
+from scripts.public_jobs import apply, date, val
+
+REGIONS="https://apis.data.go.kr/B551982/openApiSidoCd3/openXmlSidoCd2"
+JOBS="https://apis.data.go.kr/B551982/openApiEmployInfo/openXmlEmployInfo"
+SOURCE="https://www.data.go.kr/data/15159757/openapi.do"
+SEARCH="https://job.cleaneye.go.kr/user/ypRecruitment.do"
+
+def rows(raw):
+    if len(raw)>8_000_000 or re.search(br"<!\s*(DOCTYPE|ENTITY)",raw,re.I):
+        raise ValueError("unsafe XML")
+    root=ET.fromstring(raw)
+    if root.tag!="response" or root.findtext(".//resultCode") not in ("0","00","0000"):
+        raise ValueError("unexpected API status")
+    items=root.findall(".//item")
+    total=root.findtext(".//totalCount")
+    if total is None or not total.strip().isdigit() or int(total)!=len(items):
+        raise ValueError("incomplete result")
+    return [{child.tag:(child.text or "").strip() for child in item} for item in items]
+
+def region_codes(key,year,fetch=read_https):
+    result=rows(fetch(REGIONS,{"serviceKey":key,"pageNo":1,"numOfRows":300,"type":"xml","ac_year":year}))
+    codes={r.get("SIDO_CD",""):r.get("SIDO_NAME","") for r in result}
+    if len(result)!=17 or len(codes)!=17 or not all(re.fullmatch(r"[0-9]{6}",c) and n for c,n in codes.items()):
+        raise ValueError("incomplete regional catalog")
+    return codes
+
+def safe_date(s):
+    try:return date(s)
+    except (ValueError,TypeError):return ""
+
+def normalize(r,code,now,keys=()):
+    ident=val(r,"NO")
+    company=val(r,"ENT_NAME")
+    title=val(r,"ENT_TITLE")
+    if not re.fullmatch(r"[A-Za-z0-9_-]{1,80}",ident) or not company or not title:
+        raise ValueError("missing posting identity")
+    if val(r,"SIDO_CD") and val(r,"SIDO_CD")!=code:
+        raise ValueError("region mismatch")
+    url=val(r,"URL")
+    try:
+        p=safe_url(url)
+        if p.scheme!="https" and p.scheme!="http":raise ValueError("bad link")
+        if re.search(r"(?:^|[&;])key=",p.query,re.I) or any(k and k in url for k in keys):raise ValueError("credential link")
+    except (ValueError,TypeError):
+        url=""
+    # Do not infer actual work location from the institution's regional code.
+    rawtypes=[val(r,"EMPLOY_GB"),val(r,"JOB_TYPE"),val(r,"ENT_RECRUIT")]
+    hire=" · ".join(dict.fromkeys(x for x in rawtypes if re.search("정규직|계약직|인턴|상용직|기간제|일용직|시간제|파견",x)))
+    career=" · ".join(dict.fromkeys(x for x in rawtypes if re.search("신입|경력",x)))
+    posted=safe_date(val(r,"PUB_DATE"))
+    deadline=safe_date(val(r,"PUB_END_DATE"))
+    j={"id":"cleaneye:"+code+":"+ident,"company":company,"title":title,"url":url or SEARCH,
+       "application_url":url,"evidence":SOURCE,"source":"클린아이 지방공공기관 채용 API","source_id":"cleaneye",
+       "collection_method":"api","public_sector":True,"institution_type":" · ".join(x for x in (val(r,"ENT_GB"),val(r,"ENT_KIND")) if x),
+       "region":val(r,"WORK_PLACE"),"employment":hire,"career_type":career,
+       "recruit_count":val(r,"EMPLOY_NUM"),"description":val(r,"DUTY_DETAIL")[:4000],
+       "qualifications":" · ".join(dict.fromkeys(x for x in (val(r,"ENT_LICENSE1"),val(r,"ENT_LICENSE2"),val(r,"ENT_LICENSE3"),val(r,"ENT_LICENSE4")) if x))[:2000],
+       "preferred":val(r,"SPECIAL_ITEM")[:2000],"selection_steps":val(r,"JUDGE_METHOD")[:2000],
+       "start":"","registered_date":posted,"deadline":deadline,
+       "source_status":val(r,"STATUS"),"salary":val(r,"YEARINCOME") or "연봉 미확인","pay":None,
+       "verified_at":now.date().isoformat(),"last_seen_at":now.isoformat()}
+    if any(k and k in json.dumps(j,ensure_ascii=False) for k in keys):raise ValueError("credential in row")
+    validate_job(j)
+    return j
+
+def collect(key,sido_key,now,fetch=read_https):
+    codes=region_codes(sido_key,now.year,fetch)
+    def one(code):
+        raw=rows(fetch(JOBS,{"serviceKey":key,"sidoCd":code,"type":"xml"}))
+        result={}
+        for row in raw:
+            j=normalize(row,code,now,(key,sido_key))
+            if j["id"] in result and j!=result[j["id"]]:raise ValueError("conflicting posting ID")
+            result[j["id"]]=j
+        return code,len(raw),list(result.values())
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        results=list(pool.map(one,sorted(codes)))
+    jobs=[j for _,_,items in results for j in items]
+    if not jobs:raise ValueError("all regions empty")
+    return jobs,{code:{"fetched":n,"unique":len(items)} for code,n,items in results}
+
+def run(d,now,key,sido_key,fetch=read_https):
+    coverage={}
+    def loader():
+        jobs,regions=collect(key,sido_key,now,fetch)
+        coverage.update(regions)
+        return jobs,sum(v["fetched"] for v in regions.values())
+    apply(d,"cleaneye",now,loader,bool(key and sido_key))
+    info=d["collection"]["sources"]["cleaneye"]
+    if coverage:
+        info["regional_coverage"]=coverage
+        info["regions_verified"]=len(coverage)
+    print("CLEANEYE",json.dumps({k:info.get(k) for k in ("status","fetched_count","job_count","regions_verified","error_type")},ensure_ascii=False))
+    return d
+
+def main():
+    p=argparse.ArgumentParser();p.add_argument("--data",default="data/jobs.json");p.add_argument("--require-success",action="store_true");a=p.parse_args()
+    path=pathlib.Path(a.data);d=json.loads(path.read_text(encoding="utf-8"))
+    run(d,dt.datetime.now(KST),os.getenv("CLEANEYE_API_KEY","").strip(),os.getenv("CLEANEYE_SIDO_API_KEY","").strip())
+    info=d["collection"]["sources"]["cleaneye"]
+    if a.require_success and (not info["status"].startswith("수집 성공") or info.get("regions_verified")!=17 or not info.get("fetched_count")):
+        raise SystemExit("Cleaneye preflight incomplete; retained original data")
+    atomic_write(path,d)
+if __name__=="__main__":main()

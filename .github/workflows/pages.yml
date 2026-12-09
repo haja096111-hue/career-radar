@@ -60,6 +60,11 @@ jobs:
         env:
           ALIO_API_KEY: ${{ secrets.ALIO_API_KEY }}
         run: python3 -m scripts.public_jobs
+      - name: Collect official Cleaneye regional recruitment
+        env:
+          CLEANEYE_API_KEY: ${{ secrets.CLEANEYE_API_KEY }}
+          CLEANEYE_SIDO_API_KEY: ${{ secrets.CLEANEYE_SIDO_API_KEY }}
+        run: python3 -m scripts.cleaneye_jobs
       - name: Collect approved Work24 private recruitment
         env:
           WORK24_JOBS_API_KEY: ${{ secrets.WORK24_JOBS_API_KEY }}
@@ -165,6 +170,7 @@ jobs:
           mkdir -p public/data
           cp index.html app.js public/
           cp data/jobs.json public/data/
+          python3 -m scripts.split_snapshot
           python3 -m scripts.database --data public/data/jobs.json --validate-only --sqlite public/data/recruitment.sqlite
           python3 -c 'import json; from scripts.quality import verify; verify(json.load(open("public/data/jobs.json")))'
           python3 -m scripts.compensation --data public/data/jobs.json --validate-only --sqlite public/data/compensation.sqlite

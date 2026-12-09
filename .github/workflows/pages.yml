@@ -5,6 +5,11 @@ on:
   schedule:
     - cron: '7 23 * * *'
   workflow_dispatch:
+    inputs:
+      publish_only:
+        description: Redeploy the existing validated snapshot without collecting again
+        type: boolean
+        default: false
 permissions:
   contents: read
 concurrency:
@@ -17,6 +22,8 @@ jobs:
     permissions:
       contents: write
       actions: read
+    env:
+      PUBLISH_ONLY: ${{ (github.event_name == 'push' && startsWith(github.event.head_commit.message, 'fix(pages): recover')) || (github.event_name == 'workflow_dispatch' && inputs.publish_only == true) }}
     outputs:
       commit: ${{ steps.revision.outputs.sha }}
     steps:
@@ -31,8 +38,10 @@ jobs:
           python3 -m unittest discover -s tests -p 'test_*.py' -v
           node --test tests/alio-finance-plan.mjs
       - name: Preserve previous snapshot for change tracking
+        if: env.PUBLISH_ONLY != 'true'
         run: cp data/jobs.json /tmp/previous-jobs.json
       - name: Check configuration or collect approved data
+        if: env.PUBLISH_ONLY != 'true'
         env:
           SARAMIN_API_KEY: ${{ secrets.SARAMIN_API_KEY }}
           SARAMIN_REDISTRIBUTION_ALLOWED: ${{ vars.SARAMIN_REDISTRIBUTION_ALLOWED }}
@@ -43,6 +52,7 @@ jobs:
             python3 scripts/collect.py
           fi
       - name: Install browser for official CSV export
+        if: env.PUBLISH_ONLY != 'true'
         continue-on-error: true
         run: |
           npm install --no-save --package-lock=false playwright@1.56.1
@@ -52,20 +62,24 @@ jobs:
             npx playwright install --with-deps chromium
           fi
       - name: Download official JOB-ALIO public CSV
+        if: env.PUBLISH_ONLY != 'true'
         continue-on-error: true
         run: |
           rm -f /tmp/alio.csv
           node scripts/download_alio.mjs
       - name: Collect public institution jobs
+        if: env.PUBLISH_ONLY != 'true'
         env:
           ALIO_API_KEY: ${{ secrets.ALIO_API_KEY }}
         run: python3 -m scripts.public_jobs
       - name: Collect official Cleaneye regional recruitment
+        if: env.PUBLISH_ONLY != 'true'
         env:
           CLEANEYE_API_KEY: ${{ secrets.CLEANEYE_API_KEY }}
           CLEANEYE_SIDO_API_KEY: ${{ secrets.CLEANEYE_SIDO_API_KEY }}
         run: python3 -m scripts.cleaneye_jobs
       - name: Collect approved Work24 private recruitment
+        if: env.PUBLISH_ONLY != 'true'
         env:
           WORK24_JOBS_API_KEY: ${{ secrets.WORK24_JOBS_API_KEY }}
           WORK24_JOBS_REDISTRIBUTION_ALLOWED: ${{ vars.WORK24_JOBS_REDISTRIBUTION_ALLOWED }}
@@ -73,53 +87,67 @@ jobs:
           WORK24_OPEN_REDISTRIBUTION_ALLOWED: ${{ vars.WORK24_OPEN_REDISTRIBUTION_ALLOWED }}
         run: python3 -m scripts.private_jobs
       - name: Enrich verified ALIO recruitment details
+        if: env.PUBLISH_ONLY != 'true'
         env:
           ALIO_API_KEY: ${{ secrets.ALIO_API_KEY }}
         run: python3 -m scripts.alio_details --previous /tmp/previous-jobs.json
       - name: Normalize and validate canonical recruitment database
+        if: env.PUBLISH_ONLY != 'true'
         run: python3 -m scripts.database --previous /tmp/previous-jobs.json
       - name: Download official public employer registry
+        if: env.PUBLISH_ONLY != 'true'
         continue-on-error: true
         run: |
           rm -f /tmp/public-employers.csv
           node scripts/download_employers.mjs
       - name: Build and verify employer monitoring directory
+        if: env.PUBLISH_ONLY != 'true'
         run: python3 -m scripts.monitor
       - name: Audit data quality and bounded live link checks
+        if: env.PUBLISH_ONLY != 'true'
         run: python3 -m scripts.quality --previous /tmp/previous-jobs.json
       - name: Download official salary workbooks
+        if: env.PUBLISH_ONLY != 'true'
         continue-on-error: true
         run: |
           rm -f /tmp/local-pay.xlsx /tmp/alio-pay.xlsx
           node scripts/download_pay.mjs
       - name: Collect and verify compensation
+        if: env.PUBLISH_ONLY != 'true'
         env:
           DART_API_KEY: ${{ secrets.DART_API_KEY }}
           DART_REDISTRIBUTION_ALLOWED: ${{ vars.DART_REDISTRIBUTION_ALLOWED }}
         run: python3 -m scripts.compensation --previous /tmp/previous-jobs.json
       - name: Download official public finance CSV
+        if: env.PUBLISH_ONLY != 'true'
         continue-on-error: true
         run: node scripts/download_growth.mjs
       - name: Download ALIO workforce, welfare and income workbooks
+        if: env.PUBLISH_ONLY != 'true'
         continue-on-error: true
         run: node scripts/probe_alio_growth.mjs
       - name: Restore verified ALIO preflight handoff
+        if: env.PUBLISH_ONLY != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           bash scripts/restore_alio_handoff.sh
           cp data/jobs.json /tmp/previous-growth.json
       - name: Download ALIO annual statement tables
+        if: env.PUBLISH_ONLY != 'true'
         continue-on-error: true
         run: node scripts/download_alio_finance.mjs
       - name: Collect growth and welfare evidence
+        if: env.PUBLISH_ONLY != 'true'
         env:
           DART_API_KEY: ${{ secrets.DART_API_KEY }}
           DART_REDISTRIBUTION_ALLOWED: ${{ vars.DART_REDISTRIBUTION_ALLOWED }}
         run: python3 -m scripts.growth --previous /tmp/previous-growth.json
       - name: Archive verified ALIO institution catalog
+        if: env.PUBLISH_ONLY != 'true'
         run: python3 -m scripts.import_alio_handoff
       - name: Verify previous growth record IDs are preserved
+        if: env.PUBLISH_ONLY != 'true'
         run: |
           python3 - <<'PY'
           import json
@@ -128,24 +156,29 @@ jobs:
           print("GROWTH RECORD IDS PRESERVED")
           PY
       - name: Refresh official FTC group directory monthly
+        if: env.PUBLISH_ONLY != 'true'
         env:
           FTC_GROUP_API_KEY: ${{ secrets.FTC_GROUP_API_KEY }}
         run: python3 -m scripts.ftc_directory
       - name: Refresh verified affiliate and corporate finance evidence
+        if: env.PUBLISH_ONLY != 'true'
         env:
           FTC_AFFILIATE_API_KEY: ${{ secrets.FTC_AFFILIATE_API_KEY }}
           FSC_CORP_API_KEY: ${{ secrets.FSC_CORP_API_KEY }}
           FSC_FINANCE_API_KEY: ${{ secrets.FSC_FINANCE_API_KEY }}
         run: python3 -m scripts.corporate_evidence
       - name: Refresh V2.3 industry and permission inventory
+        if: env.PUBLISH_ONLY != 'true'
         env:
           FTC_COMPANY_API_KEY: ${{ secrets.FTC_COMPANY_API_KEY }}
         run: python3 -m scripts.private_sources
       - name: Refresh bounded official private pay evidence
+        if: env.PUBLISH_ONLY != 'true'
         env:
           FSC_CORP_API_KEY: ${{ secrets.FSC_CORP_API_KEY }}
         run: python3 -m scripts.private_pay
       - name: Persist normalized public snapshot
+        if: env.PUBLISH_ONLY != 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -155,6 +188,18 @@ jobs:
             git commit -m "data: persist normalized recruitment snapshot and history"
             git push origin HEAD:main
           fi
+      - name: Validate existing snapshot for recovery
+        if: env.PUBLISH_ONLY == 'true'
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          d=json.loads(Path('data/jobs.json').read_bytes())
+          p=json.loads(Path('data/private-pay.json').read_bytes())
+          assert d['jobs'] and d['growth']['records'] and d['compensation']['records']
+          assert d.get('alio_detail_summary') and p['summary']['companies_with_observations'] > 0
+          print("RECOVERY SNAPSHOT",len(d['jobs']),len(d['growth']['records']),len(d['compensation']['records']),p['summary']['observations'])
+          PY
       - name: Record tested source revision
         id: revision
         run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
@@ -170,6 +215,7 @@ jobs:
     permissions:
       contents: read
       pages: write
+      actions: read
       id-token: write
     environment:
       name: github-pages
@@ -218,8 +264,23 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public
+          name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Verify unique Pages artifact visibility
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_NAME: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
+        run: |
+          for attempt in {1..12}; do
+            count=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?name=$ARTIFACT_NAME" --jq '[.artifacts[] | select(.expired == false)] | length' 2>/dev/null || true)
+            if [ "$count" = "1" ]; then echo "PAGES ARTIFACT READY: $ARTIFACT_NAME"; exit 0; fi
+            if [ -n "$count" ] && [ "$count" -gt 1 ]; then echo "Duplicate artifact names"; exit 1; fi
+            sleep 5
+          done
+          echo "Pages artifact not visible"; exit 1
       - uses: actions/deploy-pages@v4
         id: deployment
+        with:
+          artifact_name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Verify deployed public website
         run: |
           for attempt in {1..6}; do

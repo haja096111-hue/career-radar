@@ -25,3 +25,12 @@ class PrivateSourcesTests(unittest.TestCase):
         policy={"portals":[{"group":"G","url":"https://example.com/group","scope":"group_portal","evidence":"https://example.com/group"}],"companies":[{"group":"G","name":"A","url":"https://example.com/company","scope":"single_company","evidence":"https://example.com/company"}],"api_policy":[]}
         out=build(d,[],policy,[],dt.datetime(2026,12,9,tzinfo=KST))
         self.assertEqual(out["rows"][0]["url"],"https://example.com/company");self.assertEqual(out["rows"][1]["url"],"https://example.com/group");self.assertTrue(all(x["permission"]=="unconfirmed" for x in out["rows"]))
+
+    def test_name_only_source_is_not_identity_join(self):
+        d={"corporate_evidence":{"affiliates":{"month":"202605","reported_total":1,"records":[{"name":"A","group":"G","crno":"1234567890123"}]}}}
+        policy={"portals":[],"companies":[{"group":None,"name":"A","url":"https://example.com/career","scope":"company_name_match","evidence":"https://example.com/career"}],"api_policy":[]}
+        out=build(d,[],policy,[],dt.datetime(2026,12,9,tzinfo=KST))
+        self.assertEqual(out["rows"][0]["scope"],"company_name_match")
+        self.assertEqual(out["rows"][0]["permission"],"unconfirmed")
+        self.assertEqual(out["summary"]["official_link_scopes"],{"company_name_match":1})
+        self.assertEqual(out["summary"]["automated_company_sources"],0)

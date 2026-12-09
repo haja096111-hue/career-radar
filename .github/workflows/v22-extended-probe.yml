@@ -1,0 +1,23 @@
+name: V2.2 extended source schema probes
+on:
+  push:
+    branches: [v2.2-api-foundation]
+    paths: [scripts/extended_probe.py, .github/workflows/v22-extended-probe.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Inspect official response structures
+        env:
+          FTC_AFFILIATE_API_KEY: ${{ secrets.FTC_AFFILIATE_API_KEY }}
+          FSC_CORP_API_KEY: ${{ secrets.FSC_CORP_API_KEY }}
+          FSC_FINANCE_API_KEY: ${{ secrets.FSC_FINANCE_API_KEY }}
+          CLEANEYE_API_KEY: ${{ secrets.CLEANEYE_API_KEY }}
+        run: python3 -m scripts.extended_probe

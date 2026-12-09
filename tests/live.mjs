@@ -8,7 +8,7 @@ try{
  const p=await browser.newPage(),errors=[];p.on("pageerror",e=>errors.push(String(e)));
  await p.goto(url+"?release="+Date.now(),{waitUntil:"domcontentloaded"});
  await p.waitForFunction(()=>document.querySelector("#healthmetrics")?.children.length===4);
- assert.match(await p.locator("header").innerText(),/V2\.2/);
+ assert.match(await p.locator("header").innerText(),/V2\.3/);
  const r=await p.request.get(url+"data/jobs.json?release="+Date.now());assert.ok(r.ok());
  const actual=await r.json();assert.deepEqual(actual,expected);
  await p.locator('nav [data-tab="health"]').click();
@@ -46,6 +46,7 @@ try{
  assert.equal(await p.locator("#apilifelist tr").count(),35);
  await p.locator('nav [data-tab="ftcdirectory"]').click();assert.equal(await p.locator("#ftclist tr").count(),1+(expected.ftc_directory?.records?.length||0));
  await p.locator('nav [data-tab="corporate"]').click();await p.waitForFunction(()=>document.querySelector("#corplist table"));assert.equal(await p.locator("#corplist tr").count(),1+Math.min(60,expected.corporate_evidence?.affiliates?.records?.length||0));
+ const expectedSources=JSON.parse(readFileSync("public/data/private-source-inventory.json","utf8"));const sourceResponse=await p.request.get(url+"data/private-source-inventory.json?release="+Date.now());assert.ok(sourceResponse.ok());assert.deepEqual(await sourceResponse.json(),expectedSources);await p.locator('nav [data-tab="privatesources"]').click();await p.waitForFunction(()=>document.querySelector("#pslist table"));assert.equal(await p.locator("#pslist tr").count(),Math.min(60,expectedSources.rows.length)+1);
  assert.deepEqual(errors,[]);
- console.log("LIVE PASS: deployed V2.2, matching public snapshot, working UI and health dashboard");
+ console.log("LIVE PASS: deployed V2.3, matching public snapshot, working UI and health dashboard");
 }finally{await browser.close()}

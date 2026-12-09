@@ -28,7 +28,8 @@ class FinanceHistoryTest(unittest.TestCase):
         self.assertEqual(run(d,I,{},"key-test",NOW,fetch=mock)["summary"]["eligible"],0)
 
     def test_unattempted_company_years_precede_expired_refresh(self):
-        first=run(D,I,{},"key-test",NOW,limit=1,fetch=mock)
-        next_run=run(D,I,first,"key-test",NOW+dt.timedelta(days=91),limit=1,fetch=mock)
+        start=dt.datetime(2026,6,1,tzinfo=KST)
+        first=run(D,I,{},"key-test",start,limit=1,fetch=mock)
+        next_run=run(D,I,first,"key-test",start+dt.timedelta(days=91),limit=1,fetch=mock)
         self.assertEqual(next_run["summary"]["records"],2)
         self.assertEqual({r["year"] for r in next_run["companies"][CR]["records"]},{2025,2024})

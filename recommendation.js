@@ -44,5 +44,23 @@ function evaluate(j,p,phase){
  const needsReview=[e.state,c.state,roleState,regionState,payState].some(x=>x==="unknown"||x==="review")||phaseState!=="dated_open";
  return {roleHits,skillHits,roleState,regionState,education:e,career:c,payState,phaseState,conflict,needsReview,matched:[roleState,regionState,payState,e.state,c.state].filter(x=>x==="match").length};
 }
-globalThis.CareerRecommendation=Object.freeze({evaluate,education,career,words});
+// Evidence labels are descriptive, not guarantees of eligibility or live availability.
+const severeFlags=new Set(["source_date_conflict","registration_after_deadline","source_collision","link_not_found","future_observation"]);
+function evidence(j,check){
+ const q=j.quality, flags=Array.isArray(q?.flags)?q.flags:[];
+ const direct=q?.link_kind==="detail_id"&&j.source_id!=="alio_csv";
+ const conflict=!!j.source_collision||flags.some(f=>severeFlags.has(f))||check?.status==="not_found";
+ const stale=flags.includes("stale");
+ const state=conflict?"conflict":!q?"unknown":direct&&!stale?"direct":"review";
+ const missing=Array.isArray(q?.missing_fields)?q.missing_fields.length:null;
+ return {state,direct,conflict,stale,missing,linkStatus:check?.status||"not_checked",
+   checkedAt:check?.checked_at||"",observedDate:j.last_confirmed_date||j.verified_at||"",
+   deadlineTimeKnown:/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(j.deadline_time||""),
+   linkKind:j.source_id==="alio_csv"?"search":q?.link_kind||"unverified_scope"};
+}
+function evidenceFilter(r,mode){
+ return mode==="direct"?r.state==="direct":mode==="review"?r.state!=="direct":true;
+}
+function evidenceRank(r){return {direct:0,review:1,unknown:2,conflict:3}[r.state]??2;}
+globalThis.CareerRecommendation=Object.freeze({evaluate,education,career,words,evidence,evidenceFilter,evidenceRank});
 })();

@@ -1,4 +1,4 @@
-name: V2.9 evidence first preflight
+name: V2.9 lean recruitment preflight
 on:
   push:
     branches: [v2.9-lean-core]
@@ -26,7 +26,7 @@ jobs:
       - name: Preserve current production data and stage actual snapshot
         run: |
           git fetch origin main
-          git diff --exit-code 851bcf2515d81faafc6c374411ec94a24acf0d13 HEAD -- data config
+          git diff --exit-code origin/main HEAD -- data config
           mkdir -p public/data
           cp index.html app.js recommendation.js public/
           cp data/jobs.json data/private-source-inventory.json data/private-pay.json data/private-finance-history.json public/data/

@@ -11,6 +11,8 @@ class SplitTests(unittest.TestCase):
             self.assertEqual(ref["count"],1)
             self.assertNotIn("growth",core)
             core["growth"]=json.loads((p/ref["file"]).read_bytes())
+            comp=core.pop("compensation_ref");self.assertNotIn("compensation",core)
+            core["compensation"]=json.loads((p/comp["file"]).read_bytes())
             self.assertEqual(core,d)
             d["growth"]["records"].append({"id":"g2"});split(d,tmp)
             self.assertNotEqual(json.loads((p/"core.json").read_bytes())["growth_ref"]["file"],ref["file"])
@@ -19,3 +21,12 @@ class SplitTests(unittest.TestCase):
         d={"growth":{"records":[]},"corporate_evidence":{"affiliates":{"records":[{"name":"x"}]}}}
         with tempfile.TemporaryDirectory() as tmp:
             split(d,tmp);p=pathlib.Path(tmp);c=json.loads((p/"core.json").read_bytes());self.assertNotIn("corporate_evidence",c);self.assertEqual(json.loads((p/c["corporate_ref"]["file"]).read_bytes()),d["corporate_evidence"])
+
+    def test_compensation_sidecar_content_address_and_lossless(self):
+        d={"jobs":[{"id":"j"}],"growth":{"records":[]},"compensation":{"records":[{"id":"p","amount_krw":50000000}],"summary":{"employers":1}}}
+        with tempfile.TemporaryDirectory() as tmp:
+            split(d,tmp);p=pathlib.Path(tmp);core=json.loads((p/"core.json").read_bytes());r=core["compensation_ref"]
+            self.assertEqual(r["count"],1);self.assertNotIn("compensation",core)
+            self.assertEqual(json.loads((p/r["file"]).read_bytes()),d["compensation"])
+            d["compensation"]["records"][0]["amount_krw"]=60000000;split(d,tmp)
+            self.assertNotEqual(json.loads((p/"core.json").read_bytes())["compensation_ref"]["file"],r["file"])

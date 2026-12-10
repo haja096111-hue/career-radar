@@ -8,7 +8,7 @@ try{
  const p=await browser.newPage(),errors=[];p.on("pageerror",e=>errors.push(String(e)));
  await p.goto(url+"?release="+Date.now(),{waitUntil:"domcontentloaded"});
  await p.waitForFunction(()=>document.querySelector("#healthmetrics")?.children.length===4);
- assert.match(await p.locator("header").innerText(),/V2\.7/);
+ assert.match(await p.locator("header").innerText(),/V2\.9/);
  const r=await p.request.get(url+"data/jobs.json?release="+Date.now());assert.ok(r.ok());
  const actual=await r.json();assert.deepEqual(actual,expected);
  await p.locator('nav [data-tab="health"]').click();
@@ -26,7 +26,7 @@ try{
  assert.equal(await p.locator("#monmetrics .metric strong").first().innerText(),String(expected.monitoring.employers.length));
  await p.locator('nav [data-tab="quality"]').click();
  assert.equal(await p.locator("#qualmetrics .metric strong").first().innerText(),String(expected.quality.summary.raw_jobs));
- await p.locator('nav [data-tab="compensation"]').click();
+ await p.locator('nav [data-tab="compensation"]').click();await p.waitForFunction(()=>document.querySelector("#compmetrics")?.children.length>0);
  assert.equal(await p.locator("#compmetrics .metric strong").first().innerText(),String(expected.compensation.records.length));
  const pay=await p.request.get(url+"data/compensation.sqlite?release="+Date.now());assert.ok(pay.ok());assert.deepEqual(await pay.body(),readFileSync("public/data/compensation.sqlite"));
  await p.locator('nav [data-tab="growth"]').click();
@@ -41,7 +41,7 @@ try{
  assert.equal(await p.locator("#strategycards table").count(),1);
  if(coverage)assert.match(await p.locator("#strategycoverage").innerText(),new RegExp("발견 기관코드 "+coverage.catalog_total));
  const coreResponse=await p.request.get(url+"data/core.json?release="+Date.now());assert.ok(coreResponse.ok());const core=await coreResponse.json();const ref=core.growth_ref;assert.ok(/^growth-[a-f0-9]{24}\.json$/.test(ref.file));delete core.growth_ref;
- const side=await p.request.get(url+"data/"+ref.file);assert.ok(side.ok());core.growth=await side.json();if(core.corporate_ref){const c=core.corporate_ref;delete core.corporate_ref;const res=await p.request.get(url+'data/'+c.file);assert.ok(res.ok());core.corporate_evidence=await res.json()}assert.deepEqual(core,expected);
+ const side=await p.request.get(url+"data/"+ref.file);assert.ok(side.ok());core.growth=await side.json();if(core.corporate_ref){const c=core.corporate_ref;delete core.corporate_ref;const res=await p.request.get(url+'data/'+c.file);assert.ok(res.ok());core.corporate_evidence=await res.json()}if(core.compensation_ref){const c=core.compensation_ref;delete core.compensation_ref;const res=await p.request.get(url+'data/'+c.file);assert.ok(res.ok());core.compensation=await res.json();assert.equal(core.compensation.records.length,c.count)}assert.deepEqual(core,expected);
  await p.locator('nav [data-tab="apilifecycle"]').click();await p.waitForFunction(()=>document.querySelector("#apilifemetrics")?.children.length===3);
  assert.equal(await p.locator("#apilifelist tr").count(),35);
  await p.locator('nav [data-tab="ftcdirectory"]').click();assert.equal(await p.locator("#ftclist tr").count(),1+(expected.ftc_directory?.records?.length||0));
@@ -52,5 +52,5 @@ try{
  const expectedHistory=JSON.parse(readFileSync("public/data/private-finance-history.json","utf8"));const history=await p.request.get(url+"data/private-finance-history.json?release="+Date.now());assert.ok(history.ok());assert.deepEqual(await history.json(),expectedHistory);await p.locator('nav [data-tab="privatefinance"]').click();await p.waitForFunction(()=>document.querySelector("#pflist table"));assert.equal(await p.locator("#pflist tr").count(),1+Math.min(60,Object.keys(expectedHistory.companies).length));
  await p.locator('nav [data-tab="recommendation"]').click();assert.match(await p.locator("#rstate").innerText(),/접수 후보/);assert.ok(await p.locator("#rlist tr").count()<=61);await p.locator("#revidence").selectOption("direct");assert.match(await p.locator("#rstate").innerText(),/상세 링크 식별/);await p.locator("#revidence").selectOption("");
  assert.deepEqual(errors,[]);
- console.log("LIVE PASS: deployed V2.8, matching public snapshot, working UI and health dashboard");
+ console.log("LIVE PASS: deployed V2.9, matching public snapshot, working UI and health dashboard");
 }finally{await browser.close()}

@@ -1,0 +1,67 @@
+name: V2.9 lean recruitment preflight
+on:
+  push:
+    branches: [v2.9-lean-core]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  preflight:
+    if: github.ref == 'refs/heads/v2.9-lean-core' || github.head_ref == 'v2.9-lean-core'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - run: pip install openpyxl==3.1.5
+      - name: Unit tests and syntax
+        run: |
+          python3 -m unittest discover -s tests -p 'test_*.py' -v
+          node --test tests/alio-finance-plan.mjs tests/recommendation.mjs
+          node --check app.js
+          node --check tests/live.mjs
+      - name: Preserve current production data and stage actual snapshot
+        run: |
+          git fetch origin main
+          git diff --exit-code origin/main HEAD -- data config
+          mkdir -p public/data
+          cp index.html app.js recommendation.js public/
+          cp data/jobs.json data/private-source-inventory.json data/private-pay.json data/private-finance-history.json public/data/
+          python3 -m scripts.split_snapshot
+          python3 - <<'PY'
+          import json,pathlib
+          from scripts.split_snapshot import encode
+          p=pathlib.Path('public/data');c=json.loads((p/'core.json').read_bytes());r=c.pop('compensation_ref');old=len(encode({**c,'compensation':json.loads((p/r['file']).read_bytes())}));new=(p/'core.json').stat().st_size
+          assert new<old
+          print('V29 CORE SIZE',old,new,round((old-new)*100/old,2))
+          PY
+          python3 -m scripts.api_lifecycle
+          python3 -m scripts.database --data public/data/jobs.json --validate-only --sqlite public/data/recruitment.sqlite
+          python3 -c 'import json; from scripts.quality import verify; verify(json.load(open("public/data/jobs.json")))'
+          python3 -m scripts.compensation --data public/data/jobs.json --validate-only --sqlite public/data/compensation.sqlite
+          python3 -m scripts.growth --data public/data/jobs.json --validate-only --sqlite public/data/growth.sqlite
+          cmp data/jobs.json public/data/jobs.json
+          python3 - <<'PY'
+          import json
+          d=json.load(open('data/jobs.json'));p=json.load(open('data/private-pay.json'));h=json.load(open('data/private-finance-history.json'))
+          print("V29 SNAPSHOT PRESERVED",len(d['jobs']),len(d['growth']['records']),len(d['compensation']['records']),p['summary']['observations'],len(h['companies']))
+          PY
+      - name: Install Chromium
+        run: |
+          npm install --no-save --package-lock=false playwright@1.56.1
+          if command -v google-chrome >/dev/null; then
+            echo "CHROME_BIN=$(command -v google-chrome)" >> "$GITHUB_ENV"
+          else
+            npx playwright install --with-deps chromium
+          fi
+      - name: Browser regression against actual staged snapshot
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory public >/tmp/v29-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
+          node tests/browser.mjs
+          git diff --exit-code

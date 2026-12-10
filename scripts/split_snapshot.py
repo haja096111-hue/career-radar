@@ -17,11 +17,19 @@ def split(d,folder):
         name="corporate-"+hashlib.sha256(corporate).hexdigest()[:24]+".json"
         (folder/name).write_bytes(corporate)
         core["corporate_ref"]={"file":name,"count":len(d["corporate_evidence"].get("affiliates",{}).get("records",[]))}
+    if "compensation" in core:
+        if "compensation_ref" in core:raise ValueError("reserved field")
+        comp=encode(core.pop("compensation"))
+        name="compensation-"+hashlib.sha256(comp).hexdigest()[:24]+".json"
+        core["compensation_ref"]={"file":name,"count":len(d["compensation"]["records"])}
+        (folder/name).write_bytes(comp)
     raw=encode(core);(folder/"core.json").write_bytes(raw)
     restored=json.loads((folder/"core.json").read_bytes());ref=restored.pop("growth_ref")
     restored["growth"]=json.loads((folder/ref["file"]).read_bytes())
     if "corporate_ref" in restored:
         ref=restored.pop("corporate_ref");restored["corporate_evidence"]=json.loads((folder/ref["file"]).read_bytes())
+    if "compensation_ref" in restored:
+        ref=restored.pop("compensation_ref");restored["compensation"]=json.loads((folder/ref["file"]).read_bytes())
     if restored!=d:raise ValueError("split does not reconstruct source")
     return len(raw),len(growth)
 def main():

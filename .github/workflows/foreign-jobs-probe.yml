@@ -1,0 +1,45 @@
+name: Overseas recruitment bounded preflight
+on:
+  push:
+    branches: [verify/foreign-jobs-20261210]
+    paths: [.github/workflows/foreign-jobs-probe.yml]
+permissions: {}
+jobs:
+  sample:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Check official free Arbeitnow API, counts only
+        run: |
+          python3 - <<'PY'
+          import json, re, urllib.request, urllib.error, datetime, urllib.parse
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,*a,**k): return None
+          opener=urllib.request.build_opener(NoRedirect())
+          url='https://www.arbeitnow.com/api/job-board-api?visa_sponsorship=true'
+          req=urllib.request.Request(url,headers={'Accept':'application/json','User-Agent':'Career-Radar-Research/1.0'})
+          try:
+              with opener.open(req,timeout=25) as r:
+                  raw=r.read(4_000_001)
+                  status=r.status
+              if len(raw)>4_000_000:raise ValueError('response limit')
+              data=json.loads(raw)['data']
+              if not isinstance(data,list):raise ValueError('schema')
+              eligible=[]
+              for x in data:
+                  if not isinstance(x,dict):continue
+                  if not all(isinstance(x.get(k),str) and x[k].strip() for k in ('slug','company_name','title','location','url')):continue
+                  u=urllib.parse.urlsplit(x['url'])
+                  if u.scheme!='https' or u.hostname not in ('arbeitnow.com','www.arbeitnow.com') or u.username or u.password:continue
+                  if not isinstance(x.get('created_at'),int):continue
+                  eligible.append(x)
+              technical=[x for x in eligible if re.search(r'\b(?:mechanical|mechatronics|automation|manufacturing|electrical|controls?|robotics|maintenance|process engineer|quality engineer|PLC|CAD|SPS|Automatisierung|Maschinenbau|Elektrotechnik|Mechatronik)\b',x['title'],re.I)]
+              now=datetime.datetime.now(datetime.timezone.utc).timestamp()
+              recent=sum(0<=now-x['created_at']<=30*86400 for x in technical)
+              print(json.dumps({'http':status,'response_bytes':len(raw),'raw_rows':len(data),'valid_unique':len({x['slug'] for x in eligible}),'technical_unique':len({x['slug'] for x in technical}),'recent_technical_rows':recent,'visa_filter_requested':True,'eligibility_verified':False,'published':False}))
+              if status!=200 or not eligible:raise SystemExit(1)
+          except urllib.error.HTTPError as exc:
+              print('http_status='+str(exc.code));raise SystemExit(1)
+          except Exception as exc:
+              print('probe_error='+type(exc).__name__);raise SystemExit(1)
+          PY

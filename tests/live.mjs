@@ -52,5 +52,5 @@ try{
  const expectedHistory=JSON.parse(readFileSync("public/data/private-finance-history.json","utf8"));const history=await p.request.get(url+"data/private-finance-history.json?release="+Date.now());assert.ok(history.ok());assert.deepEqual(await history.json(),expectedHistory);await p.locator('nav [data-tab="privatefinance"]').click();await p.waitForFunction(()=>document.querySelector("#pflist table"));assert.equal(await p.locator("#pflist tr").count(),1+Math.min(60,Object.keys(expectedHistory.companies).length));
  await p.locator('nav [data-tab="recommendation"]').click();assert.match(await p.locator("#rstate").innerText(),/접수 후보/);assert.ok(await p.locator("#rlist tr").count()<=61);await p.locator("#revidence").selectOption("direct");assert.match(await p.locator("#rstate").innerText(),/상세 링크 식별/);await p.locator("#revidence").selectOption("");
  assert.deepEqual(errors,[]);
- console.log("LIVE PASS: deployed V2.7, matching public snapshot, working UI and health dashboard");
+ console.log("LIVE PASS: deployed V2.8, matching public snapshot, working UI and health dashboard");
 }finally{await browser.close()}

@@ -50,7 +50,7 @@ try{
  await p.locator('nav [data-tab="quality"]').click();assert.match(await p.locator("#alio-detail-report").innerText(),/잡알리오 공식 상세 조회/);
  const expectedPay=JSON.parse(readFileSync("public/data/private-pay.json","utf8"));const privatePay=await p.request.get(url+"data/private-pay.json?release="+Date.now());assert.ok(privatePay.ok());assert.deepEqual(await privatePay.json(),expectedPay);await p.locator('nav [data-tab="privatepay"]').click();await p.waitForFunction(()=>document.querySelector("#pplist table"));assert.equal(await p.locator("#pplist tr").count(),1+Math.min(60,Object.keys(expectedPay.companies).length));
  const expectedHistory=JSON.parse(readFileSync("public/data/private-finance-history.json","utf8"));const history=await p.request.get(url+"data/private-finance-history.json?release="+Date.now());assert.ok(history.ok());assert.deepEqual(await history.json(),expectedHistory);await p.locator('nav [data-tab="privatefinance"]').click();await p.waitForFunction(()=>document.querySelector("#pflist table"));assert.equal(await p.locator("#pflist tr").count(),1+Math.min(60,Object.keys(expectedHistory.companies).length));
- await p.locator('nav [data-tab="recommendation"]').click();assert.match(await p.locator("#rstate").innerText(),/접수 후보/);assert.ok(await p.locator("#rlist tr").count()<=61);
+ await p.locator('nav [data-tab="recommendation"]').click();assert.match(await p.locator("#rstate").innerText(),/접수 후보/);assert.ok(await p.locator("#rlist tr").count()<=61);await p.locator("#revidence").selectOption("direct");assert.match(await p.locator("#rstate").innerText(),/상세 링크 식별/);await p.locator("#revidence").selectOption("");
  assert.deepEqual(errors,[]);
- console.log("LIVE PASS: deployed V2.7, matching public snapshot, working UI and health dashboard");
+ console.log("LIVE PASS: deployed V2.8, matching public snapshot, working UI and health dashboard");
 }finally{await browser.close()}

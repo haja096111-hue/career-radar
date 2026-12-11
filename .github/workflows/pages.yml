@@ -196,12 +196,17 @@ jobs:
         env:
           FSC_FINANCE_API_KEY: ${{ secrets.FSC_FINANCE_API_KEY }}
         run: python3 -m scripts.private_finance_history
+      - name: Collect bounded international public evidence
+        if: env.PUBLISH_ONLY != 'true'
+        env:
+          SEC_CONTACT_EMAIL: ${{ secrets.SEC_CONTACT_EMAIL }}
+        run: python3 -m scripts.international_evidence
       - name: Persist normalized public snapshot
         if: env.PUBLISH_ONLY != 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/jobs.json data/private-source-inventory.json data/private-pay.json data/private-finance-history.json
+          git add data/jobs.json data/private-source-inventory.json data/private-pay.json data/private-finance-history.json data/international-evidence.json
           if [ -f data/alio-finance-catalog.json ]; then git add data/alio-finance-catalog.json; fi
           if ! git diff --cached --quiet; then
             git commit -m "data: persist normalized recruitment snapshot and history"
@@ -260,7 +265,7 @@ jobs:
           mkdir -p public/data
           cp index.html app.js recommendation.js public/
           cp data/jobs.json public/data/
-          cp data/private-source-inventory.json data/private-pay.json data/private-finance-history.json public/data/
+          cp data/private-source-inventory.json data/private-pay.json data/private-finance-history.json data/international-evidence.json public/data/
           cp config/official-company-evidence.json public/data/
           python3 -m scripts.official_company_evidence
           python3 -m scripts.split_snapshot

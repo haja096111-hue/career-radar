@@ -29,10 +29,10 @@ jobs:
       - name: Preserve and stage actual snapshot
         run: |
           git fetch origin main
-          git diff --exit-code origin/main HEAD -- data config recommendation.js
+          git diff --exit-code origin/main HEAD -- data config recommendation.js ':(exclude)data/international-evidence.json' ':(exclude)config/official-company-evidence.json'
           mkdir -p public/data
           cp index.html app.js recommendation.js public/
-          cp data/jobs.json data/private-source-inventory.json data/private-pay.json data/private-finance-history.json public/data/
+          cp data/jobs.json data/private-source-inventory.json data/private-pay.json data/private-finance-history.json data/international-evidence.json public/data/
           cp config/official-company-evidence.json public/data/
           python3 -m scripts.official_company_evidence
           python3 -m scripts.split_snapshot

@@ -23,6 +23,7 @@ try{
  assert.equal(await p.locator("#pubmetrics .metric strong").first().innerText(),String(expected.jobs.filter(j=>j.public_sector||j.source_id==="alio_jobs"||j.source_id==="alio_csv").length));
  await nav("privatejobs");
  assert.match(await p.locator("#prvstatus").innerText(),/고용24 일반:.*공채속보:/);
+ const intl=await p.request.get(url+"data/international-evidence.json?release="+Date.now());assert.ok(intl.ok());const idata=await intl.json();assert.deepEqual(idata,JSON.parse(readFileSync("public/data/international-evidence.json","utf8")));await p.waitForFunction(()=>document.querySelector("#internationalEvidence")?.dataset.loaded==="true");assert.equal(await p.locator("#intcount").innerText(),Object.values(idata.boards).flat().length+"건");
  await nav("monitor");
  assert.equal(await p.locator("#monmetrics .metric strong").first().innerText(),String(expected.monitoring.employers.length));
  await nav("quality");
@@ -52,7 +53,7 @@ try{
  const expectedPay=JSON.parse(readFileSync("public/data/private-pay.json","utf8"));const privatePay=await p.request.get(url+"data/private-pay.json?release="+Date.now());assert.ok(privatePay.ok());assert.deepEqual(await privatePay.json(),expectedPay);await nav("privatepay");await p.waitForFunction(()=>document.querySelector("#pplist table"));assert.equal(await p.locator("#pplist tr").count(),1+Math.min(60,Object.keys(expectedPay.companies).length));
  const expectedHistory=JSON.parse(readFileSync("public/data/private-finance-history.json","utf8"));const history=await p.request.get(url+"data/private-finance-history.json?release="+Date.now());assert.ok(history.ok());assert.deepEqual(await history.json(),expectedHistory);await nav("privatefinance");await p.waitForFunction(()=>document.querySelector("#pflist table"));assert.equal(await p.locator("#pflist tr").count(),1+Math.min(60,Object.keys(expectedHistory.companies).length));
  await nav("recommendation");assert.match(await p.locator("#rstate").innerText(),/접수 후보/);assert.ok(await p.locator("#rlist tr").count()<=61);await p.locator("#revidence").selectOption("direct");assert.match(await p.locator("#rstate").innerText(),/상세 링크 식별/);await p.locator("#revidence").selectOption("");
- await nav("privatesources");await p.waitForFunction(()=>document.querySelector("#officialCompanyEvidence")?.dataset.loaded==="true");const ce=await p.request.get(url+"data/official-company-evidence.json");assert.ok(ce.ok());assert.deepEqual(await ce.json(),JSON.parse(readFileSync("public/data/official-company-evidence.json","utf8")));assert.equal(await p.locator("#officialCompanyEvidence .sourcecard").count(),8);
+ await nav("privatesources");await p.waitForFunction(()=>document.querySelector("#officialCompanyEvidence")?.dataset.loaded==="true");const ce=await p.request.get(url+"data/official-company-evidence.json");assert.ok(ce.ok());assert.deepEqual(await ce.json(),JSON.parse(readFileSync("public/data/official-company-evidence.json","utf8")));assert.equal(await p.locator("#officialCompanyEvidence .sourcecard").count(),12);
  assert.deepEqual(errors,[]);
  console.log("LIVE PASS: V3.0 compressed core transport, matching public snapshot, working UI and health dashboard");
 }finally{await browser.close()}

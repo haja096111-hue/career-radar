@@ -4,7 +4,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 ROOT=Path(__file__).resolve().parents[1]
-HOSTS={"www.samsungcareers.com","www.samsung.com","talent.hyundai.com","www.hyundai.com","talent.skhynix.com","news.skhynix.com","www.siemens.com","press.siemens.com","www.bosch.com","www.se.com","careers.se.com","www.rockwellautomation.com","www.sec.gov","careers.honeywell.com"}
+HOSTS={"www.samsungcareers.com","www.samsung.com","talent.hyundai.com","www.hyundai.com","talent.skhynix.com","news.skhynix.com","www.siemens.com","press.siemens.com","www.bosch.com","www.se.com","careers.se.com","www.rockwellautomation.com","www.sec.gov","careers.honeywell.com","careers.lg.com","www.lge.co.kr","careers.mobis.com","www.mobis.com","www.ls-electric.com","www.palantir.com","investors.palantir.com"}
 def url(u):
     p=urlsplit(u)
     if p.scheme!="https" or p.hostname not in HOSTS or p.username or p.password or p.port not in (None,443) or p.query or p.fragment:

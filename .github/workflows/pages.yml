@@ -122,11 +122,16 @@ jobs:
           rm -f /tmp/local-pay.xlsx /tmp/alio-pay.xlsx
           node scripts/download_pay.mjs
       - name: Collect and verify compensation
-        if: env.PUBLISH_ONLY != 'true' && steps.refresh.outputs.heavy_due == 'true'
+        if: env.PUBLISH_ONLY != 'true'
         env:
           DART_API_KEY: ${{ secrets.DART_API_KEY }}
           DART_REDISTRIBUTION_ALLOWED: ${{ vars.DART_REDISTRIBUTION_ALLOWED }}
-        run: python3 -m scripts.compensation --previous /tmp/previous-jobs.json
+        run: |
+          if [ "${{ steps.refresh.outputs.heavy_due }}" = true ]; then
+            python3 -m scripts.compensation --previous /tmp/previous-jobs.json
+          else
+            python3 -m scripts.compensation --previous /tmp/previous-jobs.json --cached-disclosures
+          fi
       - name: Download official public finance CSV
         if: env.PUBLISH_ONLY != 'true' && steps.refresh.outputs.heavy_due == 'true'
         continue-on-error: true
@@ -256,6 +261,8 @@ jobs:
           cp index.html app.js recommendation.js public/
           cp data/jobs.json public/data/
           cp data/private-source-inventory.json data/private-pay.json data/private-finance-history.json public/data/
+          cp config/official-company-evidence.json public/data/
+          python3 -m scripts.official_company_evidence
           python3 -m scripts.split_snapshot
           python3 -m scripts.api_lifecycle
           python3 -m scripts.database --data public/data/jobs.json --validate-only --sqlite public/data/recruitment.sqlite

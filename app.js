@@ -8,8 +8,8 @@ const kstFormatter=new Intl.DateTimeFormat("sv-SE",{timeZone:"Asia/Seoul"});
 const key=j=>j.id||j.url,day=j=>j.deadline?Math.floor((Date.parse(j.deadline+"T00:00:00+09:00")-Date.parse(kstFormatter.format(new Date())+"T00:00:00+09:00"))/86400000):Infinity,all=()=>[...new Map([...Object.values(saved).map(x=>x.job),...data.jobs].map(j=>[key(j),j])).values()];
 const major="기계,메카트로닉스,전기,전자,제어,설비,장비,자동화,로봇,생산,공정,품질,정비,기구,제조".split(",");
 function score(j){let t=[j.title,j.role,j.description].join(" ").toLowerCase(),hits=profile.skills.split(",").map(x=>x.trim()).filter(x=>x&&t.includes(x.toLowerCase())),m=major.filter(x=>t.includes(x)),r=ratings[j.company]||{},reg=profile.preferred.split(",").map(x=>x.trim()).filter(Boolean),p=Number(j.pay)>0?Math.min(30,Number(j.pay)/7500*30):null;let a={pay:p,growth:r.growth??null,brand:r.brand??null,benefits:r.benefits??null,fit:Math.min(20,hits.length*5),major:Math.min(10,m.length*3),region:reg.length?(!j.region||j.region==="미확인"?null:reg.some(x=>j.region.includes(x))?5:0):5};let maxima={pay:30,growth:15,brand:10,benefits:10,fit:20,major:10,region:5},coverage=Object.keys(a).reduce((s,k)=>s+(a[k]===null?0:(weights[k]??maxima[k])),0),total=Object.keys(a).reduce((s,k)=>s+(a[k]??0)/maxima[k]*(weights[k]??maxima[k]),0);return {...a,total:Math.round(total),coverage,hits}}
-function tab(id){document.querySelectorAll("main>section").forEach(e=>e.hidden=e.id!==id);document.querySelectorAll("nav button").forEach(e=>e.classList.toggle("active",e.dataset.tab===id));for(const g of document.querySelectorAll("nav details.nav-extra"))g.open=!!g.querySelector("button.active");if(id==="saved")renderSaved();if(id==="calendar")renderCalendar();if(id==="compare")renderCompare();if(id==="brief")renderBrief();if(id==="companies")renderCompanies();if(id==="career"){renderDocs();renderTasks()}if(id==="tools")renderRecent();if(id==="health")renderHealth();if(id==="apilifecycle")renderApiLifecycle();if(id==="ftcdirectory")renderFtcDirectory();if(id==="privatesources")renderPrivateSources();if(id==="corporate")renderCorporate();if(id==="database")renderDatabase();if(id==="publicjobs")renderPublicJobs();if(id==="privatejobs")renderPrivateJobs();if(id==="monitor")renderMonitor();if(id==="quality")renderQuality();if(id==="compensation")renderCompensation();if(id==="privatepay")renderPrivatePay();if(id==="privatefinance")renderPrivateFinance();if(id==="recommendation")renderRecommendation();if(id==="growth")renderGrowth();if(id==="strategy")renderStrategy();if(id==="saved")renderBoard()}
-document.querySelectorAll("nav button").forEach(e=>e.onclick=()=>tab(e.dataset.tab));
+function tab(id){const drawerWasOpen=closeNavDrawer(false);document.querySelectorAll("main>section").forEach(e=>e.hidden=e.id!==id);document.querySelectorAll("nav button[data-tab]").forEach(e=>{const active=e.dataset.tab===id;e.classList.toggle("active",active);if(active)e.setAttribute("aria-current","page");else e.removeAttribute("aria-current")});if(drawerWasOpen){const section=$(id);if(section){section.tabIndex=-1;section.focus({preventScroll:true})}}for(const g of document.querySelectorAll("nav details.nav-extra"))g.open=!!g.querySelector("button.active");if(id==="saved")renderSaved();if(id==="calendar")renderCalendar();if(id==="compare")renderCompare();if(id==="brief")renderBrief();if(id==="companies")renderCompanies();if(id==="career"){renderDocs();renderTasks()}if(id==="tools")renderRecent();if(id==="health")renderHealth();if(id==="apilifecycle")renderApiLifecycle();if(id==="ftcdirectory")renderFtcDirectory();if(id==="privatesources")renderPrivateSources();if(id==="corporate")renderCorporate();if(id==="database")renderDatabase();if(id==="publicjobs")renderPublicJobs();if(id==="privatejobs")renderPrivateJobs();if(id==="monitor")renderMonitor();if(id==="quality")renderQuality();if(id==="compensation")renderCompensation();if(id==="privatepay")renderPrivatePay();if(id==="privatefinance")renderPrivateFinance();if(id==="recommendation")renderRecommendation();if(id==="growth")renderGrowth();if(id==="strategy")renderStrategy();if(id==="saved")renderBoard()}
+document.querySelectorAll("nav button[data-tab]").forEach(e=>e.onclick=()=>tab(e.dataset.tab));
 function analyze(j){rememberJob(j);$("acomp").value=j.company||"";$("ajob").value=j.title||"";$("aurl").value=j.url||"";$("acond").value=[j.region,j.employment,j.salary,"접수 시작: "+(j.start||"미확인"),"접수 마감: "+(j.deadline||"미확인")].filter(Boolean).join(" / ");$("aduty").value=j.description||"";$("areq").value="";$("apref").value="";$("aquestion").value="";$("aprofile").value=profile.text;tab("studio")}
 function card(j,i){const e=el("article",null,"job"),left=el("div"),right=el("div"),s=score(j),d=day(j);left.append(el("h3",(i==null?"":(i+1)+". ")+standardName(j)+" · "+j.title),el("p",[j.region||"지역 미확인",j.employment||"고용형태 미확인",j.salary||"연봉 미확인",j.source||"직접 등록"].join(" | "),"muted"));left.append(el("p",phase(j)+" · 접수 시작일: "+(j.start||"미확인")+"  |  접수 마감일: "+(j.deadline||"미확인")+(j.deadline_time?" "+j.deadline_time:" (시각 미확인)")),el("p",j.description||"모집 직무 상세는 원문에서 확인","muted"));if(j.verified_at)left.append(el("small","자료 확인일: "+j.verified_at));if(j.quality){const z=j.quality,linkInfo=data.quality?.links?.[j.url];left.append(el("p","누락 "+z.missing_fields.length+"개 · "+(z.duplicate_of?"동일 원문 통합 대상 · ":"")+(z.related.length?"관련 공고 "+z.related.length+"개 · ":"")+(linkInfo?qualityLinkLabels[linkInfo.status]||linkInfo.status:"링크 미검사"),"muted"));if(z.flags.some(x=>["source_date_conflict","registration_after_deadline","source_collision","link_not_found"].includes(x)))left.append(el("small","데이터 검토 필요","deadline-today"))}left.append(el("p","경험 매칭: "+(s.hits.join(", ")||"공고 세부 내용 확인 필요")));const r=ratings[j.company];if(r){left.append(el("p","평가 근거: "+r.note+" ("+r.date+")"),link("근거 자료",r.source))}const a=el("div",null,"actions");a.append(btn("상세 정보",()=>showDetail(j)),link(sourceLinkLabel(j),j.url),btn("자소서 분석",()=>analyze(j)),btn(saved[key(j)]?"관심 등록됨":"관심 등록",()=>{saved[key(j)]={...saved[key(j)],job:j,status:saved[key(j)]?.status||"관심"};save("saved",saved);render()}));if(j.evidence)a.append(link("추가 출처",j.evidence));left.append(a);right.append(el("div",s.total+"점","score"),el("small","확인 배점 "+s.coverage+"/100 · "+(s.coverage<60?"잠정":"부분 확인")),el("p",Number.isFinite(d)?(phase(j)==="마감"?"마감":d===0?"D-DAY":"D-"+d):"마감 미확인"));e.append(left,right);return e}
 const koreaToday=()=>kstFormatter.format(new Date());
@@ -441,6 +441,26 @@ for(const id of ["rroles","rskills","rregions","rpay","redu","rcareer","rconflic
 $("rsave").onclick=()=>{save("recommendationPrefs",recRead());msg("맞춤 탐색 조건 저장")};$("rprofile").onclick=()=>{$("rskills").value=profile.skills||"";$("rregions").value=profile.preferred||"";recLimit=60;renderRecommendation()};$("rmore").onclick=()=>{recLimit+=60;renderRecommendation()};
 
 // Keep primary recruitment and company comparison visible. Supplemental views remain accessible.
+
+/* Dashboard drawer: no changes to data loading or application state. */
+let drawerPreviousOverflow="";
+function openNavDrawer(){
+ const nav=$("primary-nav"),toggle=$("navtoggle"),backdrop=$("navbackdrop");
+ if(!nav||!toggle||!backdrop||!matchMedia("(max-width:960px)").matches||nav.classList.contains("drawer-open"))return;
+ drawerPreviousOverflow=document.body.style.overflow;
+ nav.classList.add("drawer-open");backdrop.hidden=false;toggle.setAttribute("aria-expanded","true");
+ document.querySelector("main").inert=true;document.querySelector(".site-header").inert=true;
+ document.body.style.overflow="hidden";$("navclose")?.focus();
+}
+function closeNavDrawer(restoreFocus=true){
+ const nav=$("primary-nav"),toggle=$("navtoggle"),backdrop=$("navbackdrop");
+ if(!nav?.classList.contains("drawer-open"))return false;
+ nav.classList.remove("drawer-open");if(backdrop)backdrop.hidden=true;toggle?.setAttribute("aria-expanded","false");
+ document.querySelector("main").inert=false;document.querySelector(".site-header").inert=false;
+ document.body.style.overflow=drawerPreviousOverflow;
+ if(restoreFocus&&matchMedia("(max-width:960px)").matches)toggle?.focus();
+ return true;
+}
 (function compactNavigation(){
  const nav=document.querySelector("nav"),buttons=new Map([...nav.querySelectorAll("button[data-tab]")].map(b=>[b.dataset.tab,b]));
  const primary=["home","publicjobs","privatejobs","recommendation","monitor","strategy","compensation","growth","saved"];
@@ -453,6 +473,26 @@ $("rsave").onclick=()=>{save("recommendationPrefs",recRead());msg("맞춤 탐색
  for(const id of primary){const b=buttons.get(id);if(b){nav.append(b);buttons.delete(id)}}
  group("지원 준비·도구",["calendar","compare","watch","companies","brief","studio","career","tools","sources","settings"]);
  group("기업 상세·운영 관리",[...buttons.keys()]);
+ nav.querySelector("button.active")?.setAttribute("aria-current","page");
+ $("navtoggle")?.addEventListener("click",openNavDrawer);
+ $("navclose")?.addEventListener("click",()=>closeNavDrawer());
+ $("navbackdrop")?.addEventListener("click",()=>closeNavDrawer());
+ matchMedia("(max-width:960px)").addEventListener("change",e=>{if(!e.matches){const wasOpen=closeNavDrawer(false);if(wasOpen)nav.querySelector("button.active")?.focus()}});
+ const focusSearch=()=>{tab("home");$("q")?.focus()};
+ $("headersearchbtn")?.addEventListener("click",focusSearch);
+ document.addEventListener("keydown",e=>{
+  const open=nav.classList.contains("drawer-open");
+  if(open&&e.key==="Escape"){e.preventDefault();closeNavDrawer();return}
+  if(open&&e.key==="Tab"){
+   const targets=[...nav.querySelectorAll("button:not(:disabled),summary")].filter(x=>x.getClientRects().length&&getComputedStyle(x).visibility!=="hidden");
+   if(!targets.length)return;
+   const first=targets[0],last=targets[targets.length-1];
+   if(e.shiftKey&&(document.activeElement===first||!nav.contains(document.activeElement))){e.preventDefault();last.focus()}
+   else if(!e.shiftKey&&(document.activeElement===last||!nav.contains(document.activeElement))){e.preventDefault();first.focus()}
+   return;
+  }
+  if(!open&&e.key==="/"&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.isComposing&&!e.defaultPrevented&&!document.querySelector("dialog[open]")&&!e.target?.closest?.("input,textarea,select,[contenteditable]:not([contenteditable=false]),[role=textbox]")){e.preventDefault();focusSearch()}
+ });
 })();
 
 /* Official company source directory; no third-party fetches and no inferred local salaries. */

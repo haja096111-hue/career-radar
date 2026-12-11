@@ -14,7 +14,7 @@ FIN_SOURCE="https://www.data.go.kr/data/15043459/openapi.do"
 SIZE=100
 MAX_PAGES=80
 FSC_LIMIT=8
-TARGETS=("삼성전자","SK하이닉스","현대자동차","기아","현대모비스","한화에어로스페이스","두산에너빌리티","LG전자","HD현대중공업","삼성중공업","현대로템","한국항공우주산업")
+TARGETS=("삼성전자","SK하이닉스","현대자동차","기아","현대모비스","한화에어로스페이스","두산에너빌리티","LG전자","HD현대중공업","삼성중공업","현대로템","한국항공우주산업","LS ELECTRIC","HD현대일렉트릭","삼성E&A","한화시스템","두산로보틱스","현대위아","현대엘리베이터","효성중공업")
 def norm(s):return re.sub(r"\s+|주식회사|\(주\)|㈜","",str(s or "")).casefold()
 def text(v):return str(v if v is not None else "").strip()
 def code13(v):

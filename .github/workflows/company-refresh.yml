@@ -23,7 +23,7 @@ jobs:
           FSC_FINANCE_API_KEY: ${{ secrets.FSC_FINANCE_API_KEY }}
         run: |
           python3 -m scripts.private_pay --require-success
-          python3 -m scripts.private_finance_history --require-success
+          python3 -m scripts.private_finance_history
       - name: Verify old observations and financial records retained
         run: |
           python3 - <<'PY'

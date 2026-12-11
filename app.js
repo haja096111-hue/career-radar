@@ -396,7 +396,7 @@ $("corpquery").oninput=()=>{corpLimit=60;$("corpdetail").replaceChildren();rende
 /* V2.3 source inventory: employer screening, not live recruitment. */
 addSection("privatesources","민간 채용 출처",'<div class="panel"><h2>민간 기술직 기업 및 공식 채용 출처</h2><p class="muted">공정위 소속회사 전체를 검토 대상으로 등록합니다. 업종은 법인번호와 기업집단이 정확히 일치한 공식 자료만 사용합니다. 후보·그룹 포털은 해당 기업의 현재 모집 또는 수집 허가를 의미하지 않습니다. 자동 수집 허가 미확인 출처는 링크만 제공합니다.</p><p id="psstate"></p><div class="v12row"><input id="psquery" placeholder="기업·기업집단·업종 검색"><select id="pspriority"><option value="">전체 회사</option><option value="technical_industry">기술 관련 공식 업종</option><option value="seed_candidate">기존 탐색 후보</option><option value="other_or_unknown">기타·미확인</option></select><select id="psreview"><option value="">출처 전체</option><option value="official_group_or_company_link">공식 그룹·회사 링크</option><option value="existing_link_unreviewed">기존 미검증 링크</option><option value="unresearched">개별 출처 미조사</option></select></div><div id="pslist" class="tablewrap"></div><button id="psmore">더 보기</button><div id="pspolicy"></div></div>');
 let psData=null,psPending=null,psLimit=60;
-function renderPrivateSources(){if(!psData){$("psstate").textContent="출처 데이터 불러오는 중";if(!psPending)psPending=fetch("data/private-source-inventory.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("unavailable");return r.json()}).then(d=>{if(!Array.isArray(d.rows)||d.rows.length!==d.summary.affiliates)throw Error("invalid inventory");psData=d;renderPrivateSources()}).catch(()=>$("psstate").textContent="출처 데이터 불러오기 실패 · 메뉴 재선택").finally(()=>psPending=null);return}
+function renderPrivateSources(){renderOfficialCompanyEvidence();if(!psData){$("psstate").textContent="출처 데이터 불러오는 중";if(!psPending)psPending=fetch("data/private-source-inventory.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("unavailable");return r.json()}).then(d=>{if(!Array.isArray(d.rows)||d.rows.length!==d.summary.affiliates)throw Error("invalid inventory");psData=d;renderPrivateSources()}).catch(()=>$("psstate").textContent="출처 데이터 불러오기 실패 · 메뉴 재선택").finally(()=>psPending=null);return}
  const q=$("psquery").value.trim().toLowerCase(),p=$("pspriority").value,s=$("psreview").value,rows=psData.rows.filter(r=>(!p||r.priority===p)&&(!s||r.source_state===s)&&[r.name,r.group,r.industry].join(" ").toLowerCase().includes(q));
  $("psstate").textContent="지정년월 "+psData.month+" · 전체 "+psData.summary.affiliates+"개 · 공식 업종 연결 "+psData.summary.industry_matched+"개 · 우선 기업 공식 출처 "+(psData.summary.priority_source_states?.official_group_or_company_link??"미확인")+"개 · 검색 "+rows.length+"건 · 공식 회사 자동수집 0개 (허가 미확인)";
  const t=el("table",null,"comparison"),h=el("tr");for(const v of ["회사","기업집단","공식 업종","탐색 우선순위","채용 출처","자동 수집"])h.append(el("th",v));t.append(h);
@@ -454,3 +454,25 @@ $("rsave").onclick=()=>{save("recommendationPrefs",recRead());msg("맞춤 탐색
  group("지원 준비·도구",["calendar","compare","watch","companies","brief","studio","career","tools","sources","settings"]);
  group("기업 상세·운영 관리",[...buttons.keys()]);
 })();
+
+/* Official company source directory; no third-party fetches and no inferred local salaries. */
+let officialCompanyData=null,officialCompanyPending=null;
+function renderOfficialCompanyEvidence(){
+ const parent=$("privatesources");if(!parent)return;
+ let root=$("officialCompanyEvidence");
+ if(!root){root=el("div",null,"panel");root.id="officialCompanyEvidence";parent.prepend(root);}
+ if(officialCompanyData){
+  if(root.dataset.loaded==="true")return;
+  root.replaceChildren(el("h2","국내외 기업 공식 채용·공시·복지 근거"),el("p","공식 원문 링크 및 확인된 공시 수치입니다. 자동 채용 수집 또는 한국 법인 연봉을 의미하지 않습니다. 기업별 회계기간·통화·보상 범위가 다르므로 추천 점수에는 합산하지 않습니다.","muted"));
+  for(const r of officialCompanyData.rows){
+   const card=el("div",null,"sourcecard");card.append(el("strong",r.name+" ("+r.country+")"),el("p","확인일 "+r.verified_on+" · "+r.career_scope+" · 링크 전용"),link("공식 채용",r.career),document.createTextNode(" · "),link("재무 공시",r.finance));
+   if(r.welfare)card.append(document.createTextNode(" · "),link("복지 안내",r.welfare));else card.append(el("small"," · 복지 근거 미확인"));
+   for(const f of r.facts){card.append(el("p",f.label+" "+new Intl.NumberFormat("ko-KR").format(f.value)+" "+f.currency+" · "+f.period+" · "+f.scope),link("수치 원문",f.source))}
+   if(!r.facts.some(f=>f.label==="중위 직원 연간 총보상"))card.append(el("small"," 연봉 수치 미확인"));
+   root.append(card);
+  }
+  root.dataset.loaded="true";return;
+ }
+ root.textContent="공식 기업 근거 불러오는 중";
+ if(!officialCompanyPending)officialCompanyPending=fetch("data/official-company-evidence.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("unavailable");return r.json()}).then(d=>{if(d.version!==1||!Array.isArray(d.rows)||d.rows.length>200)throw Error("invalid evidence");officialCompanyData=d;renderOfficialCompanyEvidence()}).catch(()=>root.textContent="기업 근거 불러오기 실패 · 메뉴 다시 선택").finally(()=>officialCompanyPending=null);
+}

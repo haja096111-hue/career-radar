@@ -1,0 +1,49 @@
+name: V3.1 collection preflight
+on:
+  push:
+    branches: [v3.1-efficient-collection]
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: pip install openpyxl==3.1.5
+      - name: Regression and actual stored cadence decision
+        run: |
+          python3 -m unittest discover -s tests -p 'test_*.py' -v
+          python3 -m scripts.collection_cadence
+          python3 -m scripts.collection_cadence --force
+          git diff --exit-code
+      - name: Bounded live domestic diagnostics (no raw data or keys)
+        env:
+          ALIO_API_KEY: ${{ secrets.ALIO_API_KEY }}
+          CLEANEYE_API_KEY: ${{ secrets.CLEANEYE_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import os,json,datetime
+          from scripts.public_jobs import request
+          from scripts.cleaneye_jobs import rows,JOBS,AmbiguousEmptyResponse
+          from scripts.api_audit import read_https
+          from scripts.transport_retry import once
+          for name,key in [('ALIO','ALIO_API_KEY'),('Cleaneye 007005','CLEANEYE_API_KEY')]:
+              k=os.getenv(key,'').strip()
+              result={'source':name,'status':'missing_key'}
+              if k:
+                  try:
+                      if name=='ALIO':
+                          data,total=once(lambda:request(k,1))
+                          result.update(status='response_verified',rows=len(data),reported_total=total)
+                      else:
+                          data=rows(read_https(JOBS,{'serviceKey':k,'sidoCd':'007005','type':'xml'}),True)
+                          result.update(status='response_verified',rows=len(data))
+                  except AmbiguousEmptyResponse:
+                      result.update(status='ambiguous_empty_retained')
+                  except Exception as exc:
+                      result.update(status='failed',error_type=type(exc).__name__)
+              print('LIVE DOMESTIC DIAGNOSTIC',json.dumps(result))
+          PY

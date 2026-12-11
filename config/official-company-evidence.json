@@ -1,0 +1,163 @@
+{
+  "version": 1,
+  "rows": [
+    {
+      "id": "kr-samsung-electronics",
+      "name": "삼성전자",
+      "country": "KR",
+      "career": "https://www.samsungcareers.com/",
+      "career_scope": "그룹 채용 포털",
+      "finance": "https://www.samsung.com/global/ir/",
+      "welfare": "https://www.samsung.com/sec/about-us/careers/working-at-samsung/kr/",
+      "facts": [],
+      "automation": "link_only",
+      "verified_on": "2026-12-11"
+    },
+    {
+      "id": "kr-hyundai-motor",
+      "name": "현대자동차",
+      "country": "KR",
+      "career": "https://talent.hyundai.com/main/main.hc",
+      "career_scope": "회사 채용 포털",
+      "finance": "https://www.hyundai.com/worldwide/en/company/ir",
+      "welfare": null,
+      "facts": [
+        {
+          "label": "매출액",
+          "value": 45110247000000,
+          "currency": "KRW",
+          "period": "2026년 3분기",
+          "scope": "회사 연결 분기 실적",
+          "source": "https://www.hyundai.com/worldwide/en/company/ir/notices/view-0000000382-en-10-1-"
+        }
+      ],
+      "automation": "link_only",
+      "verified_on": "2026-12-11"
+    },
+    {
+      "id": "kr-sk-hynix",
+      "name": "SK하이닉스",
+      "country": "KR",
+      "career": "https://talent.skhynix.com/hub/ko/apply/job",
+      "career_scope": "회사 채용 포털",
+      "finance": "https://news.skhynix.com/en/q3-2026-business-results/",
+      "welfare": "https://talent.skhynix.com/hub/ko/culture/welfare",
+      "facts": [
+        {
+          "label": "매출액",
+          "value": 104615500000000,
+          "currency": "KRW",
+          "period": "2026년 3분기",
+          "scope": "회사 연결 분기 실적",
+          "source": "https://news.skhynix.com/en/q3-2026-business-results/"
+        }
+      ],
+      "automation": "link_only",
+      "verified_on": "2026-12-11"
+    },
+    {
+      "id": "de-siemens",
+      "name": "Siemens",
+      "country": "DE",
+      "career": "https://www.siemens.com/ko-kr/company/jobs/",
+      "career_scope": "한국 채용 안내",
+      "finance": "https://www.siemens.com/en-us/company/investor-relations/annual-reports/",
+      "welfare": null,
+      "facts": [
+        {
+          "label": "매출액",
+          "value": 83400000000,
+          "currency": "EUR",
+          "period": "FY2026",
+          "scope": "그룹 회계연도 실적 발표 · 반올림 수치",
+          "source": "https://press.siemens.com/global/en/pressrelease/earnings-release-and-financial-results-q4-fy-2026"
+        }
+      ],
+      "automation": "link_only",
+      "verified_on": "2026-12-11"
+    },
+    {
+      "id": "de-bosch",
+      "name": "Bosch",
+      "country": "DE",
+      "career": "https://www.bosch.com/careers/",
+      "career_scope": "글로벌 채용 안내",
+      "finance": "https://www.bosch.com/company/annual-report/",
+      "welfare": "https://www.bosch.com/careers/why-bosch/benefits/",
+      "facts": [
+        {
+          "label": "매출액",
+          "value": 91000000000,
+          "currency": "EUR",
+          "period": "FY2025",
+          "scope": "그룹 연간 실적 · 반올림 수치",
+          "source": "https://www.bosch.com/company/annual-report/"
+        }
+      ],
+      "automation": "link_only",
+      "verified_on": "2026-12-11"
+    },
+    {
+      "id": "fr-schneider",
+      "name": "Schneider Electric",
+      "country": "FR",
+      "career": "https://www.se.com/kr/ko/about-us/careers/overview/",
+      "career_scope": "한국 채용 안내",
+      "finance": "https://www.se.com/ww/en/about-us/investor-relations/",
+      "welfare": "https://careers.se.com/careers-at-schneider-electric",
+      "facts": [],
+      "automation": "link_only",
+      "verified_on": "2026-12-11"
+    },
+    {
+      "id": "us-rockwell",
+      "name": "Rockwell Automation",
+      "country": "US",
+      "career": "https://www.rockwellautomation.com/ko-kr/careers.html",
+      "career_scope": "한국 채용 안내",
+      "finance": "https://www.rockwellautomation.com/en-us/company/investor-relations/annual-reports.html",
+      "welfare": "https://www.rockwellautomation.com/en-us/careers.html",
+      "facts": [
+        {
+          "label": "매출액",
+          "value": 8989000000,
+          "currency": "USD",
+          "period": "FY2026",
+          "scope": "연결 회계연도 매출",
+          "source": "https://www.sec.gov/Archives/edgar/data/1024478/000102447826000048/R5.htm"
+        },
+        {
+          "label": "중위 직원 연간 총보상",
+          "value": 55692,
+          "currency": "USD",
+          "period": "FY2025",
+          "scope": "SEC CEO 보상비율 공시 · 중위 직원은 미국 근무 · 신입/한국법인 연봉 아님",
+          "source": "https://www.sec.gov/Archives/edgar/data/1024478/000130817925000665/rok014559-def14a.htm"
+        }
+      ],
+      "automation": "link_only",
+      "verified_on": "2026-12-11"
+    },
+    {
+      "id": "us-honeywell",
+      "name": "Honeywell",
+      "country": "US",
+      "career": "https://careers.honeywell.com/en/sites/Honeywell/jobs",
+      "career_scope": "글로벌 채용 포털",
+      "finance": "https://www.sec.gov/Archives/edgar/data/773840/000077384026000013/hon-20251231.htm",
+      "welfare": null,
+      "facts": [
+        {
+          "label": "중위 직원 연간 총보상",
+          "value": 85048,
+          "currency": "USD",
+          "period": "2025년",
+          "scope": "SEC CEO 보상비율 공시 · 공시 산정 모집단 기준 · 신입/한국법인 연봉 아님",
+          "source": "https://www.sec.gov/Archives/edgar/data/773840/000077384026000023/hon-20260305.htm"
+        }
+      ],
+      "automation": "link_only",
+      "verified_on": "2026-12-11"
+    }
+  ]
+}

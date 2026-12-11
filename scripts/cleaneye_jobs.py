@@ -7,11 +7,15 @@ from scripts.api_audit import read_https
 from scripts.collect import KST, atomic_write
 from scripts.database import safe_url, validate_job
 from scripts.public_jobs import apply, date, val
+from scripts.transport_retry import transient
 
 REGIONS="https://apis.data.go.kr/B551982/openApiSidoCd3/openXmlSidoCd2"
 JOBS="https://apis.data.go.kr/B551982/openApiEmployInfo/openXmlEmployInfo"
 SOURCE="https://www.data.go.kr/data/15159757/openapi.do"
 SEARCH="https://job.cleaneye.go.kr/user/ypRecruitment.do"
+
+class AmbiguousEmptyResponse(ValueError):
+    """Code 03 without explicit no-data evidence: retain prior records."""
 
 def rows(raw, unpaged=False):
     if len(raw)>8_000_000 or re.search(br"<!\s*(DOCTYPE|ENTITY)",raw,re.I):
@@ -24,6 +28,8 @@ def rows(raw, unpaged=False):
     if root.tag=="response" and unpaged and code in ("3","03") and not items and no_data:
         print("CLEANEYE CONFIRMED EMPTY RESPONSE")
         return []
+    if root.tag=="response" and unpaged and code in ("3","03") and not items:
+        raise AmbiguousEmptyResponse("unconfirmed empty response")
     if root.tag!="response" or code not in ("0","00","0000"):
         print("CLEANEYE STATUS",code if re.fullmatch(r"[0-9]{1,4}",code) else "unknown","items",len(items))
         raise ValueError("unexpected API status")
@@ -112,6 +118,7 @@ def collect(key,sido_key,now,fetch=read_https):
                 return c,{"status":"response_validated","fetched":n,"unique":len(items)},items
             except Exception as exc:
                 failure=type(exc).__name__
+                if not transient(exc):break
                 if i==0 and fetch is read_https:time.sleep(1)
         return code,{"status":"failed","error_type":failure},[]
     with ThreadPoolExecutor(max_workers=3) as pool:

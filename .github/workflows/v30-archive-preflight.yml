@@ -1,0 +1,51 @@
+name: V3.0 snapshot archive preflight
+on:
+  push:
+    branches: [v3.0-snapshot-archive]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Archive regression and exact-byte replay of current snapshot
+        run: |
+          python3 -m unittest discover -s tests -p 'test_snapshot_archive.py' -v
+          python3 -m scripts.snapshot_archive pack data/jobs.json /tmp/cr-archive
+          python3 -m scripts.snapshot_archive restore /tmp/cr-archive /tmp/cr-restored.json
+          cmp data/jobs.json /tmp/cr-restored.json
+          python3 - <<'PY'
+          import json,pathlib
+          d=json.loads(pathlib.Path('/tmp/cr-restored.json').read_bytes())
+          m=json.loads(pathlib.Path('/tmp/cr-archive/manifest.json').read_bytes())
+          assert max(p['packed_bytes'] for p in m['parts']) < 50*1024*1024
+          print('V30 ARCHIVE PASS',json.dumps({'original_bytes':m['bytes'],'packed_bytes':sum(p['packed_bytes'] for p in m['parts']),'parts':len(m['parts']),'max_part_bytes':max(p['packed_bytes'] for p in m['parts']),'sha256':m['sha256'],'jobs':len(d['jobs']),'growth':len(d['growth']['records']),'compensation':len(d['compensation']['records'])}))
+          PY
+          git diff --exit-code
+      - name: Inspect initial payload by field and measure current UI
+        run: |
+          mkdir -p public/data
+          cp index.html app.js recommendation.js public/
+          python3 - <<'PY'
+          import json,pathlib
+          from scripts.split_snapshot import split,encode
+          p=pathlib.Path('public/data')
+          split(json.loads(pathlib.Path('data/jobs.json').read_bytes()),p)
+          d=json.loads((p/'core.json').read_bytes())
+          print("V30 CORE BREAKDOWN",json.dumps(sorted([(k,len(encode(v))) for k,v in d.items()],key=lambda x:-x[1])[:15],ensure_ascii=False))
+          PY
+          npm install --no-save --package-lock=false playwright@1.56.1
+          if command -v google-chrome >/dev/null; then
+            export CHROME_BIN=$(command -v google-chrome)
+          else
+            npx playwright install --with-deps chromium
+          fi
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory public >/tmp/v30-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
+          node tests/performance_baseline.mjs

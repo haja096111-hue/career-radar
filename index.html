@@ -1,10 +1,434 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><title>Career Radar</title><style>
-:root{font-family:system-ui,"Malgun Gothic",sans-serif;background:#f4f6fa;color:#182942;--line:#dce3ed;--accent:#2158cc}*{box-sizing:border-box}body{margin:0}header{background:#132641;color:white;padding:25px max(5vw,20px)}h1{margin:0;font-size:26px}header p{margin:6px 0;color:#b8c8de}main{max-width:1200px;margin:auto;padding:20px}nav,.filters,.actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}nav{margin-bottom:20px}button,input,textarea,select{font:inherit}button,.btn{border:1px solid var(--line);background:white;color:#213653;padding:10px 13px;border-radius:8px;cursor:pointer;text-decoration:none}button.active,button.primary{background:var(--accent);color:white;border-color:var(--accent)}button:hover,.btn:hover{border-color:var(--accent)}input,select,textarea{border:1px solid #c7d1df;border-radius:7px;background:white;color:#182942;padding:10px;max-width:100%}textarea{width:100%;min-height:80px;resize:vertical}label{display:block;margin:12px 0 5px;color:#516178;font-size:13px}h2,h3{margin:0 0 8px}p{line-height:1.6}small,.muted{color:#65758a}.panel,.job,.metric{background:white;border:1px solid var(--line);border-radius:12px;padding:17px}.panel{margin-bottom:14px}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:15px 0}.metric strong{display:block;font-size:25px}.filters{margin:15px 0}.job{display:grid;grid-template-columns:1fr auto;gap:12px;margin-bottom:9px}.job p{margin:5px 0}.score{font-size:22px;color:var(--accent);font-weight:bold}.chip{display:inline-block;border-radius:5px;background:#eaf0fa;padding:3px 7px;font-size:12px;margin:2px 3px 2px 0}.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}.empty{background:white;border:1px dashed #bbc8d8;border-radius:10px;padding:26px;text-align:center}.company{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);padding:12px 0}a{color:var(--accent)}footer{font-size:12px;color:#68788e;margin:24px 0}#message{color:#375b96;white-space:pre-wrap}section[hidden]{display:none}@media(max-width:650px){.cols,.job{grid-template-columns:1fr}main{padding:12px}.filters>*{flex:1;min-width:120px}}
+:root{
+  --bg:#f6f8fc;
+  --surface:#ffffff;
+  --surface-subtle:#eef2f8;
+  --surface-hover:#f8fafd;
+  --navy:#122a4b;
+  --navy-soft:#1b3b66;
+  --accent:#2056cf;
+  --accent-hover:#1744aa;
+  --accent-tint:#ebf1fe;
+  --accent-border:#cdddfb;
+  --ink:#17263a;
+  --ink-secondary:#4a5b70;
+  --muted:#5c6d82;
+  --line:#dce3ed;
+  --line-strong:#c2cddc;
+  --ok-text:#167044;
+  --ok-bg:#ecfdf3;
+  --ok-border:#abefc6;
+  --warn-text:#8a520b;
+  --warn-bg:#fffaeb;
+  --warn-border:#fedf89;
+  --err-text:#b42318;
+  --err-bg:#fef3f2;
+  --err-border:#fecdca;
+  --radius-sm:6px;
+  --radius-md:8px;
+  --radius-lg:12px;
+  --shadow-xs:0 1px 2px rgba(18,42,75,.05);
+  --shadow-sm:0 4px 14px rgba(18,42,75,.07);
+  --header-h:58px;
+  --sidebar-w:252px;
+  font-family:system-ui,-apple-system,"Malgun Gothic","맑은 고딕",sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.55}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:2px}
+a:hover{color:var(--accent-hover)}
+h2,h3,h4{margin:0 0 8px;color:var(--ink);letter-spacing:-.3px}
+h2{font-size:20px;line-height:1.35}
+h3{font-size:16px;line-height:1.4}
+p{margin:0 0 10px;line-height:1.6}
+p:last-child{margin-bottom:0}
+small,.muted{color:var(--muted);font-size:13px}
 
-:root{--accent:#2056cf;background:#f3f6fb;color:#192b45}header{background:#122a4b;padding:24px max(5vw,20px);border-bottom:4px solid #3d7af1}header h1{letter-spacing:-.8px;font-weight:850}main{max-width:1350px;padding:22px 26px}nav{background:#fff;padding:8px;border:1px solid var(--line);border-radius:13px;position:sticky;top:0;z-index:3;box-shadow:0 3px 12px #1b35580a}nav button{border-color:transparent;font-weight:650}nav button.active{background:#e9f0ff;color:#174bb8;border-color:#d8e5ff}.panel,.job,.metric{box-shadow:0 3px 12px #16335408}.hero{border:1px solid #d9e5f8;background:linear-gradient(118deg,#fff 50%,#e9f0ff);padding:24px}.hero h2{font-size:26px;letter-spacing:-1px}.metric strong{font-size:30px;color:#174bb8;letter-spacing:-1px}.metric small{font-weight:600}.metric{padding:15px 18px}.quick{display:flex;flex-wrap:wrap;gap:8px;margin:15px 0 4px}.quick button{border-radius:20px;background:#f5f8ff;font-size:13px;color:#315da9}.searchlayout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:16px;align-items:start}.filterbox{position:sticky;top:78px;padding:17px}.filterbox h3{font-size:16px}.filterbox .filters{display:grid;gap:6px;margin:8px 0}.filterbox input:not([type=checkbox]),.filterbox select{width:100%}.filterbox label{margin:8px 0 1px}.filterbox .actions button{flex:1;font-size:12px;padding:9px 7px}.resultbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}.resultbar h3{font-size:17px;margin:0}.job{padding:19px;border-radius:12px;grid-template-columns:minmax(0,1fr) 135px}.job h3{font-size:17px;line-height:1.45;letter-spacing:-.3px}.job p{font-size:13px;overflow-wrap:anywhere}.job>div:last-child{text-align:right}.job .actions{margin-top:13px}.job .actions .btn,.job .actions button{font-size:13px;padding:8px 10px}.score{font-size:24px}.comparecheck{display:flex;align-items:center;gap:5px;font-size:12px}.jobgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.jobgrid .job{display:flex;flex-direction:column;margin:0}.jobgrid .job>div:last-child{text-align:left;border-top:1px solid var(--line);padding-top:8px}.calhead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-top:16px}.weekday{text-align:center;color:#697991;padding:8px;font-size:13px}.calcell,.calblank{min-height:112px;background:#f7f9fd;border:1px solid #e3e9f2;border-radius:8px;padding:7px;min-width:0}.calcell.today{outline:2px solid #3d7af1;background:#f1f6ff}.calevent{display:block;width:100%;font-size:11px;text-align:left;border-radius:5px;margin-top:4px;padding:4px;white-space:normal;overflow-wrap:anywhere;line-height:1.3}.calevent.start{background:#e3f4e8;color:#25623a;border-color:#c3e9ce}.calevent.end{background:#fff0eb;color:#99452a;border-color:#f4d6ca}.tablewrap{overflow-x:auto}.comparison{width:100%;min-width:520px;border-collapse:collapse;table-layout:fixed}.comparison th,.comparison td{text-align:left;padding:12px;border:1px solid #e1e7f0;vertical-align:top;overflow-wrap:anywhere;font-size:13px}.comparison th{background:#f0f4fb;color:#28436b}.comparison th div{font-weight:400;margin-top:5px}.comparison .btn,.comparison button{display:inline-block;font-size:12px;margin:3px}.comparecount{font-size:12px;border-radius:10px;background:#e6eeff;color:#2056cf;padding:2px 6px}.sourcegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:12px}.sourcecard{border:1px solid var(--line);border-radius:10px;padding:15px}.sourcecard h3{font-size:16px}.sourcecard p{font-size:13px;color:#62738a}.sourcecard a{font-size:13px}#charcount{display:block;text-align:right;margin-top:5px}.actions a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #376fe2;outline-offset:2px}@media(max-width:900px){.searchlayout{grid-template-columns:1fr}.filterbox{position:static}.filterbox .filters{grid-template-columns:repeat(2,minmax(0,1fr))}.jobgrid{grid-template-columns:1fr}}@media(max-width:650px){main{padding:12px}nav{position:static}nav button{padding:9px;font-size:13px}.hero{padding:16px}.hero h2{font-size:21px}.job{grid-template-columns:1fr}.job>div:last-child{text-align:left}.calendar{gap:2px}.calcell,.calblank{min-height:78px;padding:3px}.calevent{font-size:10px;padding:2px}.weekday{padding:3px}.comparison{min-width:460px}}
-</style><style>nav .nav-extra{max-width:100%;border:1px solid var(--line);border-radius:8px;padding:9px 12px;background:#f7f9fc}nav .nav-extra summary{cursor:pointer;font-weight:650;color:#31516f}nav .nav-extra[open]{flex-basis:100%}nav .nav-extra-items{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}nav .nav-extra-items button{font-size:13px;padding:8px 10px}@media(max-width:650px){nav .nav-extra{padding:8px 10px}}</style></head><body><header><h1>CAREER RADAR <small style="color:#b8c8de">V2.9.1</small></h1><p>전국 기술직 채용 · 보상 · 전공 · 커리어 분석</p></header><main>
-<nav><button data-tab="home" class="active">채용 순위</button><button data-tab="calendar">채용 캘린더</button><button data-tab="compare">공고 비교</button><button data-tab="watch">관심 기업</button><button data-tab="sources">정보 탐색</button><button data-tab="studio">자소서 스튜디오</button><button data-tab="saved">지원 관리</button><button data-tab="settings">내 설정</button></nav>
-<section id="home"><div class="panel hero"><h2>오늘의 채용 레이더</h2><p class="muted">연봉과 직무 적합성을 중심으로 공고를 정렬합니다. 근거 없는 급여나 복지 점수는 표시하지 않습니다.</p><div class="metrics"><div class="metric"><small>진행 중 공고</small><strong id="count">—</strong></div><div class="metric"><small>7일 이내 마감</small><strong id="urgent">—</strong></div><div class="metric"><small>연봉 5천 이상 확인</small><strong id="high">—</strong></div><div class="metric"><small>관심 기업</small><strong id="wc">—</strong></div></div><p id="status" class="muted">데이터 확인 중</p><div class="actions"><a class="btn" href="https://www.saramin.co.kr/" target="_blank" rel="noopener">사람인</a><a class="btn" href="https://job.alio.go.kr/" target="_blank" rel="noopener">잡알리오</a><a class="btn" href="https://www.work24.go.kr/" target="_blank" rel="noopener">고용24</a><a class="btn" href="https://www.alio.go.kr/" target="_blank" rel="noopener">ALIO 보수</a><a class="btn" href="https://dart.fss.or.kr/" target="_blank" rel="noopener">DART</a></div></div><div class="quick" aria-label="직무별 빠른 검색"><button data-quick="생산·공정">생산·공정</button><button data-quick="설비·정비">설비·정비</button><button data-quick="자동화·제어">자동화·제어</button><button data-quick="설계·연구">설계·연구</button><button data-quick="품질·시험">품질·시험</button><button data-quick="전기·안전">전기·안전</button></div>
+/* 숫자 고정폭 정렬 */
+.metric strong,.score,.comparecount,.cr-num,td.num,th.num{font-variant-numeric:tabular-nums}
+
+/* 상단 고정 유틸리티 헤더 */
+.site-header{
+  position:sticky;top:0;z-index:30;
+  min-height:var(--header-h);
+  background:var(--navy);color:#fff;
+  border-bottom:3px solid #2d66dc;
+  padding:10px 20px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+}
+.header-brand{display:flex;align-items:center;gap:12px;min-width:0}
+.header-titles{min-width:0}
+.site-header h1{margin:0;font-size:19px;font-weight:800;letter-spacing:-.5px;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.version-badge{font-size:11px;font-weight:600;color:#cfe0fa;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);padding:1px 7px;border-radius:999px}
+.site-header p{margin:2px 0 0;font-size:12px;color:#b8c8de;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.header-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.nav-toggle{
+  display:none;align-items:center;gap:6px;
+  background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.26);
+  padding:8px 11px;border-radius:var(--radius-md);font-size:13px;font-weight:650;min-height:40px;
+}
+.nav-toggle:hover{background:rgba(255,255,255,.18);border-color:#fff}
+.header-search-btn{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--navy-soft);color:#e4eefc;border:1px solid rgba(255,255,255,.22);
+  padding:7px 12px;border-radius:var(--radius-md);font-size:13px;min-height:38px;
+}
+.header-search-btn:hover{background:#244b80;border-color:#8cb3ff;color:#fff}
+.header-search-btn kbd{
+  font:11px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;
+  background:rgba(255,255,255,.14);color:#fff;padding:2px 6px;border-radius:4px;border:1px solid rgba(255,255,255,.2);
+}
+
+/* PC 좌측 사이드바 + 우측 워크스페이스 셸 */
+.app-shell{
+  max-width:1520px;margin:0 auto;
+  display:grid;grid-template-columns:var(--sidebar-w) minmax(0,1fr);
+  align-items:start;
+}
+nav#primary-nav{
+  position:sticky;top:var(--header-h);
+  height:calc(100vh - var(--header-h));height:calc(100dvh - var(--header-h));
+  overflow-y:auto;
+  background:var(--surface);
+  border-right:1px solid var(--line);
+  padding:14px 12px 24px;
+  display:flex;flex-direction:column;gap:4px;
+}
+.nav-drawer-head{
+  display:none;align-items:center;justify-content:space-between;
+  padding:4px 4px 12px;margin-bottom:8px;border-bottom:1px solid var(--line);
+}
+.nav-drawer-head strong{font-size:15px;color:var(--navy)}
+.nav-close{padding:6px 10px;font-size:12px;min-height:36px}
+.nav-group-label{
+  font-size:11px;font-weight:700;color:var(--muted);
+  padding:4px 10px 6px;letter-spacing:.2px;
+}
+nav#primary-nav>button[data-tab]{
+  width:100%;text-align:left;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:9px 12px;border-radius:var(--radius-md);
+  border:1px solid transparent;background:transparent;
+  color:var(--ink-secondary);font-size:13.5px;font-weight:600;
+  transition:background .12s,color .12s;
+}
+nav#primary-nav>button[data-tab]:hover{background:var(--surface-subtle);color:var(--ink);border-color:transparent}
+nav#primary-nav>button[data-tab].active{
+  background:var(--accent-tint);color:var(--accent);
+  border-color:var(--accent-border);font-weight:700;
+}
+nav .nav-extra{
+  margin-top:8px;border:1px solid var(--line);border-radius:var(--radius-md);
+  background:var(--bg);padding:0;overflow:hidden;
+}
+nav .nav-extra summary{
+  cursor:pointer;list-style:none;padding:9px 12px;
+  font-size:12.5px;font-weight:700;color:var(--ink-secondary);
+  display:flex;align-items:center;justify-content:space-between;
+}
+nav .nav-extra summary::-webkit-details-marker{display:none}
+nav .nav-extra summary::after{content:"▸";font-size:11px;color:var(--muted);transition:transform .15s}
+nav .nav-extra[open] summary::after{transform:rotate(90deg)}
+nav .nav-extra summary:hover{background:var(--surface-subtle);color:var(--ink)}
+nav .nav-extra-items{display:flex;flex-direction:column;gap:2px;padding:4px 6px 8px;border-top:1px solid var(--line)}
+nav .nav-extra-items button{
+  width:100%;text-align:left;border:1px solid transparent;background:transparent;
+  color:var(--ink-secondary);font-size:13px;font-weight:550;padding:7px 9px;border-radius:var(--radius-sm);
+}
+nav .nav-extra-items button:hover{background:var(--surface);color:var(--ink)}
+nav .nav-extra-items button.active{background:var(--accent-tint);color:var(--accent);border-color:var(--accent-border);font-weight:700}
+.nav-backdrop{position:fixed;inset:0;background:rgba(15,29,51,.48);z-index:39}
+.nav-backdrop[hidden]{display:none}
+
+/* 메인 콘텐츠 영역 */
+main{min-width:0;padding:20px 24px 36px}
+section[hidden]{display:none}
+
+/* 공통 폼·버튼·컨테이너 */
+button,input,textarea,select{font:inherit}
+button,.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);
+  padding:8px 12px;border-radius:var(--radius-md);cursor:pointer;
+  text-decoration:none;font-size:13px;font-weight:600;line-height:1.3;
+  transition:border-color .12s,background .12s,color .12s;
+}
+button:hover,.btn:hover{border-color:var(--accent);background:var(--surface-hover);color:var(--accent)}
+button.active,button.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+button.active:hover,button.primary:hover{background:var(--accent-hover);border-color:var(--accent-hover);color:#fff}
+input,select,textarea{
+  border:1px solid var(--line-strong);border-radius:var(--radius-sm);
+  background:var(--surface);color:var(--ink);padding:8px 10px;font-size:13.5px;max-width:100%;
+}
+input:hover,select:hover,textarea:hover{border-color:#98a8be}
+textarea{width:100%;min-height:84px;resize:vertical}
+label{display:block;margin:10px 0 4px;color:var(--ink-secondary);font-size:12.5px;font-weight:600}
+label:has(input[type="checkbox"]){display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-weight:500;color:var(--ink)}
+input[type="checkbox"]{width:15px;height:15px;accent-color:var(--accent);margin:0}
+
+.panel,.job,.metric{
+  background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--radius-lg);padding:18px;box-shadow:var(--shadow-xs);
+}
+.panel{margin-bottom:14px}
+.filters,.actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.filters{margin:12px 0}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.empty{background:var(--surface);border:1px dashed var(--line-strong);border-radius:var(--radius-lg);padding:28px 18px;text-align:center;color:var(--muted)}
+.chip{display:inline-block;border-radius:5px;background:var(--accent-tint);color:var(--accent);border:1px solid var(--accent-border);padding:2px 7px;font-size:12px;font-weight:600;margin:2px 4px 2px 0}
+.company{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);padding:12px 0}
+
+/* 데이터 우선 히어로 & KPI 스트립 */
+.hero{
+  background:var(--surface);border:1px solid var(--line);
+  border-top:3px solid var(--navy);padding:18px 20px;
+}
+.hero-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.hero h2{font-size:21px;font-weight:800;letter-spacing:-.5px;margin-bottom:4px}
+.hero-links{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.hero-links .btn{font-size:12px;padding:6px 10px;background:var(--bg);color:var(--ink-secondary);border-color:var(--line)}
+.hero-links .btn:hover{background:var(--accent-tint);color:var(--accent);border-color:var(--accent-border)}
+
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:14px 0 10px}
+.metric{padding:13px 15px;border-radius:var(--radius-md);background:var(--bg);border-color:var(--line);box-shadow:none}
+.metric small{display:block;font-size:12px;font-weight:650;color:var(--ink-secondary)}
+.metric strong{display:block;font-size:26px;font-weight:800;color:var(--navy);letter-spacing:-.7px;margin:2px 0}
+.metric span{display:block;font-size:11.5px;color:var(--muted)}
+
+/* 직무 퀵 필터 칩 */
+.quick{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 14px;align-items:center}
+.quick::before{content:"직무 빠른 필터";font-size:12px;font-weight:700;color:var(--muted);margin-right:4px}
+.quick button{
+  border-radius:999px;background:var(--surface);border:1px solid var(--line-strong);
+  font-size:12.5px;font-weight:600;color:var(--ink-secondary);padding:6px 12px;
+}
+.quick button:hover{background:var(--accent-tint);border-color:var(--accent);color:var(--accent)}
+
+/* 검색·필터 + 결과 목록 2열 레이아웃 */
+.searchlayout{display:grid;grid-template-columns:268px minmax(0,1fr);gap:16px;align-items:start}
+.filterbox{position:sticky;top:calc(var(--header-h) + 14px);padding:16px}
+.filterbox h3{font-size:15px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.filterbox .filters{display:grid;gap:6px;margin:8px 0}
+.filterbox input:not([type=checkbox]),.filterbox select{width:100%}
+.filterbox label{margin:7px 0 2px}
+.filterbox .actions{margin-top:10px}
+.filterbox .actions button{flex:1;font-size:12px;padding:8px 6px}
+
+.resultbar{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md);
+  padding:10px 14px;margin-bottom:12px;
+}
+.resultbar h3,.resultbar h2{margin:0;font-size:15.5px}
+
+/* 채용공고 카드 & 그리드 */
+.job{
+  padding:16px 18px;border-radius:var(--radius-lg);
+  display:grid;grid-template-columns:minmax(0,1fr) 142px;gap:14px;margin-bottom:10px;
+  transition:border-color .12s;
+}
+.job:hover{border-color:#b7c7df}
+.job h3{font-size:16px;font-weight:750;line-height:1.4;margin-bottom:6px;color:var(--ink)}
+.job p{font-size:13px;margin:4px 0;overflow-wrap:anywhere}
+.job>div:last-child{
+  text-align:right;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end;
+  border-left:1px solid var(--line);padding-left:12px;
+}
+.job .actions{margin-top:10px;gap:6px}
+.job .actions .btn,.job .actions button{font-size:12.5px;padding:7px 10px}
+.score{font-size:23px;font-weight:800;color:var(--accent);line-height:1.1}
+.comparecheck{
+  display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;
+  color:var(--ink-secondary);margin-top:8px;padding:4px 8px;border-radius:var(--radius-sm);background:var(--bg);
+}
+.jobgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.jobgrid .job{display:flex;flex-direction:column;margin:0}
+.jobgrid .job>div:last-child{
+  text-align:left;align-items:flex-start;flex-direction:row;flex-wrap:wrap;gap:8px;
+  border-left:0;border-top:1px solid var(--line);padding-left:0;padding-top:10px;margin-top:auto;
+}
+
+/* 비교표 & 데이터 테이블 */
+.tablewrap{
+  overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius-md);
+  background:var(--surface);margin:8px 0;
+}
+.comparison{
+  width:100%;min-width:600px;border-collapse:separate;border-spacing:0;table-layout:auto;
+}
+.comparison th,.comparison td{
+  text-align:left;padding:10px 12px;
+  border-bottom:1px solid var(--line);border-right:1px solid var(--line);
+  vertical-align:top;overflow-wrap:anywhere;font-size:13px;line-height:1.45;
+}
+.comparison th:last-child,.comparison td:last-child{border-right:0}
+.comparison tr:last-child th,.comparison tr:last-child td{border-bottom:0}
+.comparison thead th,.comparison tr:first-child th{
+  position:sticky;top:0;z-index:2;
+  background:var(--surface-subtle);color:var(--navy);font-weight:750;
+  border-bottom:1px solid var(--line-strong);
+}
+.comparison tbody th:first-child{
+  position:sticky;left:0;z-index:1;
+  background:var(--surface-subtle);color:var(--ink);font-weight:700;
+  min-width:124px;border-right:1px solid var(--line-strong);
+}
+.comparison tbody tr:hover td{background:var(--surface-hover)}
+.comparison th div{font-weight:500;color:var(--ink-secondary);margin-top:4px;font-size:12.5px}
+.comparison .btn,.comparison button{font-size:12px;padding:6px 9px;margin:2px 4px 2px 0}
+.comparecount{font-size:11.5px;border-radius:999px;background:#fff;color:var(--accent);padding:1px 7px;font-weight:700}
+
+/* 캘린더 & 외부 출처 그리드 */
+.calhead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-top:14px}
+.weekday{text-align:center;color:var(--muted);padding:7px;font-size:12.5px;font-weight:700}
+.calcell,.calblank{min-height:110px;background:var(--bg);border:1px solid var(--line);border-radius:var(--radius-md);padding:7px;min-width:0}
+.calcell.today{outline:2px solid var(--accent);background:var(--accent-tint)}
+.calevent{display:block;width:100%;font-size:11px;text-align:left;justify-content:flex-start;border-radius:5px;margin-top:4px;padding:4px 6px;white-space:normal;overflow-wrap:anywhere;line-height:1.3}
+.calevent.start{background:var(--ok-bg);color:var(--ok-text);border-color:var(--ok-border)}
+.calevent.end{background:var(--err-bg);color:var(--err-text);border-color:var(--err-border)}
+
+.sourcegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.sourcecard{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md);padding:15px}
+.sourcecard h3{font-size:15.5px}
+.sourcecard p{font-size:13px;color:var(--muted)}
+.sourcecard a{font-size:13px}
+
+/* 상태 메시지·푸터·접근성 포커스 */
+#charcount{display:block;text-align:right;margin-top:5px}
+#message{
+  margin:14px 0 0;padding:10px 14px;border-radius:var(--radius-md);
+  background:var(--accent-tint);border:1px solid var(--accent-border);
+  color:var(--navy);font-size:13px;font-weight:600;white-space:pre-wrap;
+}
+#message:empty{display:none}
+footer{font-size:12px;color:var(--muted);margin:24px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{
+  outline:2px solid var(--accent);outline-offset:2px;
+}
+
+/* 태블릿·모바일 반응형 */
+@media(max-width:1120px){
+  .searchlayout{grid-template-columns:236px minmax(0,1fr)}
+}
+@media(max-width:960px){
+  .nav-toggle{display:inline-flex}
+  .app-shell{display:block}
+  nav#primary-nav{
+    position:fixed;top:0;left:0;bottom:0;z-index:40;
+    width:min(300px,84vw);height:100vh;height:100dvh;
+    transform:translateX(-104%);
+    transition:transform .2s ease,visibility .2s;
+    visibility:hidden;
+    box-shadow:var(--shadow-sm);
+    padding:14px 12px 28px;
+  }
+  nav#primary-nav.drawer-open{transform:translateX(0);visibility:visible}
+  .nav-drawer-head{display:flex}
+  main{padding:16px}
+  .searchlayout{grid-template-columns:1fr}
+  .filterbox{position:static}
+  .filterbox .filters{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .jobgrid{grid-template-columns:1fr}
+}
+@media(max-width:650px){
+  .site-header{padding:9px 12px}
+  .site-header h1{font-size:16.5px}
+  .site-header p{display:none}
+  .header-search-btn kbd{display:none}
+  main{padding:12px}
+  button,.btn{min-height:40px}
+  .hero{padding:14px}
+  .hero h2{font-size:18.5px}
+  .metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .metric strong{font-size:22px}
+  .filterbox .filters{grid-template-columns:1fr}
+  .cols,.job{grid-template-columns:1fr}
+  .job>div:last-child{
+    text-align:left;align-items:flex-start;flex-direction:row;flex-wrap:wrap;gap:8px;
+    border-left:0;border-top:1px solid var(--line);padding-left:0;padding-top:10px;
+  }
+  .calendar{gap:2px}
+  .calcell,.calblank{min-height:76px;padding:3px}
+  .calevent{font-size:10px;padding:2px}
+  .weekday{padding:3px}
+  .comparison{min-width:520px}
+}
+
+/* UI integration safeguards */
+nav#primary-nav>*{flex-shrink:0}
+main,main>section,.panel,.job,.cols>*,.searchlayout>*,.v12grid>*{min-width:0}
+.cols{grid-template-columns:repeat(2,minmax(0,1fr))}
+.panel,.job,.metric,.sourcecard{overflow-wrap:anywhere}
+.metrics{grid-template-columns:repeat(auto-fit,minmax(min(160px,100%),1fr))}
+.sourcegrid{grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr))}
+.tablewrap{max-width:100%;overscroll-behavior-inline:contain}
+.comparison tr>th:first-child{position:sticky;left:0;z-index:3;background:var(--surface-subtle);min-width:124px}
+.comparison tr:first-child>th:first-child{z-index:4}
+.comparison th{background:var(--surface-subtle);color:var(--navy)}
+:where(button,a,input,select,textarea,summary):focus-visible{scroll-margin-top:calc(var(--header-h) + 12px)}
+.site-header button:focus-visible{outline-color:#cfe0fa}
+@media(max-width:960px){.nav-toggle{flex-shrink:0}.site-header h1{white-space:normal}.header-titles p{display:none}}
+@media(max-width:650px){.site-header{gap:6px;padding-inline:8px}.header-brand{gap:6px}.site-header h1{font-size:15px;line-height:1.15}.version-badge{display:none}.nav-toggle,.header-search-btn{padding:8px 9px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.cols,.sourcegrid{grid-template-columns:minmax(0,1fr)}.jobgrid .job>div:last-child{min-width:0}.filterbox .filters>*,.filters>*,.actions>*{min-width:0;max-width:100%}.calendar .calevent{min-height:0}.metric{padding:10px}.comparison tr>th:first-child{min-width:100px;max-width:110px}}
+@media(prefers-reduced-motion:reduce){nav#primary-nav,button,.btn,nav .nav-extra summary::after{transition:none!important}}
+</style></head><body> ~ <div class="quick"> 직전까지 교체 ================= -->
+<body>
+<header class="site-header">
+  <div class="header-brand">
+    <button type="button" id="navtoggle" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="전체 메뉴 열기">☰ 메뉴</button>
+    <div class="header-titles">
+      <h1>CAREER RADAR <span class="version-badge">V2.9.1</span></h1>
+      <p>기술직 채용 · 보상 · 기업 공시 근거 분석</p>
+    </div>
+  </div>
+  <div class="header-actions">
+    <button type="button" id="headersearchbtn" class="header-search-btn" aria-label="채용 공고 검색으로 이동">공고 검색 <kbd>/</kbd></button>
+  </div>
+</header>
+<div id="navbackdrop" class="nav-backdrop" hidden></div>
+<div class="app-shell">
+<nav id="primary-nav" aria-label="주요 메뉴">
+  <div class="nav-drawer-head">
+    <strong>메뉴 탐색</strong>
+    <button type="button" id="navclose" class="nav-close" aria-label="메뉴 닫기">닫기 ✕</button>
+  </div>
+  <div class="nav-group-label">핵심 탐색 · 비교</div>
+  <button data-tab="home" class="active">채용 순위</button>
+  <button data-tab="calendar">채용 캘린더</button>
+  <button data-tab="compare">공고 비교</button>
+  <button data-tab="watch">관심 기업</button>
+  <button data-tab="sources">정보 탐색</button>
+  <button data-tab="studio">자소서 스튜디오</button>
+  <button data-tab="saved">지원 관리</button>
+  <button data-tab="settings">내 설정</button>
+</nav>
+<main>
+<section id="home">
+  <div class="panel hero">
+    <div class="hero-head">
+      <div>
+        <h2>채용공고 탐색 · 공식 근거 대조</h2>
+        <p class="muted">공고 원문과 공시 보수·재무 근거를 구분해 표시합니다. 미확인 급여나 복지 점수는 추정하지 않습니다.</p>
+      </div>
+      <p id="status" class="muted" role="status">데이터 확인 중</p>
+    </div>
+    <div class="metrics">
+      <div class="metric"><small>진행 중 공고</small><strong id="count">—</strong><span>접수 중 · 출처 진행중 기준</span></div>
+      <div class="metric"><small>7일 이내 마감</small><strong id="urgent">—</strong><span>마감일 확인 공고 기준</span></div>
+      <div class="metric"><small>연봉 5천 이상 확인</small><strong id="high">—</strong><span>공고 연봉 수치 기준</span></div>
+      <div class="metric"><small>관심 기업</small><strong id="wc">—</strong><span>관심 기업 목록 기준</span></div>
+    </div>
+    <div class="hero-links" aria-label="주요 공식 채용·공시 포털">
+      <a class="btn" href="https://www.saramin.co.kr/" target="_blank" rel="noopener">사람인 ↗</a>
+      <a class="btn" href="https://job.alio.go.kr/" target="_blank" rel="noopener">잡알리오 ↗</a>
+      <a class="btn" href="https://www.work24.go.kr/" target="_blank" rel="noopener">고용24 ↗</a>
+      <a class="btn" href="https://www.alio.go.kr/" target="_blank" rel="noopener">ALIO 보수 ↗</a>
+      <a class="btn" href="https://dart.fss.or.kr/" target="_blank" rel="noopener">DART ↗</a>
+    </div>
+  </div><div class="quick" aria-label="직무별 빠른 검색"><button data-quick="생산·공정">생산·공정</button><button data-quick="설비·정비">설비·정비</button><button data-quick="자동화·제어">자동화·제어</button><button data-quick="설계·연구">설계·연구</button><button data-quick="품질·시험">품질·시험</button><button data-quick="전기·안전">전기·안전</button></div>
 <div class="searchlayout"><aside class="panel filterbox"><h3>상세 검색</h3><div class="filters">
 <div><label for="q">검색어</label><input id="q" placeholder="기업명·직무·기술"></div><div><label for="region">근무지역</label><select id="region"><option value="">전국</option></select></div>
 <div><label for="rolefilter">직무 분야</label><select id="rolefilter"><option value="">모든 직무</option><option>생산·공정</option><option>설비·정비</option><option>자동화·제어</option><option>설계·연구</option><option>품질·시험</option><option>전기·안전</option></select></div>
@@ -14,10 +438,10 @@
 <label><input type="checkbox" id="payonly"> 연봉 5천 이상 확인</label><label><input type="checkbox" id="onlysaved"> 스크랩 공고만</label><label><input type="checkbox" id="rawduplicates"> 통합 전 원본 모두 표시</label>
 </div><div class="actions"><button id="resetfilter">초기화</button><button id="savefilter">조건 저장</button><button id="loadfilter">불러오기</button></div></aside>
 <div><div class="resultbar"><h3>검색 결과 <span id="resultcount" style="color:#2056cf">0건</span></h3><div class="actions"><button id="listview">목록</button><button id="gridview">카드</button><button id="comparego" class="primary">선택 비교 <span id="comparecount" class="comparecount">0/3</span></button></div></div><div id="jobs"></div></div></div></section>
-<section id="calendar" hidden><div class="panel"><div class="calhead"><div><h2>채용 캘린더</h2><p class="muted">확인된 접수 시작일과 마감일만 표시합니다.</p></div><div class="actions"><button id="prevmonth" aria-label="이전 달">이전</button><strong id="monthlabel"></strong><button id="nextmonth">다음</button><button id="nowmonth">이번 달</button></div></div><label><input type="checkbox" id="calSaved"> 관심 공고만 보기</label><div class="calendar" id="calendargrid"></div><p class="muted">초록: 접수 시작 · 주황: 접수 마감. 기업을 클릭하면 공고 검색으로 이동합니다.</p></div></section>
+<section id="calendar" hidden><div class="panel"><div class="calhead"><div><h2>채용 캘린더</h2><p class="muted">확인된 접수 시작일과 마감일만 표시합니다.</p></div><div class="actions"><button id="prevmonth" aria-label="이전 달">이전</button><strong id="monthlabel"></strong><button id="nextmonth">다음</button><button id="nowmonth">이번 달</button></div></div><label><input type="checkbox" id="calSaved"> 관심 공고만 보기</label><div class="calendar" id="calendargrid"></div><p class="muted">초록: 접수 시작 · 빨강: 접수 마감. 기업을 클릭하면 공고 검색으로 이동합니다.</p></div></section>
 <section id="compare" hidden><div class="panel"><div class="resultbar"><h2>채용공고 비교</h2><button id="clearcompare">선택 초기화</button></div><p class="muted">공고에 확인된 조건과 직접 등록한 평가 근거를 비교합니다. 미확인 정보를 임의로 채우지 않습니다.</p><div id="comparebody"></div></div></section>
 <section id="sources" hidden><div class="panel"><h2>채용·기업정보 탐색</h2><p class="muted">공고 원문과 기업 보상 자료를 확인하는 외부 사이트 바로가기입니다. 외부 사이트 데이터가 자동 연동된 것은 아닙니다.</p><div class="sourcegrid">
 <article class="sourcecard"><h3>사람인</h3><p>전국 채용·기업정보</p><a href="https://www.saramin.co.kr/" target="_blank" rel="noopener noreferrer">원문 사이트 열기 →</a></article><article class="sourcecard"><h3>잡코리아</h3><p>상세 채용 검색·공채 일정</p><a href="https://www.jobkorea.co.kr/recruit/joblist" target="_blank" rel="noopener noreferrer">원문 사이트 열기 →</a></article><article class="sourcecard"><h3>원티드</h3><p>직무 추천·기업 탐색</p><a href="https://www.wanted.co.kr/" target="_blank" rel="noopener noreferrer">원문 사이트 열기 →</a></article><article class="sourcecard"><h3>잡플래닛</h3><p>기업 리뷰·연봉·복지·면접 정보(일부 유료)</p><a href="https://www.jobplanet.co.kr/" target="_blank" rel="noopener noreferrer">원문 사이트 열기 →</a></article><article class="sourcecard"><h3>자소설닷컴</h3><p>채용 달력·자소서 작성</p><a href="https://jasoseol.com/" target="_blank" rel="noopener noreferrer">원문 사이트 열기 →</a></article><article class="sourcecard"><h3>링커리어</h3><p>신입·인턴·합격 자소서 참고</p><a href="https://linkareer.com/recruit-home" target="_blank" rel="noopener noreferrer">원문 사이트 열기 →</a></article><article class="sourcecard"><h3>고용24</h3><p>공식 상세 채용 검색</p><a href="https://www.work24.go.kr/" target="_blank" rel="noopener noreferrer">원문 사이트 열기 →</a></article><article class="sourcecard"><h3>잡알리오</h3><p>공공기관 채용</p><a href="https://job.alio.go.kr/" target="_blank" rel="noopener noreferrer">원문 사이트 열기 →</a></article><article class="sourcecard"><h3>알리오</h3><p>공공기관 보수·복지 공시</p><a href="https://www.alio.go.kr/" target="_blank" rel="noopener noreferrer">원문 사이트 열기 →</a></article><article class="sourcecard"><h3>DART</h3><p>상장기업 사업보고서·직원 평균급여</p><a href="https://dart.fss.or.kr/" target="_blank" rel="noopener noreferrer">원문 사이트 열기 →</a></article></div></div></section><section id="watch" hidden><div class="panel"><h2>관심 기업</h2><p class="muted">관심 후보 목록입니다. 실제 모집 여부와 급여는 원문에서 확인하세요.</p><input id="wq" placeholder="기업명 검색"><div id="watchlist"></div></div></section>
 <section id="studio" hidden><div class="cols"><div class="panel"><h2>자소서·기업 분석</h2><p class="muted">16개 항목 기업 분석 프롬프트를 생성합니다. API 비용 없음.</p><label>기업명</label><input id="acomp"><label>직무</label><input id="ajob"><label>공고 링크</label><input id="aurl"><label>근무조건·연봉</label><textarea id="acond"></textarea><label>주요 업무</label><textarea id="aduty"></textarea><label>필수 요건</label><textarea id="areq"></textarea><label>우대 사항</label><textarea id="apref"></textarea><label>자소서 문항 및 글자 수</label><textarea id="aquestion"></textarea><label>나의 경험</label><textarea id="aprofile"></textarea><div class="actions"><button class="primary" id="generate">프롬프트 생성</button><button id="draftsave">초안 저장</button><button id="draftload">초안 불러오기</button></div></div><div class="panel"><h3>분석 프롬프트</h3><textarea id="prompt" style="min-height:400px" readonly></textarea><div class="actions"><button id="copy">복사</button><a class="btn" href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a><a class="btn" href="https://gemini.google.com/" target="_blank" rel="noopener">Gemini</a><a class="btn" href="https://claude.ai/" target="_blank" rel="noopener">Claude</a></div><p class="muted">복사한 프롬프트를 외부 AI에 직접 붙여넣으세요. 외부 AI 사용 조건은 별도입니다. 민감정보 및 회사 기밀은 제거하세요.</p><label>자기소개서 초안 / 분석 결과</label><textarea id="result" style="min-height:150px"></textarea><small id="charcount"></small></div></div></section>
 <section id="saved" hidden><div class="panel"><h2>지원 관리</h2><p class="muted">현재 브라우저에 저장됩니다. 직접 등록한 공고는 채용 순위에서도 확인할 수 있습니다.</p><form id="manual" class="filters"><input name="company" placeholder="기업명" required><input name="title" placeholder="공고명" required><input name="url" type="url" placeholder="원문 링크" required><input name="region" placeholder="지역"><label>접수 시작<input name="start" type="date" title="접수 시작일"></label><label>접수 마감<input name="deadline" type="date" title="마감일"><input name="deadline_time" type="time" title="마감시각 (한국시간)"></label><input name="employment" placeholder="고용형태 / 신입·경력"><input name="salary" placeholder="연봉 원문"><input name="pay" type="number" min="0" placeholder="확인 연봉(만원)"><button>직접 등록</button></form><div id="savedlist"></div></div></section>
-<section id="settings" hidden><div class="cols"><div class="panel"><h2>개인 프로필</h2><p class="muted">개인 경험과 자소서는 공개 GitHub로 전송되지 않습니다. TXT 파일로 가져오거나 직접 입력하세요.</p><label>전공·경험</label><textarea id="profile" style="min-height:200px"></textarea><input type="file" id="profilefile" accept=".txt,.md"><label>경험 키워드 (쉼표 구분)</label><textarea id="skills" placeholder="CAD, PLC, PID, 품질검사"></textarea><label>희망 지역 (전국이면 공란)</label><input id="preferred"><p><a href="https://docs.google.com/" target="_blank" rel="noopener">Google Docs 열기</a></p><button id="profilesave" class="primary">프로필 저장</button> <button id="erase">개인 데이터 삭제</button></div><div class="panel"><h2>기업 평가 근거</h2><p class="muted">검증한 자료의 URL·날짜와 함께 직접 점수를 입력합니다.</p><form id="rating"><label>기업명</label><input name="company" required><label>성장성 (0~15)</label><input name="growth" type="number" min="0" max="15"><label>인지도 (0~10)</label><input name="brand" type="number" min="0" max="10"><label>복지 (0~10)</label><input name="benefits" type="number" min="0" max="10"><label>근거 URL</label><input name="source" type="url" required><label>확인일</label><input name="date" type="date" required><label>평가 근거</label><textarea name="note" required></textarea><button>평가 저장</button></form><p class="muted">기본 배점: 연봉 30, 경험 20, 성장 15, 인지도 10, 전공 10, 복지 10, 지역 5. 추천 가중치는 아래에서 변경할 수 있습니다. 확인 배점 60 미만은 잠정으로 표시합니다.</p><div id="ratings"></div></div></div></section><p id="message" role="status"></p><footer>Career Radar · 무료 정적 홈페이지 · 개인 정보는 브라우저에만 저장 · 실제 지원은 원문에서 확인</footer></main><script src="recommendation.js?v=2.9"></script><script src="app.js?v=2.9.1"></script></body></html>
+<section id="settings" hidden><div class="cols"><div class="panel"><h2>개인 프로필</h2><p class="muted">개인 경험과 자소서는 공개 GitHub로 전송되지 않습니다. TXT 파일로 가져오거나 직접 입력하세요.</p><label>전공·경험</label><textarea id="profile" style="min-height:200px"></textarea><input type="file" id="profilefile" accept=".txt,.md"><label>경험 키워드 (쉼표 구분)</label><textarea id="skills" placeholder="CAD, PLC, PID, 품질검사"></textarea><label>희망 지역 (전국이면 공란)</label><input id="preferred"><p><a href="https://docs.google.com/" target="_blank" rel="noopener">Google Docs 열기</a></p><button id="profilesave" class="primary">프로필 저장</button> <button id="erase">개인 데이터 삭제</button></div><div class="panel"><h2>기업 평가 근거</h2><p class="muted">검증한 자료의 URL·날짜와 함께 직접 점수를 입력합니다.</p><form id="rating"><label>기업명</label><input name="company" required><label>성장성 (0~15)</label><input name="growth" type="number" min="0" max="15"><label>인지도 (0~10)</label><input name="brand" type="number" min="0" max="10"><label>복지 (0~10)</label><input name="benefits" type="number" min="0" max="10"><label>근거 URL</label><input name="source" type="url" required><label>확인일</label><input name="date" type="date" required><label>평가 근거</label><textarea name="note" required></textarea><button>평가 저장</button></form><p class="muted">기본 배점: 연봉 30, 경험 20, 성장 15, 인지도 10, 전공 10, 복지 10, 지역 5. 추천 가중치는 아래에서 변경할 수 있습니다. 확인 배점 60 미만은 잠정으로 표시합니다.</p><div id="ratings"></div></div></div></section><p id="message" role="status"></p><footer>Career Radar · 무료 정적 홈페이지 · 개인 정보는 브라우저에만 저장 · 실제 지원은 원문에서 확인</footer></main></div><script src="recommendation.js?v=2.9"></script><script src="app.js?v=2.9.1-ui1"></script></body></html>

@@ -55,4 +55,10 @@ def main():
     if encode(restored)!=encode(d):raise ValueError("compact bytes mismatch")
     (path.parent/"core.compact.json").write_bytes(packed)
     print("COMPACT CORE PASS",json.dumps({"raw_bytes":len(raw),"compact_bytes":len(packed),"ratio":len(packed)/len(raw),"jobs":len(d["jobs"])}))
+    print("COMPACT CONTRIBUTIONS",json.dumps({k:{"raw":len(encode(v)),"compact":len(encode(pack(v)))} for k,v in d.items()}))
+    for k in ("database","quality","monitoring"):
+        if isinstance(d.get(k),dict):print("COMPACT DETAIL",k,json.dumps({a:len(encode(pack(b))) for a,b in d[k].items()}))
+    # Measure exact compact text codec without reducing data or changing public loader.
+    import gzip
+    print("COMPACT GZIP",len(gzip.compress(packed,compresslevel=6,mtime=0)))
 if __name__=="__main__":main()

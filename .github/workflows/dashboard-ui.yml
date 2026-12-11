@@ -1,0 +1,56 @@
+name: Dashboard UI preflight
+on:
+  pull_request:
+    branches: [main]
+    paths: ['index.html', 'app.js', 'tests/dashboard-ui.mjs', 'tests/browser.mjs', '.github/workflows/dashboard-ui.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: pip install openpyxl==3.1.5
+      - name: Existing unit tests and syntax
+        run: |
+          python3 -m unittest discover -s tests -p 'test_*.py' -v
+          node --test tests/alio-finance-plan.mjs tests/recommendation.mjs
+          node --check app.js
+          node --check tests/dashboard-ui.mjs
+      - name: Preserve and stage actual snapshot
+        run: |
+          git fetch origin main
+          git diff --exit-code origin/main HEAD -- data config recommendation.js
+          mkdir -p public/data
+          cp index.html app.js recommendation.js public/
+          cp data/jobs.json data/private-source-inventory.json data/private-pay.json data/private-finance-history.json public/data/
+          cp config/official-company-evidence.json public/data/
+          python3 -m scripts.official_company_evidence
+          python3 -m scripts.split_snapshot
+          python3 -m scripts.api_lifecycle
+          python3 -m scripts.database --data public/data/jobs.json --validate-only --sqlite public/data/recruitment.sqlite
+          python3 -c 'import json; from scripts.quality import verify; verify(json.load(open("public/data/jobs.json")))'
+          python3 -m scripts.compensation --data public/data/jobs.json --validate-only --sqlite public/data/compensation.sqlite
+          python3 -m scripts.growth --data public/data/jobs.json --validate-only --sqlite public/data/growth.sqlite
+          cmp data/jobs.json public/data/jobs.json
+      - name: Install Chromium
+        run: |
+          npm install --no-save --package-lock=false playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Actual snapshot browser regression and responsive screenshots
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory public >/tmp/dashboard-http.log 2>&1 &
+          trap 'kill $! 2>/dev/null || true' EXIT
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
+          node tests/browser.mjs
+          node tests/dashboard-ui.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dashboard-ui-screenshots
+          path: ui-screenshots/
+          if-no-files-found: ignore

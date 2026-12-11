@@ -1,0 +1,29 @@
+name: V3.0 persistent snapshot archive
+on:
+  push:
+    branches: [main, v3.0-archive-persistent]
+    paths:
+      - scripts/snapshot_archive.py
+      - scripts/persist_snapshot_archive.sh
+      - tests/test_snapshot_archive.py
+      - .github/workflows/persistent-archive.yml
+  schedule:
+    - cron: '37 3 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: persistent-snapshot-archive
+  cancel-in-progress: false
+jobs:
+  archive:
+    if: github.repository == 'haja096111-hue/career-radar' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/v3.0-archive-persistent')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - run: pip install openpyxl==3.1.5
+      - name: Persist and independently restore approved tracked snapshots
+        run: bash scripts/persist_snapshot_archive.sh

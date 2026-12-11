@@ -1,5 +1,5 @@
 """Lossless JSON dictionary coding: no fields dropped, original export retained."""
-import argparse, collections, json, pathlib
+import argparse, collections, gzip, hashlib, json, pathlib
 from scripts.split_snapshot import encode
 
 def pack(value):
@@ -48,6 +48,31 @@ def unpack(p):
         raise ValueError("scalar")
     return node(p["root"])
 
+def compact_workspace(d,folder):
+    """Retain full job and search inputs; defer only dedicated workspace payloads."""
+    folder=pathlib.Path(folder)
+    if "workspace_ref" in d:raise ValueError("reserved field")
+    details={k:d[k] for k in ("database","monitoring","quality") if k in d}
+    raw_details=encode(details)
+    sha=hashlib.sha256(raw_details).hexdigest()
+    filename="workspace-"+sha[:24]+".json"
+    (folder/filename).write_bytes(raw_details)
+    initial=dict(d)
+    if "database" in details:initial["database"]={"sources":details["database"].get("sources",[])}
+    if "monitoring" in details:
+        initial["monitoring"]={"employers":[{k:r[k] for k in ("id","name","aliases") if k in r} for r in details["monitoring"].get("employers",[])]}
+    if "quality" in details:initial["quality"]={k:v for k,v in details["quality"].items() if k!="candidates"}
+    initial["workspace_ref"]={"file":filename,"sha256":sha}
+    compact=encode(pack(initial))
+    decoded=unpack(json.loads(compact));ref=decoded.pop("workspace_ref")
+    decoded.update(json.loads((folder/ref["file"]).read_bytes()))
+    if encode(decoded)!=encode(d):raise ValueError("workspace compact reconstruction mismatch")
+    packed=gzip.compress(compact,compresslevel=6,mtime=0)
+    assert gzip.decompress(packed)==compact
+    (folder/"core.json.compact").write_bytes(compact)
+    (folder/"core.json.compact.gz").write_bytes(packed)
+    return {"initial_compact_bytes":len(compact),"initial_gzip_bytes":len(packed),"workspace_bytes":len(raw_details)}
+
 def main():
     a=argparse.ArgumentParser();a.add_argument("--core",default="public/data/core.json");p=a.parse_args()
     path=pathlib.Path(p.core);raw=path.read_bytes();d=json.loads(raw);packed=encode(pack(d))
@@ -61,4 +86,5 @@ def main():
     # Measure exact compact text codec without reducing data or changing public loader.
     import gzip
     print("COMPACT GZIP",len(gzip.compress(packed,compresslevel=6,mtime=0)))
+    print("WORKSPACE SPLIT PASS",json.dumps(compact_workspace(d,path.parent)))
 if __name__=="__main__":main()

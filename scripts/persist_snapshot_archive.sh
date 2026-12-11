@@ -10,6 +10,7 @@ trap 'rm -rf -- "$tmp"' EXIT
 cd "$root"
 python3 -m unittest discover -s tests -p 'test_snapshot_archive.py' -v
 files=(jobs.json private-source-inventory.json private-pay.json private-finance-history.json alio-finance-catalog.json)
+if git ls-files --error-unmatch data/international-evidence.json >/dev/null 2>&1; then files+=(international-evidence.json); fi
 mkdir -p "$tmp/pack" "$tmp/replayed"
 for f in "${files[@]}"; do
   test -f "data/$f"

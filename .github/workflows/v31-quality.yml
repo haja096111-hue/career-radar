@@ -32,6 +32,16 @@ jobs:
           cp data/jobs.json data/private-source-inventory.json data/private-pay.json data/private-finance-history.json public/data/
           cp config/official-company-evidence.json public/data/
           python3 -m scripts.official_company_evidence
+          cp data/jobs.json /tmp/cr-cached-comp.json
+          python3 -m scripts.compensation --data /tmp/cr-cached-comp.json --cached-disclosures
+          python3 - <<'PY'
+          import json
+          a=json.load(open('data/jobs.json'))['compensation'];b=json.load(open('/tmp/cr-cached-comp.json'))['compensation']
+          assert {r['id'] for r in a['records']} <= {r['id'] for r in b['records']}
+          for k in ('local','alio','dart'):
+              assert a['sources'].get(k)==b['sources'].get(k)
+          print('CACHED COMPENSATION PASS',len(a['records']),len(b['records']))
+          PY
           python3 -m scripts.split_snapshot
           python3 - <<'PY'
           import json,pathlib

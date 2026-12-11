@@ -53,5 +53,5 @@ try{
  await nav("recommendation");assert.match(await p.locator("#rstate").innerText(),/접수 후보/);assert.ok(await p.locator("#rlist tr").count()<=61);await p.locator("#revidence").selectOption("direct");assert.match(await p.locator("#rstate").innerText(),/상세 링크 식별/);await p.locator("#revidence").selectOption("");
  await nav("privatesources");await p.waitForFunction(()=>document.querySelector("#officialCompanyEvidence")?.dataset.loaded==="true");const ce=await p.request.get(url+"data/official-company-evidence.json");assert.ok(ce.ok());assert.deepEqual(await ce.json(),JSON.parse(readFileSync("public/data/official-company-evidence.json","utf8")));assert.equal(await p.locator("#officialCompanyEvidence .sourcecard").count(),8);
  assert.deepEqual(errors,[]);
- console.log("LIVE PASS: deployed V2.9, matching public snapshot, working UI and health dashboard");
+ console.log("LIVE PASS: deployed V2.9.1, matching public snapshot, working UI and health dashboard");
 }finally{await browser.close()}

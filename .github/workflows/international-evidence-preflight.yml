@@ -1,0 +1,38 @@
+name: International official evidence preflight
+on:
+  push:
+    branches: [v3.1-official-evidence]
+    paths:
+      - scripts/international_evidence.py
+      - tests/test_international_evidence.py
+      - .github/workflows/international-evidence-preflight.yml
+permissions:
+  contents: write
+concurrency:
+  group: international-evidence-preflight
+  cancel-in-progress: false
+jobs:
+  collect:
+    if: github.repository == 'haja096111-hue/career-radar'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: v3.1-official-evidence
+      - run: pip install openpyxl==3.1.5
+      - run: python3 -m unittest discover -s tests -p 'test_international_evidence.py' -v
+      - name: Actual bounded official source retrieval
+        env:
+          SEC_CONTACT_EMAIL: ${{ secrets.SEC_CONTACT_EMAIL }}
+        run: python3 -m scripts.international_evidence --force --require-success
+      - name: Preserve existing source data and persist verified evidence
+        run: |
+          git diff --exit-code -- data/jobs.json data/private-pay.json data/private-finance-history.json data/private-source-inventory.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/international-evidence.json
+          if ! git diff --cached --quiet; then
+            git commit -m "data: actual international official evidence"
+            git push origin HEAD:v3.1-official-evidence
+          fi

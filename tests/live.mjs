@@ -1,14 +1,15 @@
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
+import {gunzipSync} from "node:zlib";
 import {chromium} from "playwright";
 const url="https://haja096111-hue.github.io/career-radar/";
 const expected=JSON.parse(readFileSync("public/data/jobs.json","utf8"));
 const browser=await chromium.launch({headless:true,...(process.env.CHROME_BIN?{executablePath:process.env.CHROME_BIN}:{})});
 try{
- const p=await browser.newPage(),errors=[];p.on("pageerror",e=>errors.push(String(e)));const nav=async id=>{const b=p.locator('nav [data-tab="'+id+'"]');if(!await b.isVisible())await b.locator("xpath=ancestor::details").locator("summary").click();await b.click()};
+ const p=await browser.newPage(),errors=[],initialRequests=[];p.on("pageerror",e=>errors.push(String(e)));p.on("request",r=>initialRequests.push(r.url()));const nav=async id=>{const b=p.locator('nav [data-tab="'+id+'"]');if(!await b.isVisible())await b.locator("xpath=ancestor::details").locator("summary").click();await b.click()};
  await p.goto(url+"?release="+Date.now(),{waitUntil:"domcontentloaded"});
  await p.waitForFunction(()=>document.querySelector("#healthmetrics")?.children.length===4);
- assert.match(await p.locator("header").innerText(),/V2\.9/);assert.equal(await p.locator("nav>button[data-tab]").count(),9);assert.equal(await p.locator("nav details[open]").count(),0);
+ assert.match(await p.locator("header").innerText(),/V2\.9/);assert.ok(initialRequests.some(u=>u.endsWith("/data/core.json.gz")));assert.ok(!initialRequests.some(u=>u.endsWith("/data/core.json")||u.endsWith("/data/jobs.json")));assert.equal(await p.locator("nav>button[data-tab]").count(),9);assert.equal(await p.locator("nav details[open]").count(),0);
  const r=await p.request.get(url+"data/jobs.json?release="+Date.now());assert.ok(r.ok());
  const actual=await r.json();assert.deepEqual(actual,expected);
  await nav("health");
@@ -40,7 +41,7 @@ try{
  assert.match(await p.locator("#strategystatus").innerText(),/기업/);
  assert.equal(await p.locator("#strategycards table").count(),1);
  if(coverage)assert.match(await p.locator("#strategycoverage").innerText(),new RegExp("발견 기관코드 "+coverage.catalog_total));
- const coreResponse=await p.request.get(url+"data/core.json?release="+Date.now());assert.ok(coreResponse.ok());const core=await coreResponse.json();const ref=core.growth_ref;assert.ok(/^growth-[a-f0-9]{24}\.json$/.test(ref.file));delete core.growth_ref;
+ const coreResponse=await p.request.get(url+"data/core.json?release="+Date.now());assert.ok(coreResponse.ok());const rawCore=await coreResponse.body();const gzipResponse=await p.request.get(url+"data/core.json.gz?release="+Date.now());assert.ok(gzipResponse.ok());const packed=await gzipResponse.body();const decoded=packed[0]===0x1f&&packed[1]===0x8b?gunzipSync(packed):packed;assert.deepEqual(decoded,rawCore);const core=JSON.parse(rawCore.toString("utf8"));const ref=core.growth_ref;assert.ok(/^growth-[a-f0-9]{24}\.json$/.test(ref.file));delete core.growth_ref;
  const side=await p.request.get(url+"data/"+ref.file);assert.ok(side.ok());core.growth=await side.json();if(core.corporate_ref){const c=core.corporate_ref;delete core.corporate_ref;const res=await p.request.get(url+'data/'+c.file);assert.ok(res.ok());core.corporate_evidence=await res.json()}if(core.compensation_ref){const c=core.compensation_ref;delete core.compensation_ref;const res=await p.request.get(url+'data/'+c.file);assert.ok(res.ok());core.compensation=await res.json();assert.equal(core.compensation.records.length,c.count)}assert.deepEqual(core,expected);
  await nav("apilifecycle");await p.waitForFunction(()=>document.querySelector("#apilifemetrics")?.children.length===3);
  assert.equal(await p.locator("#apilifelist tr").count(),35);
@@ -53,5 +54,5 @@ try{
  await nav("recommendation");assert.match(await p.locator("#rstate").innerText(),/접수 후보/);assert.ok(await p.locator("#rlist tr").count()<=61);await p.locator("#revidence").selectOption("direct");assert.match(await p.locator("#rstate").innerText(),/상세 링크 식별/);await p.locator("#revidence").selectOption("");
  await nav("privatesources");await p.waitForFunction(()=>document.querySelector("#officialCompanyEvidence")?.dataset.loaded==="true");const ce=await p.request.get(url+"data/official-company-evidence.json");assert.ok(ce.ok());assert.deepEqual(await ce.json(),JSON.parse(readFileSync("public/data/official-company-evidence.json","utf8")));assert.equal(await p.locator("#officialCompanyEvidence .sourcecard").count(),8);
  assert.deepEqual(errors,[]);
- console.log("LIVE PASS: deployed V2.9.1, matching public snapshot, working UI and health dashboard");
+ console.log("LIVE PASS: V3.0 compressed core transport, matching public snapshot, working UI and health dashboard");
 }finally{await browser.close()}

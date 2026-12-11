@@ -3,6 +3,7 @@ import argparse, csv, datetime as dt, hashlib, io, json, os, pathlib, re, time
 import urllib.parse, urllib.request
 from scripts.collect import KST, atomic_write
 from scripts.database import safe_url
+from scripts.transport_retry import once
 
 API="https://apis.data.go.kr/1051000/recruitment/list"
 LIST="https://job.alio.go.kr/recruit.do"
@@ -94,7 +95,7 @@ def request(key,page):
 def api_jobs(key,now,fetch=request):
     jobs={};total=None
     for page in range(1,MAX_PAGES+1):
-        rows,total=fetch(key,page)
+        rows,total=once(lambda:fetch(key,page)) if fetch is request and page==1 else fetch(key,page)
         for row in rows:
             j=normalize(row,now,API_SOURCE)
             jobs[j["id"]]=j

@@ -23,7 +23,7 @@ jobs:
       contents: write
       actions: read
     env:
-      PUBLISH_ONLY: ${{ (github.event_name == 'push' && startsWith(github.event.head_commit.message, 'pages-recovery')) || (github.event_name == 'workflow_dispatch' && inputs.publish_only == true) }}
+      PUBLISH_ONLY: ${{ (github.event_name == 'push') || (github.event_name == 'workflow_dispatch' && inputs.publish_only == true) }}
     outputs:
       commit: ${{ steps.revision.outputs.sha }}
     steps:
@@ -106,45 +106,54 @@ jobs:
       - name: Audit data quality and bounded live link checks
         if: env.PUBLISH_ONLY != 'true'
         run: python3 -m scripts.quality --previous /tmp/previous-jobs.json
-      - name: Download official salary workbooks
+      - name: Plan heavy public disclosures refresh
+        id: refresh
         if: env.PUBLISH_ONLY != 'true'
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then
+            python3 -m scripts.collection_cadence --force
+          else
+            python3 -m scripts.collection_cadence
+          fi
+      - name: Download official salary workbooks
+        if: env.PUBLISH_ONLY != 'true' && steps.refresh.outputs.heavy_due == 'true'
         continue-on-error: true
         run: |
           rm -f /tmp/local-pay.xlsx /tmp/alio-pay.xlsx
           node scripts/download_pay.mjs
       - name: Collect and verify compensation
-        if: env.PUBLISH_ONLY != 'true'
+        if: env.PUBLISH_ONLY != 'true' && steps.refresh.outputs.heavy_due == 'true'
         env:
           DART_API_KEY: ${{ secrets.DART_API_KEY }}
           DART_REDISTRIBUTION_ALLOWED: ${{ vars.DART_REDISTRIBUTION_ALLOWED }}
         run: python3 -m scripts.compensation --previous /tmp/previous-jobs.json
       - name: Download official public finance CSV
-        if: env.PUBLISH_ONLY != 'true'
+        if: env.PUBLISH_ONLY != 'true' && steps.refresh.outputs.heavy_due == 'true'
         continue-on-error: true
         run: node scripts/download_growth.mjs
       - name: Download ALIO workforce, welfare and income workbooks
-        if: env.PUBLISH_ONLY != 'true'
+        if: env.PUBLISH_ONLY != 'true' && steps.refresh.outputs.heavy_due == 'true'
         continue-on-error: true
         run: node scripts/probe_alio_growth.mjs
       - name: Restore verified ALIO preflight handoff
-        if: env.PUBLISH_ONLY != 'true'
+        if: env.PUBLISH_ONLY != 'true' && steps.refresh.outputs.heavy_due == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           bash scripts/restore_alio_handoff.sh
           cp data/jobs.json /tmp/previous-growth.json
       - name: Download ALIO annual statement tables
-        if: env.PUBLISH_ONLY != 'true'
+        if: env.PUBLISH_ONLY != 'true' && steps.refresh.outputs.heavy_due == 'true'
         continue-on-error: true
         run: node scripts/download_alio_finance.mjs
       - name: Collect growth and welfare evidence
-        if: env.PUBLISH_ONLY != 'true'
+        if: env.PUBLISH_ONLY != 'true' && steps.refresh.outputs.heavy_due == 'true'
         env:
           DART_API_KEY: ${{ secrets.DART_API_KEY }}
           DART_REDISTRIBUTION_ALLOWED: ${{ vars.DART_REDISTRIBUTION_ALLOWED }}
         run: python3 -m scripts.growth --previous /tmp/previous-growth.json
       - name: Archive verified ALIO institution catalog
-        if: env.PUBLISH_ONLY != 'true'
+        if: env.PUBLISH_ONLY != 'true' && steps.refresh.outputs.heavy_due == 'true'
         run: python3 -m scripts.import_alio_handoff
       - name: Verify previous growth record IDs are preserved
         if: env.PUBLISH_ONLY != 'true'

@@ -1,5 +1,5 @@
 """Build lossless, versioned static growth sidecar; full public export is unchanged."""
-import argparse, hashlib, json, pathlib
+import argparse, gzip, hashlib, json, pathlib
 def encode(obj):
     return json.dumps(obj,ensure_ascii=False,separators=(",",":")).encode("utf-8")
 def split(d,folder):
@@ -24,6 +24,9 @@ def split(d,folder):
         core["compensation_ref"]={"file":name,"count":len(d["compensation"]["records"])}
         (folder/name).write_bytes(comp)
     raw=encode(core);(folder/"core.json").write_bytes(raw)
+    packed=gzip.compress(raw,compresslevel=6,mtime=0)
+    if gzip.decompress(packed)!=raw:raise ValueError("compressed core does not reconstruct source")
+    (folder/"core.json.gz").write_bytes(packed)
     restored=json.loads((folder/"core.json").read_bytes());ref=restored.pop("growth_ref")
     restored["growth"]=json.loads((folder/ref["file"]).read_bytes())
     if "corporate_ref" in restored:
@@ -36,5 +39,5 @@ def main():
     p=argparse.ArgumentParser();p.add_argument("--data",default="public/data/jobs.json");a=p.parse_args()
     path=pathlib.Path(a.data);d=json.loads(path.read_bytes())
     core,growth=split(d,path.parent)
-    print("PAYLOAD PASS",json.dumps({"full_bytes":path.stat().st_size,"initial_bytes":core,"lazy_growth_bytes":growth}))
+    print("PAYLOAD PASS",json.dumps({"full_bytes":path.stat().st_size,"initial_bytes":core,"lazy_growth_bytes":growth,"compressed_initial_bytes":(path.parent/"core.json.gz").stat().st_size}))
 if __name__=="__main__":main()

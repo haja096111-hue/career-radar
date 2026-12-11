@@ -1,3 +1,4 @@
+import gzip
 import json
 import pathlib
 import tempfile
@@ -30,3 +31,13 @@ class SplitTests(unittest.TestCase):
             self.assertEqual(json.loads((p/r["file"]).read_bytes()),d["compensation"])
             d["compensation"]["records"][0]["amount_krw"]=60000000;split(d,tmp)
             self.assertNotEqual(json.loads((p/"core.json").read_bytes())["compensation_ref"]["file"],r["file"])
+
+    def test_compressed_core_byte_exact_and_deterministic(self):
+        d={"jobs":[{"id":"j","company":"회사","title":"기술직"}],"growth":{"records":[]},"compensation":{"records":[]}}
+        with tempfile.TemporaryDirectory() as tmp:
+            p=pathlib.Path(tmp);split(d,tmp)
+            raw=(p/"core.json").read_bytes();packed=(p/"core.json.gz").read_bytes()
+            self.assertEqual(gzip.decompress(packed),raw)
+            split(d,tmp)
+            self.assertEqual((p/"core.json.gz").read_bytes(),packed)
+            self.assertEqual(json.loads(gzip.decompress(packed)),json.loads(raw))

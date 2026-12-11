@@ -2,7 +2,7 @@ name: Dashboard UI preflight
 on:
   pull_request:
     branches: [main]
-    paths: ['index.html', 'app.js', 'tests/dashboard-ui.mjs', 'tests/browser.mjs', '.github/workflows/dashboard-ui.yml']
+    paths: ['index.html', 'app.js', 'tests/dashboard-ui.mjs', 'tests/browser.mjs', 'tests/core-transfer.mjs', 'scripts/split_snapshot.py', 'tests/test_split_snapshot.py', 'tests/live.mjs', '.github/workflows/dashboard-ui.yml']
   workflow_dispatch:
 concurrency:
   group: dashboard-ui-${{ github.event.pull_request.number || github.ref }}
@@ -24,6 +24,8 @@ jobs:
           node --test tests/alio-finance-plan.mjs tests/recommendation.mjs
           node --check app.js
           node --check tests/dashboard-ui.mjs
+          node --check tests/core-transfer.mjs
+          node --check tests/live.mjs
       - name: Preserve and stage actual snapshot
         run: |
           git fetch origin main
@@ -58,6 +60,7 @@ jobs:
           for i in {1..20}; do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
           node tests/browser.mjs
           node tests/dashboard-ui.mjs
+          node tests/core-transfer.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:

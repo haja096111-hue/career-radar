@@ -158,6 +158,54 @@
       ],
       "automation": "link_only",
       "verified_on": "2026-12-11"
+    },
+    {
+      "id": "kr-lg-electronics",
+      "name": "LG전자",
+      "country": "KR",
+      "career": "https://careers.lg.com/",
+      "career_scope": "LG그룹 채용 포털",
+      "finance": "https://www.lge.co.kr/company/investor/disclosureList",
+      "welfare": "https://www.lge.co.kr/company/recruit/hr",
+      "facts": [],
+      "automation": "link_only",
+      "verified_on": "2026-12-11"
+    },
+    {
+      "id": "kr-hyundai-mobis",
+      "name": "현대모비스",
+      "country": "KR",
+      "career": "https://careers.mobis.com/jobs",
+      "career_scope": "회사 채용 포털",
+      "finance": "https://www.mobis.com/kr/ir/ircop.do",
+      "welfare": "https://careers.mobis.com/life",
+      "facts": [],
+      "automation": "link_only",
+      "verified_on": "2026-12-11"
+    },
+    {
+      "id": "kr-ls-electric",
+      "name": "LS ELECTRIC",
+      "country": "KR",
+      "career": "https://www.ls-electric.com/ko/recruit/information/work",
+      "career_scope": "회사 직무·채용 안내 (공고 목록 아님)",
+      "finance": "https://www.ls-electric.com/ko/company/invest/result",
+      "welfare": null,
+      "facts": [],
+      "automation": "link_only",
+      "verified_on": "2026-12-11"
+    },
+    {
+      "id": "us-palantir",
+      "name": "Palantir Technologies",
+      "country": "US",
+      "career": "https://www.palantir.com/careers/open-positions/",
+      "career_scope": "글로벌 채용 안내",
+      "finance": "https://investors.palantir.com/financials/quarterly-results",
+      "welfare": null,
+      "facts": [],
+      "automation": "link_only",
+      "verified_on": "2026-12-11"
     }
   ]
 }

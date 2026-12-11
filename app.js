@@ -543,7 +543,7 @@ function queueWorkspaceRefresh(){
  workspaceFrame=requestAnimationFrame(()=>{
   workspaceFrame=0;
   if(!workspaceView||workspaceView.hidden)return;
-  for(const wrapper of workspaceView.querySelectorAll(".tablewrap,.board")){
+  for(const wrapper of workspaceView.querySelectorAll(".tablewrap,.board,.calendar")){
    if(wrapper.closest("[hidden]"))continue;
    const overflowing=wrapper.scrollWidth>wrapper.clientWidth+2;
    let hint=wrapper.previousElementSibling;

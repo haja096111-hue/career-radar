@@ -30,13 +30,14 @@ try{
     await p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
     const layout=await p.evaluate(id=>{
      const root=document.documentElement,section=document.getElementById(id);
-     const wraps=[...section.querySelectorAll(".tablewrap,.board")].filter(x=>x.getClientRects().length&&x.scrollWidth>x.clientWidth+2);
-     const bad=[...section.querySelectorAll("*")].filter(x=>{if(x.closest(".tablewrap,.board")||!x.getClientRects().length)return false;const r=x.getBoundingClientRect();return r.right>root.clientWidth+3||r.left< -3}).slice(0,8).map(x=>x.tagName+"#"+x.id+"."+x.className);
+     const wraps=[...section.querySelectorAll(".tablewrap,.board,.calendar")].filter(x=>x.getClientRects().length&&x.scrollWidth>x.clientWidth+2);
+     const bad=[...section.querySelectorAll("*")].filter(x=>{if(x.closest(".tablewrap,.board,.calendar")||!x.getClientRects().length)return false;const r=x.getBoundingClientRect();return r.right>root.clientWidth+3||r.left< -3}).slice(0,8).map(x=>x.tagName+"#"+x.id+"."+x.className);
      return {client:root.clientWidth,scroll:root.scrollWidth,bad,regions:wraps.length,keyboard:wraps.every(x=>x.tabIndex===0&&x.getAttribute("role")==="region"&&x.previousElementSibling?.classList.contains("scroll-hint")&&!x.previousElementSibling.hidden)};
     },id);
     await p.screenshot({path:"ui-screenshots/all-screens/"+width+"-"+id+".png",animations:"disabled"});
     assert.ok(layout.scroll<=layout.client+2,JSON.stringify(layout));
     assert.ok(layout.keyboard,JSON.stringify(layout));
+    if(width<=650&&["recommendation","strategy"].includes(id)){const controls=await section.locator(".filters input:not([type=checkbox]),.filters select").evaluateAll(xs=>xs.map(x=>x.getBoundingClientRect().width));assert.ok(controls.every(w=>w>=95),JSON.stringify(controls))}
     console.log("SCREEN PASS "+width+" "+id+" "+JSON.stringify(layout));
    }catch(e){failures.push(width+" "+id+": "+e.message);console.error("SCREEN FAIL "+width+" "+id+" "+e.message);if(width<=960&&await p.locator("#navtoggle").getAttribute("aria-expanded")==="true")await p.keyboard.press("Escape")}
   }

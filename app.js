@@ -8,7 +8,7 @@ const kstFormatter=new Intl.DateTimeFormat("sv-SE",{timeZone:"Asia/Seoul"});
 const key=j=>j.id||j.url,day=j=>j.deadline?Math.floor((Date.parse(j.deadline+"T00:00:00+09:00")-Date.parse(kstFormatter.format(new Date())+"T00:00:00+09:00"))/86400000):Infinity,all=()=>[...new Map([...Object.values(saved).map(x=>x.job),...data.jobs].map(j=>[key(j),j])).values()];
 const major="기계,메카트로닉스,전기,전자,제어,설비,장비,자동화,로봇,생산,공정,품질,정비,기구,제조".split(",");
 function score(j){let t=[j.title,j.role,j.description].join(" ").toLowerCase(),hits=profile.skills.split(",").map(x=>x.trim()).filter(x=>x&&t.includes(x.toLowerCase())),m=major.filter(x=>t.includes(x)),r=ratings[j.company]||{},reg=profile.preferred.split(",").map(x=>x.trim()).filter(Boolean),p=Number(j.pay)>0?Math.min(30,Number(j.pay)/7500*30):null;let a={pay:p,growth:r.growth??null,brand:r.brand??null,benefits:r.benefits??null,fit:Math.min(20,hits.length*5),major:Math.min(10,m.length*3),region:reg.length?(!j.region||j.region==="미확인"?null:reg.some(x=>j.region.includes(x))?5:0):5};let maxima={pay:30,growth:15,brand:10,benefits:10,fit:20,major:10,region:5},coverage=Object.keys(a).reduce((s,k)=>s+(a[k]===null?0:(weights[k]??maxima[k])),0),total=Object.keys(a).reduce((s,k)=>s+(a[k]??0)/maxima[k]*(weights[k]??maxima[k]),0);return {...a,total:Math.round(total),coverage,hits}}
-function tab(id){const previous=document.querySelector("main>section:not([hidden])")?.id;const drawerWasOpen=closeNavDrawer(false);document.querySelectorAll("main>section").forEach(e=>e.hidden=e.id!==id);if(previous!==id)window.scrollTo({top:0,behavior:"instant"});document.querySelectorAll("nav button[data-tab]").forEach(e=>{const active=e.dataset.tab===id;e.classList.toggle("active",active);if(active)e.setAttribute("aria-current","page");else e.removeAttribute("aria-current")});if(drawerWasOpen){const section=$(id);if(section){section.tabIndex=-1;section.focus({preventScroll:true})}}for(const g of document.querySelectorAll("nav details.nav-extra"))g.open=!!g.querySelector("button.active");if(id==="saved")renderSaved();if(id==="calendar")renderCalendar();if(id==="compare")renderCompare();if(id==="brief")renderBrief();if(id==="companies")renderCompanies();if(id==="career"){renderDocs();renderTasks()}if(id==="tools")renderRecent();if(id==="health")renderHealth();if(id==="apilifecycle")renderApiLifecycle();if(id==="ftcdirectory")renderFtcDirectory();if(id==="privatesources")renderPrivateSources();if(id==="corporate")renderCorporate();if(id==="database")renderDatabase();if(id==="publicjobs")renderPublicJobs();if(id==="privatejobs")renderPrivateJobs();if(id==="monitor")renderMonitor();if(id==="quality")renderQuality();if(id==="compensation")renderCompensation();if(id==="privatepay")renderPrivatePay();if(id==="privatefinance")renderPrivateFinance();if(id==="recommendation")renderRecommendation();if(id==="growth")renderGrowth();if(id==="strategy")renderStrategy();if(id==="saved")renderBoard()}
+function tab(id){const previous=document.querySelector("main>section:not([hidden])")?.id;const drawerWasOpen=closeNavDrawer(false);document.querySelectorAll("main>section").forEach(e=>e.hidden=e.id!==id);if(previous!==id)window.scrollTo({top:0,behavior:"instant"});document.querySelectorAll("nav button[data-tab]").forEach(e=>{const active=e.dataset.tab===id;e.classList.toggle("active",active);if(active)e.setAttribute("aria-current","page");else e.removeAttribute("aria-current")});if(drawerWasOpen){const section=$(id);if(section){section.tabIndex=-1;section.focus({preventScroll:true})}}for(const g of document.querySelectorAll("nav details.nav-extra"))g.open=!!g.querySelector("button.active");if(id==="saved")renderSaved();if(id==="calendar")renderCalendar();if(id==="compare")renderCompare();if(id==="brief")renderBrief();if(id==="companies")renderCompanies();if(id==="career"){renderDocs();renderTasks()}if(id==="tools")renderRecent();if(id==="health")renderHealth();if(id==="apilifecycle")renderApiLifecycle();if(id==="ftcdirectory")renderFtcDirectory();if(id==="privatesources")renderPrivateSources();if(id==="corporate")renderCorporate();if(id==="database")renderDatabase();if(id==="publicjobs")renderPublicJobs();if(id==="privatejobs")renderPrivateJobs();if(id==="monitor")renderMonitor();if(id==="quality")renderQuality();if(id==="compensation")renderCompensation();if(id==="privatepay")renderPrivatePay();if(id==="privatefinance")renderPrivateFinance();if(id==="recommendation")renderRecommendation();if(id==="growth")renderGrowth();if(id==="strategy")renderStrategy();if(id==="saved")renderBoard();refreshWorkspaceSemantics(id)}
 document.querySelectorAll("nav button[data-tab]").forEach(e=>e.onclick=()=>tab(e.dataset.tab));
 function analyze(j){rememberJob(j);$("acomp").value=j.company||"";$("ajob").value=j.title||"";$("aurl").value=j.url||"";$("acond").value=[j.region,j.employment,j.salary,"접수 시작: "+(j.start||"미확인"),"접수 마감: "+(j.deadline||"미확인")].filter(Boolean).join(" / ");$("aduty").value=j.description||"";$("areq").value="";$("apref").value="";$("aquestion").value="";$("aprofile").value=profile.text;tab("studio")}
 function card(j,i){const e=el("article",null,"job"),left=el("div"),right=el("div"),s=score(j),d=day(j);left.append(el("h3",(i==null?"":(i+1)+". ")+standardName(j)+" · "+j.title),el("p",[j.region||"지역 미확인",j.employment||"고용형태 미확인",j.salary||"연봉 미확인",j.source||"직접 등록"].join(" | "),"muted"));left.append(el("p",phase(j)+" · 접수 시작일: "+(j.start||"미확인")+"  |  접수 마감일: "+(j.deadline||"미확인")+(j.deadline_time?" "+j.deadline_time:" (시각 미확인)")),el("p",j.description||"모집 직무 상세는 원문에서 확인","muted"));if(j.verified_at)left.append(el("small","자료 확인일: "+j.verified_at));if(j.quality){const z=j.quality,linkInfo=data.quality?.links?.[j.url];left.append(el("p","누락 "+z.missing_fields.length+"개 · "+(z.duplicate_of?"동일 원문 통합 대상 · ":"")+(z.related.length?"관련 공고 "+z.related.length+"개 · ":"")+(linkInfo?qualityLinkLabels[linkInfo.status]||linkInfo.status:"링크 미검사"),"muted"));if(z.flags.some(x=>["source_date_conflict","registration_after_deadline","source_collision","link_not_found"].includes(x)))left.append(el("small","데이터 검토 필요","deadline-today"))}left.append(el("p","경험 매칭: "+(s.hits.join(", ")||"공고 세부 내용 확인 필요")));const r=ratings[j.company];if(r){left.append(el("p","평가 근거: "+r.note+" ("+r.date+")"),link("근거 자료",r.source))}const a=el("div",null,"actions");a.append(btn("상세 정보",()=>showDetail(j)),link(sourceLinkLabel(j),j.url),btn("자소서 분석",()=>analyze(j)),btn(saved[key(j)]?"관심 등록됨":"관심 등록",()=>{saved[key(j)]={...saved[key(j)],job:j,status:saved[key(j)]?.status||"관심"};save("saved",saved);render()}));if(j.evidence)a.append(link("추가 출처",j.evidence));left.append(a);right.append(el("div",s.total+"점","score"),el("small","확인 배점 "+s.coverage+"/100 · "+(s.coverage<60?"잠정":"부분 확인")),el("p",Number.isFinite(d)?(phase(j)==="마감"?"마감":d===0?"D-DAY":"D-"+d):"마감 미확인"));e.append(left,right);return e}
@@ -534,3 +534,50 @@ function renderOfficialCompanyEvidence(){
  root.textContent="공식 기업 근거 불러오는 중";
  if(!officialCompanyPending)officialCompanyPending=fetch("data/official-company-evidence.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("unavailable");return r.json()}).then(d=>{if(d.version!==1||!Array.isArray(d.rows)||d.rows.length>200)throw Error("invalid evidence");officialCompanyData=d;renderOfficialCompanyEvidence()}).catch(()=>root.textContent="기업 근거 불러오기 실패 · 메뉴 다시 선택").finally(()=>officialCompanyPending=null);
 }
+
+/* Accessible affordances are scoped to the active screen; no extra data requests. */
+let workspaceView=null,workspaceFrame=0;
+var workspaceObserver=new MutationObserver(queueWorkspaceRefresh);
+function queueWorkspaceRefresh(){
+ if(workspaceFrame)return;
+ workspaceFrame=requestAnimationFrame(()=>{
+  workspaceFrame=0;
+  if(!workspaceView||workspaceView.hidden)return;
+  for(const wrapper of workspaceView.querySelectorAll(".tablewrap,.board")){
+   if(wrapper.closest("[hidden]"))continue;
+   const overflowing=wrapper.scrollWidth>wrapper.clientWidth+2;
+   let hint=wrapper.previousElementSibling;
+   if(!hint?.classList.contains("scroll-hint")){
+    hint=el("p","좌우로 스크롤하여 나머지 항목을 확인하세요.","scroll-hint");
+    hint.hidden=true;hint.setAttribute("aria-hidden","true");
+    wrapper.before(hint);
+   }
+   if(hint.hidden===overflowing)hint.hidden=!overflowing;
+   if(overflowing){
+    wrapper.tabIndex=0;wrapper.setAttribute("role","region");
+    wrapper.setAttribute("aria-label",(workspaceView.getAttribute("aria-label")||"현재 화면")+" · 좌우 스크롤 자료");
+   }else{
+    wrapper.removeAttribute("tabindex");wrapper.removeAttribute("role");wrapper.removeAttribute("aria-label");
+   }
+  }
+ });
+}
+function refreshWorkspaceSemantics(id){
+ if(!workspaceObserver)return;
+ const view=$(id);
+ if(!view)return;
+ const activeNav=document.querySelector('nav [data-tab="'+id+'"]');
+ view.setAttribute("aria-label",activeNav?.textContent.trim()||id);
+ if(workspaceView!==view){
+  workspaceObserver.disconnect();
+  workspaceView=view;
+  workspaceObserver.observe(view,{childList:true,subtree:true});
+ }
+ queueWorkspaceRefresh();
+}
+for(const section of document.querySelectorAll("main>section")){
+ const b=document.querySelector('nav [data-tab="'+section.id+'"]');
+ if(b)section.setAttribute("aria-label",b.textContent.trim());
+}
+window.addEventListener("resize",queueWorkspaceRefresh);
+refreshWorkspaceSemantics(document.querySelector("main>section:not([hidden])")?.id||"home");

@@ -1,0 +1,41 @@
+name: ALIO full bounded recovery replay
+on:
+  push:
+    branches: [verify/alio-full-20261211]
+    paths: [.github/workflows/alio-full-replay.yml]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Actual recruitment retrieval and retention check without publication
+        env:
+          ALIO_API_KEY: ${{ secrets.ALIO_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import os,json,datetime,copy
+          from pathlib import Path
+          from scripts.collect import KST
+          from scripts.public_jobs import api_jobs,apply,API_SOURCE
+          k=os.getenv('ALIO_API_KEY','').strip()
+          if not k:raise SystemExit('missing key')
+          now=datetime.datetime.now(KST)
+          d=json.loads(Path('data/jobs.json').read_bytes())
+          ids={j['id'] for j in d['jobs']}
+          try:
+              rows,total=api_jobs(k,now)
+              if total is None or len(rows)!=total or not rows:raise ValueError('incomplete source count')
+              if any(k in json.dumps(j,ensure_ascii=False) for j in rows):raise ValueError('credential exposure')
+              apply(d,API_SOURCE,now,lambda:(rows,total))
+              assert ids<={j['id'] for j in d['jobs']}
+              print('ALIO FULL REPLAY PASS',json.dumps({'source_reported':total,'unique_jobs':len(rows),'new_ids':sum(j['id'] not in ids for j in rows),'old_ids':len(ids),'preserved':len(ids),'published':False}))
+          except Exception as exc:
+              print('ALIO FULL REPLAY FAILED',type(exc).__name__)
+              raise SystemExit(1)
+          PY
+          git diff --exit-code

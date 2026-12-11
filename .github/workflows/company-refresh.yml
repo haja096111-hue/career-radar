@@ -1,0 +1,48 @@
+name: Bounded company evidence expansion
+on:
+  push:
+    branches: [v3.1-domestic-refresh]
+    paths: ['.github/workflows/company-refresh.yml']
+permissions:
+  contents: write
+concurrency:
+  group: company-refresh-preflight
+  cancel-in-progress: false
+jobs:
+  collect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: v3.1-domestic-refresh
+      - run: pip install openpyxl==3.1.5
+      - name: Actual bounded FSC refresh
+        env:
+          FSC_CORP_API_KEY: ${{ secrets.FSC_CORP_API_KEY }}
+          FSC_FINANCE_API_KEY: ${{ secrets.FSC_FINANCE_API_KEY }}
+        run: |
+          python3 -m scripts.private_pay --require-success
+          python3 -m scripts.private_finance_history --require-success
+      - name: Verify old observations and financial records retained
+        run: |
+          python3 - <<'PY'
+          import json,subprocess,pathlib
+          for file,field in [('private-pay.json','observations'),('private-finance-history.json','records')]:
+            path='data/'+file
+            old=json.loads(subprocess.check_output(['git','show','HEAD:'+path]))
+            new=json.loads(pathlib.Path(path).read_bytes())
+            for key,company in old['companies'].items():
+              assert key in new['companies']
+              enc=lambda rows:{json.dumps(r,sort_keys=True) for r in rows}
+              assert enc(company[field])<=enc(new['companies'][key][field])
+            print('DOMESTIC RETAINED PASS',file,'old',old['summary'],'new',new['summary'])
+          PY
+          git diff --exit-code -- data/jobs.json data/private-source-inventory.json data/international-evidence.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/private-pay.json data/private-finance-history.json
+          if ! git diff --cached --quiet; then
+            git commit -m "data: verified bounded FSC expansion"
+            git push origin HEAD:v3.1-domestic-refresh
+          fi

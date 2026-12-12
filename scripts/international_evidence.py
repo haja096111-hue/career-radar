@@ -53,7 +53,7 @@ def salary(row):
 
 BENEFIT_RULES={
     "health_insurance":r"\b(?:medical|health|dental|vision)\s+(?:insurance|coverage|plans?)\b",
-    "retirement":r"\b(?:401\s*\(k\)|retirement plan|pension plan)\b",
+    "retirement":r"(?:\b401\s*\(k\)(?!\w)|\b(?:retirement plan|pension plan)\b)",
     "paid_leave":r"\b(?:paid time off|paid vacation|paid sick leave|PTO)\b",
     "parental_leave":r"\b(?:paid parental leave|parental leave|maternity leave|paternity leave)\b",
     "equity":r"\b(?:stock options|equity grants|restricted stock units)\b",

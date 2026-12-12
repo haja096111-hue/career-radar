@@ -6,10 +6,10 @@ const browser=await chromium.launch({headless:true,...(process.env.CHROME_BIN?{e
 const median=xs=>[...xs].sort((a,b)=>a-b)[Math.floor(xs.length/2)];
 try{
  const ctx=await browser.newContext();
- const raw=await(await ctx.request.get(new URL("data/core.json",base).href)).body();
- const packed=await(await ctx.request.get(new URL("data/core.json.gz",base).href)).body();
+ const raw=await(await ctx.request.get(new URL("data/core.json.compact",base).href)).body();
+ const packed=await(await ctx.request.get(new URL("data/core.json.compact.gz",base).href)).body();
  assert.deepEqual(gunzipSync(packed),raw);
- assert.ok(packed.length<3000000,"compressed transfer exceeds 3 MB");
+ assert.ok(raw.length<3000000);assert.ok(packed.length<3000000,"compressed transfer exceeds 3 MB");
  console.log("CORE TRANSFER BYTES "+JSON.stringify({raw:raw.length,gzip:packed.length,reduction:100*(1-packed.length/raw.length)}));
  await ctx.close();
  const results={gzip:[],raw:[]};
@@ -27,9 +27,9 @@ try{
   const count=await p.locator("#resultcount").innerText();
   const before=performance.now();await p.locator("#q").fill("PLC");await p.waitForTimeout(100);
   const search=Math.round(performance.now()-before);const filtered=await p.locator("#resultcount").innerText();
-  const resources=await p.evaluate(()=>performance.getEntriesByType("resource").filter(e=>/\/data\/core\.json(?:\.gz)?$/.test(e.name)).map(e=>({url:e.name,transfer:e.transferSize,encoded:e.encodedBodySize})));
-  assert.equal(requests.filter(u=>u.includes("/data/core.json")).length,1);
-  assert.ok(requests.some(u=>u.endsWith(mode==="gzip"?"/data/core.json.gz":"/data/core.json")));
+  const resources=await p.evaluate(()=>performance.getEntriesByType("resource").filter(e=>/\/data\/core\.json\.compact(?:\.gz)?$/.test(e.name)).map(e=>({url:e.name,transfer:e.transferSize,encoded:e.encodedBodySize})));
+  assert.equal(requests.filter(u=>u.includes("/data/core.json.compact")).length,1);
+  assert.ok(requests.some(u=>u.endsWith(mode==="gzip"?"/data/core.json.compact.gz":"/data/core.json.compact")));
   assert.ok(!requests.some(u=>/\/data\/(growth|compensation|corporate)-[a-f0-9]+\.json|\/data\/jobs\.json/.test(u)));
   assert.deepEqual(errors,[]);
   results[mode].push({ready,search,count,filtered,resources});await context.close();
@@ -38,9 +38,9 @@ try{
  assert.equal(new Set([...results.raw,...results.gzip].map(x=>x.filtered)).size,1);
  for(const mode of ["gzip","raw"])console.log("CORE BENCH "+mode+" "+JSON.stringify({ready_median_ms:median(results[mode].map(x=>x.ready)),search_median_ms:median(results[mode].map(x=>x.search)),samples:results[mode]}));
  const fallback=await browser.newPage();let requests=[];fallback.on("request",r=>requests.push(r.url()));
- await fallback.route("**/data/core.json.gz",route=>route.fulfill({status:200,body:"corrupt"}));
+ await fallback.route("**/data/core.json*.gz",route=>route.fulfill({status:200,body:"corrupt"}));
  await fallback.goto(base);await fallback.waitForFunction(()=>document.querySelector("#healthmetrics")?.children.length===4);
- assert.ok(requests.some(u=>u.endsWith("/data/core.json")));assert.ok(!requests.some(u=>u.endsWith("/data/jobs.json")));
+ assert.ok(requests.some(u=>u.endsWith("/data/core.json.compact")));assert.ok(!requests.some(u=>u.endsWith("/data/jobs.json")));
  assert.equal(await fallback.locator("#resultcount").innerText(),results.raw[0].count);
  console.log("CORE FALLBACK PASS: invalid compressed payload uses unchanged plain core");await fallback.close();
 }finally{await browser.close()}

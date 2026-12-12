@@ -4,7 +4,7 @@ import {mkdir} from "node:fs/promises";
 const browser=await chromium.launch({headless:true,...(process.env.CHROME_BIN?{executablePath:process.env.CHROME_BIN}:{})});
 const base=process.env.TEST_URL||"http://127.0.0.1:8765/";
 await mkdir("ui-screenshots/all-screens",{recursive:true});
-const loaded={compensation:"#compmetrics .metric",growth:"#growthmetrics .metric",strategy:"#strategycards table",apilifecycle:"#apilifelist table",corporate:"#corplist table",privatesources:"#officialCompanyEvidence[data-loaded=true] .sourcecard",privatepay:"#pplist table",privatefinance:"#pflist table",recommendation:"#rlist table"};
+const loaded={database:"#dbmetrics .metric strong",monitor:"#monmetrics .metric strong",quality:"#qualmetrics .metric strong",privatejobs:"#internationalEvidence[data-loaded=true]",compensation:"#compmetrics .metric",growth:"#growthmetrics .metric",strategy:"#strategycards table",apilifecycle:"#apilifelist table",corporate:"#corplist table",privatesources:"#officialCompanyEvidence[data-loaded=true] .sourcecard",privatepay:"#pplist table",privatefinance:"#pflist table",recommendation:"#rlist table"};
 const failures=[];
 try{
  for(const [width,height] of [[1440,900],[360,800]]){

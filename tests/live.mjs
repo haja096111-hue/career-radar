@@ -23,7 +23,7 @@ try{
  assert.equal(await p.locator("#pubmetrics .metric strong").first().innerText(),String(expected.jobs.filter(j=>j.public_sector||j.source_id==="alio_jobs"||j.source_id==="alio_csv").length));
  await nav("privatejobs");
  assert.match(await p.locator("#prvstatus").innerText(),/고용24 일반:.*공채속보:/);
- const intl=await p.request.get(url+"data/international-evidence.json?release="+Date.now());assert.ok(intl.ok());const idata=await intl.json();assert.deepEqual(idata,JSON.parse(readFileSync("public/data/international-evidence.json","utf8")));await p.waitForFunction(()=>document.querySelector("#internationalEvidence")?.dataset.loaded==="true");assert.equal(await p.locator("#intcount").innerText(),Object.values(idata.boards).flat().length+"건");
+ const intl=await p.request.get(url+"data/international-evidence.json?release="+Date.now());assert.ok(intl.ok());const idata=await intl.json();assert.deepEqual(idata,JSON.parse(readFileSync("public/data/international-evidence.json","utf8")));await p.waitForFunction(()=>document.querySelector("#internationalEvidence")?.dataset.loaded==="true");assert.equal(await p.locator("#intcount").innerText(),Object.values(idata.boards).flat().length+"건");await p.locator("#intbenefit").check();assert.equal(await p.locator("#intcount").innerText(),Object.values(idata.boards).flat().filter(r=>r.benefit_mentions?.length).length+"건");await p.locator("#intbenefit").uncheck();assert.equal(idata.target_coverage.length,100);assert.equal(await p.locator("#inttargetcoverage tr").count(),101);
  await nav("monitor");
  assert.equal(await p.locator("#monmetrics .metric strong").first().innerText(),String(expected.monitoring.employers.length));
  await nav("quality");

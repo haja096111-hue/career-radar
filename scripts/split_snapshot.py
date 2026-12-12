@@ -2,6 +2,18 @@
 import argparse, gzip, hashlib, json, pathlib
 def encode(obj):
     return json.dumps(obj,ensure_ascii=False,separators=(",",":")).encode("utf-8")
+GROWTH_PART_BYTES=16*1024*1024
+def growth_parts(raw,folder,filename):
+    parts=[]
+    for i,start in enumerate(range(0,len(raw),GROWTH_PART_BYTES)):
+        chunk=raw[start:start+GROWTH_PART_BYTES]
+        packed=gzip.compress(chunk,compresslevel=6,mtime=0)
+        name=filename[:-5]+f"-{i:03d}.json.gz"
+        (folder/name).write_bytes(packed)
+        parts.append({"file":name,"bytes":len(chunk),"packed_bytes":len(packed),"sha256":hashlib.sha256(chunk).hexdigest()})
+    if not parts or len(parts)>64:raise ValueError("growth part count")
+    if b"".join(gzip.decompress((folder/p["file"]).read_bytes()) for p in parts)!=raw:raise ValueError("growth parts mismatch")
+    return {"parts":parts,"bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest()}
 def split(d,folder):
     folder=pathlib.Path(folder);folder.mkdir(parents=True,exist_ok=True)
     if "growth" not in d or not isinstance(d["growth"].get("records"),list):
@@ -10,7 +22,7 @@ def split(d,folder):
     filename="growth-"+hashlib.sha256(growth).hexdigest()[:24]+".json"
     core={k:v for k,v in d.items() if k!="growth"}
     if "growth_ref" in core:raise ValueError("reserved field")
-    core["growth_ref"]={"file":filename,"count":len(d["growth"]["records"])}
+    core["growth_ref"]={"file":filename,"count":len(d["growth"]["records"]),**growth_parts(growth,folder,filename)}
     (folder/filename).write_bytes(growth)
     if "corporate_evidence" in core:
         corporate=encode(core.pop("corporate_evidence"))

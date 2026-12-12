@@ -3,16 +3,16 @@
   "states": {
     "lever:zoox": {
       "status": "success",
-      "last_success_at": "2026-12-11T15:14:54.358407+09:00",
-      "raw_count": 253,
-      "count": 161,
-      "salary_count": 146,
+      "last_success_at": "2026-12-12T19:18:26.177104+09:00",
+      "raw_count": 259,
+      "count": 163,
+      "salary_count": 148,
       "complete": true,
       "source": "https://jobs.lever.co/zoox"
     },
     "lever:woven-by-toyota": {
       "status": "success",
-      "last_success_at": "2026-12-11T15:14:54.358407+09:00",
+      "last_success_at": "2026-12-12T19:18:26.177104+09:00",
       "raw_count": 150,
       "count": 72,
       "salary_count": 0,
@@ -21,7 +21,7 @@
     },
     "lever:palantir": {
       "status": "success",
-      "last_success_at": "2026-12-11T15:14:54.358407+09:00",
+      "last_success_at": "2026-12-12T19:18:26.177104+09:00",
       "raw_count": 309,
       "count": 186,
       "salary_count": 0,
@@ -30,8 +30,8 @@
     },
     "uk:2025": {
       "status": "success",
-      "last_success_at": "2026-12-11T15:14:54.358407+09:00",
-      "count": 8,
+      "last_success_at": "2026-12-12T19:18:26.177104+09:00",
+      "count": 14,
       "source": "https://gender-pay-gap.service.gov.uk/viewing/download-data/2025",
       "license": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
     },
@@ -43,6 +43,33 @@
     },
     "sec:0001321655": {
       "status": "contact_required"
+    },
+    "lever:mujininc": {
+      "status": "success",
+      "last_success_at": "2026-12-12T19:18:26.177104+09:00",
+      "raw_count": 88,
+      "count": 39,
+      "salary_count": 0,
+      "complete": true,
+      "source": "https://jobs.lever.co/mujininc"
+    },
+    "lever:anybotics": {
+      "status": "success",
+      "last_success_at": "2026-12-12T19:18:26.177104+09:00",
+      "raw_count": 29,
+      "count": 12,
+      "salary_count": 1,
+      "complete": true,
+      "source": "https://jobs.lever.co/anybotics"
+    },
+    "lever:osaro": {
+      "status": "success",
+      "last_success_at": "2026-12-12T19:18:26.177104+09:00",
+      "raw_count": 11,
+      "count": 11,
+      "salary_count": 9,
+      "complete": true,
+      "source": "https://jobs.lever.co/osaro"
     }
   },
   "boards": {
@@ -408,24 +435,6 @@
         "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
       },
       {
-        "id": "zoox:a90cfd71-9434-4013-adf1-85111e5ce65f",
-        "company": "Zoox (Amazon 계열)",
-        "title": "Hardware Engineer",
-        "location": "Foster City, CA",
-        "country": "US",
-        "employment": "Full-time",
-        "workplace": "onsite",
-        "salary_range": {
-          "min": 151000,
-          "max": 182000,
-          "currency": "USD",
-          "interval": "per-year-salary",
-          "scope": "공고 명시 범위 · 실제 지급 연봉 아님"
-        },
-        "url": "https://jobs.lever.co/zoox/a90cfd71-9434-4013-adf1-85111e5ce65f",
-        "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
-      },
-      {
         "id": "zoox:53f5297a-fe30-4e1e-ab1c-96db5b23eded",
         "company": "Zoox (Amazon 계열)",
         "title": "Hardware Engineer Intern, Manufacturing Operations [Summer 2027]",
@@ -477,6 +486,24 @@
           "scope": "공고 명시 범위 · 실제 지급 연봉 아님"
         },
         "url": "https://jobs.lever.co/zoox/17b2714f-5454-48a4-bb76-d14157575498",
+        "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
+      },
+      {
+        "id": "zoox:a51588ec-48ef-4e12-8966-5dd37a808762",
+        "company": "Zoox (Amazon 계열)",
+        "title": "Lead Analytics Engineer – Enterprise Data (Manufacturing and Supply Chain)",
+        "location": "Foster City, CA",
+        "country": "US",
+        "employment": "Full-time",
+        "workplace": "hybrid",
+        "salary_range": {
+          "min": 230000,
+          "max": 315000,
+          "currency": "USD",
+          "interval": "per-year-salary",
+          "scope": "공고 명시 범위 · 실제 지급 연봉 아님"
+        },
+        "url": "https://jobs.lever.co/zoox/a51588ec-48ef-4e12-8966-5dd37a808762",
         "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
       },
       {
@@ -903,6 +930,24 @@
           "scope": "공고 명시 범위 · 실제 지급 연봉 아님"
         },
         "url": "https://jobs.lever.co/zoox/7dbf86d0-074b-4bce-8b0a-2112e7e4357d",
+        "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
+      },
+      {
+        "id": "zoox:8da03765-1087-49e7-922b-09c69c436633",
+        "company": "Zoox (Amazon 계열)",
+        "title": "Senior Brake Performance Engineer",
+        "location": "Foster City, CA",
+        "country": "US",
+        "employment": "Full-time",
+        "workplace": "onsite",
+        "salary_range": {
+          "min": 195000,
+          "max": 235000,
+          "currency": "USD",
+          "interval": "per-year-salary",
+          "scope": "공고 명시 범위 · 실제 지급 연봉 아님"
+        },
+        "url": "https://jobs.lever.co/zoox/8da03765-1087-49e7-922b-09c69c436633",
         "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
       },
       {
@@ -1659,6 +1704,24 @@
           "scope": "공고 명시 범위 · 실제 지급 연봉 아님"
         },
         "url": "https://jobs.lever.co/zoox/013b341d-8019-431d-bfda-8be411a14d84",
+        "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
+      },
+      {
+        "id": "zoox:631d12c7-b8fb-403d-9f5b-c2690a1c6a01",
+        "company": "Zoox (Amazon 계열)",
+        "title": "Senior Team Lead, Vehicle Technicians (1st Shift)",
+        "location": "Houston, TX",
+        "country": "US",
+        "employment": null,
+        "workplace": "onsite",
+        "salary_range": {
+          "min": 46,
+          "max": 55,
+          "currency": "USD",
+          "interval": "per-hour-wage",
+          "scope": "공고 명시 범위 · 실제 지급 연봉 아님"
+        },
+        "url": "https://jobs.lever.co/zoox/631d12c7-b8fb-403d-9f5b-c2690a1c6a01",
         "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
       },
       {
@@ -5955,9 +6018,833 @@
         "url": "https://jobs.lever.co/palantir/655f9937-a4ce-4e7d-80e2-a6659af07329",
         "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
       }
+    ],
+    "mujininc": [
+      {
+        "id": "mujininc:5a1d474b-bc21-44f2-b9b4-3a8633e03b8e",
+        "company": "Mujin",
+        "title": "Cybersecurity Engineer",
+        "location": "Tokyo, Japan (MJHQ)",
+        "country": "JP",
+        "employment": "Full-Time (English)",
+        "workplace": "onsite",
+        "salary_range": null,
+        "url": "https://jobs.lever.co/mujininc/5a1d474b-bc21-44f2-b9b4-3a8633e03b8e",
+        "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
+      },
+      {
+        "id": "mujininc:5f1f45d4-9395-4c19-854f-51972e5d230e",
+        "company": "Mujin",
+        "title": "Electronics Design Engineer for Industrial Robot Control Unit",
+        "location": "Tokyo, Japan (MJHQ)",
+        "country": "JP",
+        "employment": "Full-Time (English)",
+        "workplace": "onsite",
+        "salary_range": null,
+        "url": "https://jobs.lever.co/mujininc/5f1f45d4-9395-4c19-854f-51972e5d230e",
+        "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
+      },
+      {
+        "id": "mujininc:5b0ffb45-aa5d-4da6-9959-4b9f6378bbaa",
+        "company": "Mujin",
+        "title": "Frontend Engineer（React Native）",
+        "location": "Tokyo, Japan (MJHQ)",
+        "country": "JP",
+        "employment": "Full-Time (English)",
+        "workplace": "onsite",
+        "salary_range": null,
+        "url": "https://jobs.lever.co/mujininc/5b0ffb45-aa5d-4da6-9959-4b9f6378bbaa",
+        "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
+      },
+      {
+        "id": "mujininc:4ab8546d-8299-45d3-8062-62677c8e8909",
+        "company": "Mujin",
+        "title": "Group Controller - Senior Specialist / 財務報告シニアスペシャリスト",
+        "location": "Tokyo, Japan (MJHQ)",
+        "country": "JP",
+        "employment": "Full-Time (日本語)",
+        "workplace": "onsite",
+        "salary_range": null,
+        "url": "https://jobs.lever.co/mujininc/4ab8546d-8299-45d3-8062-62677c8e8909",
+        "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
+      },
+      {
+        "id": "mujininc:0de631d8-32b5-4077-abfc-bb6bdd755aa0",
+        "company": "Mujin",
+        "title": "Manufacturing Operations Engineer",
+        "location": "Tokyo, Japan (MJHQ)",
+        "country": "JP",
+        "employment": "Full-Time (English)",
+        "workplace": "onsite",
+        "salary_range": null,
+        "url": "https://jobs.lever.co/mujininc/0de631d8-32b5-4077-abfc-bb6bdd755aa0",
+        "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
+      },
+      {
+        "id": "mujininc:ab9089dc-3842-4443-b101-fa365a42ccbb",
+        "company": "Mujin",
+        "title": "Manufacturing Operations Trainee",
+        "location": "Tokyo, Japan (MJHQ)",
+        "country": "JP",
+        "employment": "Full-Time (English)",
+        "workplace": "onsite",
+        "salary_range": null,
+        "url": "https://jobs.lever.co/mujininc/ab9089dc-3842-4443-b101-fa365a42ccbb",
+        "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
+      },
+      {
+        "id": "mujininc:b900ad83-0bf8-408a-98eb-3d4ad8850e5e",
+        "company": "Mujin",
+        "title": "Platform Engineer",
+        "location": "Tokyo, Japan (MJHQ)",
+        "country": "JP",
+        "employment": "Full-Time (English)",
+        "workplace": "onsite",
+        "salary_range": null,
+        "url": "https://jobs.lever.co/mujininc/b900ad83-0bf8-408a-98eb-3d4ad8850e5e",
+        "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
+      },
+      {
+        "id": "mujininc:d1f8be48-c090-4c3f-ab4a-f3efc0c3e701",
+        "company": "Mujin",
+        "title": "Product Manager (Hardware Lifecycle & Supply Chain)",
+        "location": "Tokyo, Japan (MJHQ)",
+        "country": "JP",
+        "employment": "Full-Time (English)",
+        "workplace": "onsite",
+        "salary_range": null,
+        "url": "https://jobs.lever.co/mujininc/d1f8be48-c090-4c3f-ab4a-f3efc0c3e701",
+        "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
+      },
+      {
+        "id": "mujininc:869a5aed-fc0b-4083-ae54-529390b2b768",
+        "company": "Mujin",
+        "title": "Project Director – Robotics",
+        "location": "Best, Netherlands",
+        "country": "NL",
+        "employment": "Full-Time (English)",
+        "workplace": "onsite",
+        "salary_range": null,
+        "url": "https://jobs.lever.co/mujininc/869a5aed-fc0b-4083-ae54-529390b2b768",
+        "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
+      },
+      {
+        "id": "mujininc:6d89d83c-a33e-4818-a313-7253d22ef9f0",
+        "company": "Mujin",
+        "title": "Quality Assurance Engineer (Embedded Systems, Manufacturing Process)",
+        "location": "Tokyo, Japan (MJHQ)",
+        "country": "JP",
+        "employment": "Full-Time (English)",
+        "workplace": "onsite",
+        "salary_range": null,
+        "url": "https://jobs.lever.co/mujininc/6d89d83c-a33e-4818-a313-7253d22ef9f0",
+        "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
+      },
+      {
+        "id": "mujininc:2e942834-6b11-455c-881b-31a4d25ea7e2",
+        "company": "Mujin",
+        "title": "Robotics Algorithm Engineer (Control & Motion Planning)",
+        "location": "Tokyo, Japan (MJHQ)",
+        "country": "JP",
+        "employment": "Full-Time (English)",
+        "workplace": "onsite",
+        "salary_range": null,
+        "url": "https://jobs.lever.co/mujininc/2e942834-6b11-455c-881b-31a4d25ea7e2",
+        "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
+      },
+      {
+        "id": "mujininc:7fbfb284-d3f6-468f-931c-0e31c0ae7893",
+        "company": "Mujin",
+        "title": "Robotics Algorithm Engineer (Packing Algorithm & Optimization)",
+        "location": "Tokyo, Japan (MJHQ)",
+        "country": "JP",
+        "employment": "Full-Time (English)",
+        "workplace": "onsite",
+        "salary_range": null,
+        "url": "https://jobs.lever.co/mujininc/7fbfb284-d3f6-468f-931c-0e31c0ae7893",
+        "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
+      },
+      {
+        "id": "mujininc:2e52a452-d2a5-4cdd-ab3e-2afc9ff3497a",
+        "company": "Mujin",
+        "title": "Robotics Application Engineer",
+        "location": "Best, Netherlands",
+        "country": "NL",
+        "employment": "Full-Time (English)",
+        "workplace": "onsite",
+        "salary_range": null,
+        "url": "https://jobs.lever.co/mujininc/2e52a452-d2a5-4cdd-ab3e-2afc9ff3497a",
+        "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
+      },
+      {
+        "id": "mujininc:2e7b7d81-7d95-47f8-b7ac-f69b6b345bc4",
+        "company": "Mujin",
+        "title": "Robotics Software Engineer",
+        "location": "Best, Netherlands",
+        "country": "NL",
+        "employment": "Full-Time (English)",
+        "workplace": "onsite",
+        "salary_range": null,
+        "url": "https://jobs.lever.co/mujininc/2e7b7d81-7d95-47f8-b7ac-f69b6b345bc4",
+        "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
+      },
+      {
+        "id": "mujininc:2c61f539-5460-407d-a9be-89e2b6292e5f",
+        "company": "Mujin",
+        "title": "Robotics Software Engineer (3D Bin-Packing & Optimization)",
+        "location": "Best, Netherlands",
+        "country": "NL",
+        "employment": "Full-Time (English)",
+        "workplace": "onsite",
+        "salary_range": null,
+        "url": "https://jobs.lever.co/mujininc/2c61f539-5460-407d-a9be-89e2b6292e5f",
+        "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
+      },
+      {
+        "id": "mujininc:23b45516-ff61-40de-a3ee-a4f89683be41",
+        "company": "Mujin",
+        "title": "Senior Backend Software Engineer (Go)",
+        "location": "Tokyo, Japan (MJHQ)",
+        "country": "JP",
+        "employment": "Full-Time (English)",
+        "workplace": "onsite",
+        "salary_range": null,
+        "url": "https://jobs.lever.co/mujininc/23b45516-ff61-40de-a3ee-a4f89683be41",
+        "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
+      },
+      {
+        "id": "mujininc:dd95ccc3-1381-4cd3-9a71-78490feee473",
+        "company": "Mujin",
+        "title": "Senior Build Systems Engineer",
+        "location": "Tokyo, Japan (MJHQ)",
+        "country": "JP",
+        "employment": "Full-Time (English)",
+        "workplace": "onsite",
+        "salary_range": null,
+        "url": "https://jobs.lever.co/mujininc/dd95ccc3-1381-4cd3-9a71-78490feee473",
+        "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
+      },
+      {
+        "id": "mujininc:21c713e9-e5b7-4267-a2b9-dd7a478941db",
+        "company": "Mujin",
+        "title": "Senior Cloud Platform Engineer (Go, Kubernetes)",
+        "location": "Tokyo, Japan (MJHQ)",
+        "country": "JP",
+        "employment": "Full-Time (English)",
+        "workplace": "onsite",
+        "salary_range": null,
+        "url": "https://jobs.lever.co/mujininc/21c713e9-e5b7-4267-a2b9-dd7a478941db",
+        "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
+      },
+      {
+        "id": "mujininc:209e01be-857d-474f-8dab-e421a4e2f35d",
+        "company": "Mujin",
+        "title": "Senior Robotics Algorithm Engineer (C++ / Optimization)",
+        "location": "Tokyo, Japan (MJHQ)",
+        "country": "JP",
+        "employment": "Full-Time (English)",
+        "workplace": "onsite",
+        "salary_range": null,
+        "url": "https://jobs.lever.co/mujininc/209e01be-857d-474f-8dab-e421a4e2f35d",
+        "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
+      },
+      {
+        "id": "mujininc:70b4fe3c-435b-4e46-b1ad-accee549cdd4",
+        "company": "Mujin",
+        "title": "Senior Software Engineer (C++ & Python)",
+        "location": "Tokyo, Japan (MJHQ)",
+        "country": "JP",
+        "employment": "Full-Time (English)",
+        "workplace": "onsite",
+        "salary_range": null,
+        "url": "https://jobs.lever.co/mujininc/70b4fe3c-435b-4e46-b1ad-accee549cdd4",
+        "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
+      },
+      {
+        "id": "mujininc:e8d03f67-65a6-441e-9226-72fc15bf53c3",
+        "company": "Mujin",
+        "title": "Senior Software Engineer (Robotics OS Validation & Simulation)",
+        "location": "Tokyo, Japan (MJHQ)",
+        "country": "JP",
+        "employment": "Full-Time (English)",
+        "workplace": "onsite",
+        "salary_range": null,
+        "url": "https://jobs.lever.co/mujininc/e8d03f67-65a6-441e-9226-72fc15bf53c3",
+        "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
+      },
+      {
+        "id": "mujininc:e3bb36d0-4bfa-40a2-b7a7-e46ffe78667a",
+        "company": "Mujin",
+        "title": "Software Deployment Engineer",
+        "location": "Best, Netherlands",
+        "country": "NL",
+        "employment": "Full-Time (English)",
+        "workplace": "onsite",
+        "salary_range": null,
+        "url": "https://jobs.lever.co/mujininc/e3bb36d0-4bfa-40a2-b7a7-e46ffe78667a",
+        "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
+      },
+      {
+        "id": "mujininc:df168846-9eed-47e6-bdd5-29f26d0f7ac0",
+        "company": "Mujin",
+        "title": "Software Engineer – Open Position (Robotics / Backend, C++)",
+        "location": "Tokyo, Japan (MJHQ)",
+        "country": "JP",
+        "employment": "Full-Time (English)",
+        "workplace": "onsite",
+        "salary_range": null,
+        "url": "https://jobs.lever.co/mujininc/df168846-9eed-47e6-bdd5-29f26d0f7ac0",
+        "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
+      },
+      {
+        "id": "mujininc:75833e2a-8873-41fb-bc56-1b0fbabc100e",
+        "company": "Mujin",
+        "title": "Solution Engineer",
+        "location": "Best, Netherlands",
+        "country": "NL",
+        "employment": "Full-Time (English)",
+        "workplace": "onsite",
+        "salary_range": null,
+        "url": "https://jobs.lever.co/mujininc/75833e2a-8873-41fb-bc56-1b0fbabc100e",
+        "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
+      },
+      {
+        "id": "mujininc:fab8333f-e079-432d-b51d-6c77c7ca82be",
+        "company": "Mujin",
+        "title": "Technical Project Manager – Robotics",
+        "location": "Best, Netherlands",
+        "country": "NL",
+        "employment": "Full-Time (English)",
+        "workplace": "onsite",
+        "salary_range": null,
+        "url": "https://jobs.lever.co/mujininc/fab8333f-e079-432d-b51d-6c77c7ca82be",
+        "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
+      },
+      {
+        "id": "mujininc:2bf535cf-da27-474a-806d-b9eff365aab6",
+        "company": "Mujin",
+        "title": "WES開発システムエンジニア（第二新卒歓迎）",
+        "location": "Tokyo, Japan (MJPN)",
+        "country": "JP",
+        "employment": "Full-Time (日本語)",
+        "workplace": "onsite",
+        "salary_range": null,
+        "url": "https://jobs.lever.co/mujininc/2bf535cf-da27-474a-806d-b9eff365aab6",
+        "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
+      },
+      {
+        "id": "mujininc:c7bcfa56-5272-4618-b2a6-f5992d6a8ba7",
+        "company": "Mujin",
+        "title": "WES開発シニアシステムエンジニア",
+        "location": "Tokyo, Japan (MJPN)",
+        "country": "JP",
+        "employment": "Full-Time (日本語)",
+        "workplace": "onsite",
+        "salary_range": null,
+        "url": "https://jobs.lever.co/mujininc/c7bcfa56-5272-4618-b2a6-f5992d6a8ba7",
+        "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
+      },
+      {
+        "id": "mujininc:d031f673-0a87-4831-b983-5b86b93911bb",
+        "company": "Mujin",
+        "title": "【新卒採用】機械電気専攻・技術職",
+        "location": "Tokyo, Japan (MJPN)",
+        "country": "JP",
+        "employment": "Full-Time (日本語)",
+        "workplace": "onsite",
+        "salary_range": null,
+        "url": "https://jobs.lever.co/mujininc/d031f673-0a87-4831-b983-5b86b93911bb",
+        "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
+      },
+      {
+        "id": "mujininc:05f4a89a-d721-431d-8e94-70a085b7389f",
+        "company": "Mujin",
+        "title": "オートメーションデザイナー / 設備導入の経験を、次世代の自動化構想へ",
+        "location": "Tokyo, Japan (MJPN)",
+        "country": "JP",
+        "employment": "Full-Time (日本語)",
+        "workplace": "onsite",
+        "salary_range": null,
+        "url": "https://jobs.lever.co/mujininc/05f4a89a-d721-431d-8e94-70a085b7389f",
+        "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
+      },
+      {
+        "id": "mujininc:337a2916-b022-4825-955f-4b56298a17e0",
+        "company": "Mujin",
+        "title": "ストラテジック・コミュニケーションズ・マネージャー｜資金調達564億円したAIロボットベンチャーの技術を世界へ発信",
+        "location": "Tokyo, Japan (MJPN)",
+        "country": "JP",
+        "employment": "Full-Time (日本語)",
+        "workplace": "onsite",
+        "salary_range": null,
+        "url": "https://jobs.lever.co/mujininc/337a2916-b022-4825-955f-4b56298a17e0",
+        "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
+      },
+      {
+        "id": "mujininc:4b5aa119-c217-4233-8885-34d69f326b12",
+        "company": "Mujin",
+        "title": "フィールドサービスエンジニア（ロボットシステム・搬送設備等）／累計資金調達額596億円！NEXTユニコーン5位",
+        "location": "Tokyo, Japan (MJPN)",
+        "country": "JP",
+        "employment": "Full-Time (日本語)",
+        "workplace": "onsite",
+        "salary_range": null,
+        "url": "https://jobs.lever.co/mujininc/4b5aa119-c217-4233-8885-34d69f326b12",
+        "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
+      },
+      {
+        "id": "mujininc:68221b12-f108-49b5-a2a3-b6b36649557d",
+        "company": "Mujin",
+        "title": "マニュファクチャリングイノベーションアーキテクト / 生産技術の経験を、工場全体の未来を描く力へ",
+        "location": "Tokyo, Japan (MJPN)",
+        "country": "JP",
+        "employment": "Full-Time (日本語)",
+        "workplace": "onsite",
+        "salary_range": null,
+        "url": "https://jobs.lever.co/mujininc/68221b12-f108-49b5-a2a3-b6b36649557d",
+        "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
+      },
+      {
+        "id": "mujininc:f70750e2-4490-4838-9bfd-5f34f4a12630",
+        "company": "Mujin",
+        "title": "マニュファクチャリングイノベーションデザイナー / 生産技術で培った工程設計力を、多業界の工場改革へ",
+        "location": "Tokyo, Japan (MJPN)",
+        "country": "JP",
+        "employment": "Full-Time (日本語)",
+        "workplace": "onsite",
+        "salary_range": null,
+        "url": "https://jobs.lever.co/mujininc/f70750e2-4490-4838-9bfd-5f34f4a12630",
+        "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
+      },
+      {
+        "id": "mujininc:58f88795-c795-4b2a-a8fd-2dbc35fd7852",
+        "company": "Mujin",
+        "title": "技術営業・愛知アカウントマネージャー",
+        "location": "Okazaki, Aichi, Japan (MJPN)",
+        "country": "JP",
+        "employment": "Full-Time (日本語)",
+        "workplace": "onsite",
+        "salary_range": null,
+        "url": "https://jobs.lever.co/mujininc/58f88795-c795-4b2a-a8fd-2dbc35fd7852",
+        "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
+      },
+      {
+        "id": "mujininc:463c4d18-e378-46f7-9c3c-88b95a02596c",
+        "company": "Mujin",
+        "title": "技術営業（愛知・ポテンシャル重視）- 物流・製造業の自動化課題解決に手掛ける・累計資金調達額596億円！IPO準備中",
+        "location": "Okazaki, Aichi, Japan (MJPN)",
+        "country": "JP",
+        "employment": "Full-Time (日本語)",
+        "workplace": "onsite",
+        "salary_range": null,
+        "url": "https://jobs.lever.co/mujininc/463c4d18-e378-46f7-9c3c-88b95a02596c",
+        "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
+      },
+      {
+        "id": "mujininc:50d17f99-bf77-4f60-9e3c-b064edcc80a5",
+        "company": "Mujin",
+        "title": "機械設計 - 最新鋭のロボットハンド設計を通じて、産業自動化を加速させる！累計資金調達額596億円！IPO準備中",
+        "location": "Tokyo, Japan (MJPN)",
+        "country": "JP",
+        "employment": "Full-Time (日本語)",
+        "workplace": "onsite",
+        "salary_range": null,
+        "url": "https://jobs.lever.co/mujininc/50d17f99-bf77-4f60-9e3c-b064edcc80a5",
+        "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
+      },
+      {
+        "id": "mujininc:0d708fb7-4436-4474-a362-0620e3928610",
+        "company": "Mujin",
+        "title": "製造オペレーションエンジニア(生産管理・品質管理)",
+        "location": "Tokyo, Japan (MJHQ)",
+        "country": "JP",
+        "employment": "Full-Time (日本語)",
+        "workplace": "onsite",
+        "salary_range": null,
+        "url": "https://jobs.lever.co/mujininc/0d708fb7-4436-4474-a362-0620e3928610",
+        "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
+      },
+      {
+        "id": "mujininc:73dd748e-c1d7-4713-940b-97858e5938bd",
+        "company": "Mujin",
+        "title": "電子回路設計エンジニア（ロボット制御コントローラ担当）",
+        "location": "Tokyo, Japan (MJHQ)",
+        "country": "JP",
+        "employment": "Full-Time (日本語)",
+        "workplace": "onsite",
+        "salary_range": null,
+        "url": "https://jobs.lever.co/mujininc/73dd748e-c1d7-4713-940b-97858e5938bd",
+        "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
+      },
+      {
+        "id": "mujininc:6600ee3a-e1be-4e87-96a4-cdd70d8446ba",
+        "company": "Mujin",
+        "title": "電気・制御設計エンジニア - ロボット×制御×システム設計で、次世代自動化を実装する！累計資金調達額596億円！IPO準備中",
+        "location": "Tokyo, Japan (MJPN)",
+        "country": "JP",
+        "employment": "Full-Time (日本語)",
+        "workplace": "onsite",
+        "salary_range": null,
+        "url": "https://jobs.lever.co/mujininc/6600ee3a-e1be-4e87-96a4-cdd70d8446ba",
+        "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
+      }
+    ],
+    "anybotics": [
+      {
+        "id": "anybotics:33498bd9-d81b-415c-bad9-50c936269faf",
+        "company": "ANYbotics",
+        "title": "(Senior) Field Engineer, Industrial Robotics",
+        "location": "San Francisco, California",
+        "country": "US",
+        "employment": "Employee, full time (100%)",
+        "workplace": "hybrid",
+        "salary_range": {
+          "min": 110000,
+          "max": 128000,
+          "currency": "USD",
+          "interval": "per-year-salary",
+          "scope": "공고 명시 범위 · 실제 지급 연봉 아님"
+        },
+        "url": "https://jobs.lever.co/anybotics/33498bd9-d81b-415c-bad9-50c936269faf",
+        "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
+      },
+      {
+        "id": "anybotics:a9b799c5-61d9-41a2-a093-9529edcd9bd4",
+        "company": "ANYbotics",
+        "title": "(Senior) Field Engineer, Industrial Robotics",
+        "location": "Zurich",
+        "country": "CH",
+        "employment": "Employee, full time (100%)",
+        "workplace": "hybrid",
+        "salary_range": null,
+        "url": "https://jobs.lever.co/anybotics/a9b799c5-61d9-41a2-a093-9529edcd9bd4",
+        "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
+      },
+      {
+        "id": "anybotics:21610dea-72a2-4771-8fb9-0d9c00b7b3dd",
+        "company": "ANYbotics",
+        "title": "Field Deployment Technician, Industrial Robotics (Remote)",
+        "location": "San Francisco, California",
+        "country": "US",
+        "employment": "Employee, full time (100%)",
+        "workplace": "remote",
+        "salary_range": null,
+        "url": "https://jobs.lever.co/anybotics/21610dea-72a2-4771-8fb9-0d9c00b7b3dd",
+        "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
+      },
+      {
+        "id": "anybotics:df94dc1d-e83d-4008-a6ee-46c7a54d5572",
+        "company": "ANYbotics",
+        "title": "Head of Business Automation",
+        "location": "Zurich, Switzerland",
+        "country": "CH",
+        "employment": "Employee, full time (100%)",
+        "workplace": "hybrid",
+        "salary_range": null,
+        "url": "https://jobs.lever.co/anybotics/df94dc1d-e83d-4008-a6ee-46c7a54d5572",
+        "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
+      },
+      {
+        "id": "anybotics:a4531e9b-c912-4a65-bab0-12304771eb77",
+        "company": "ANYbotics",
+        "title": "Head of Software Infrastructure",
+        "location": "Zurich, Switzerland",
+        "country": "CH",
+        "employment": "Employee, full time (100%)",
+        "workplace": "hybrid",
+        "salary_range": null,
+        "url": "https://jobs.lever.co/anybotics/a4531e9b-c912-4a65-bab0-12304771eb77",
+        "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
+      },
+      {
+        "id": "anybotics:b8d4bf79-20ea-44b0-84e2-cd644dc8e58a",
+        "company": "ANYbotics",
+        "title": "Industrialization / Electronics Test Engineer",
+        "location": "Zurich",
+        "country": "CH",
+        "employment": "Employee, full time (100%)",
+        "workplace": "onsite",
+        "salary_range": null,
+        "url": "https://jobs.lever.co/anybotics/b8d4bf79-20ea-44b0-84e2-cd644dc8e58a",
+        "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
+      },
+      {
+        "id": "anybotics:41220f43-53f8-4336-94a1-eaed97c34784",
+        "company": "ANYbotics",
+        "title": "Manufacturing Engineer",
+        "location": "Zurich, Switzerland",
+        "country": "CH",
+        "employment": "Employee, full time (100%)",
+        "workplace": "onsite",
+        "salary_range": null,
+        "url": "https://jobs.lever.co/anybotics/41220f43-53f8-4336-94a1-eaed97c34784",
+        "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
+      },
+      {
+        "id": "anybotics:4b8431a5-565d-4c8f-ab1b-aa66e9861b7a",
+        "company": "ANYbotics",
+        "title": "Onboard Software, Technical Manager",
+        "location": "Barcelona",
+        "country": "ES",
+        "employment": "Employee, full time (100%)",
+        "workplace": "onsite",
+        "salary_range": null,
+        "url": "https://jobs.lever.co/anybotics/4b8431a5-565d-4c8f-ab1b-aa66e9861b7a",
+        "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
+      },
+      {
+        "id": "anybotics:bfe43888-eee4-488f-817b-e674634398ee",
+        "company": "ANYbotics",
+        "title": "Senior Angular Engineer",
+        "location": "Barcelona, Catalonia",
+        "country": "ES",
+        "employment": "Employee, full or part time flexible (100-80%)",
+        "workplace": "hybrid",
+        "salary_range": null,
+        "url": "https://jobs.lever.co/anybotics/bfe43888-eee4-488f-817b-e674634398ee",
+        "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
+      },
+      {
+        "id": "anybotics:9cf13987-8abc-4678-a0f0-c524dcf08c3e",
+        "company": "ANYbotics",
+        "title": "Senior Industrialization Engineer",
+        "location": "Zurich, Switzerland",
+        "country": "CH",
+        "employment": "Employee, full or part time flexible (100-80%)",
+        "workplace": "onsite",
+        "salary_range": null,
+        "url": "https://jobs.lever.co/anybotics/9cf13987-8abc-4678-a0f0-c524dcf08c3e",
+        "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
+      },
+      {
+        "id": "anybotics:63f0c6db-0a1f-4a4a-87dd-9a43c9c2bdd2",
+        "company": "ANYbotics",
+        "title": "Senior Reinforcement Learning Engineer",
+        "location": "Zurich, Switzerland",
+        "country": "CH",
+        "employment": "Employee, full time (100%)",
+        "workplace": "hybrid",
+        "salary_range": null,
+        "url": "https://jobs.lever.co/anybotics/63f0c6db-0a1f-4a4a-87dd-9a43c9c2bdd2",
+        "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
+      },
+      {
+        "id": "anybotics:dfae4234-0ca9-4ea9-85ff-7d1ec557540b",
+        "company": "ANYbotics",
+        "title": "Supplier Quality Engineer",
+        "location": "Zurich",
+        "country": "CH",
+        "employment": "Employee, full time (100%)",
+        "workplace": "hybrid",
+        "salary_range": null,
+        "url": "https://jobs.lever.co/anybotics/dfae4234-0ca9-4ea9-85ff-7d1ec557540b",
+        "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
+      }
+    ],
+    "osaro": [
+      {
+        "id": "osaro:da85dc15-7e19-449f-a79c-d416f54891c2",
+        "company": "OSARO",
+        "title": "로봇 오퍼레이터(현장직, 파트타임) Part-Time Robot Support Technician - Korea",
+        "location": "Gyeonggi",
+        "country": "KR",
+        "employment": "Part-time",
+        "workplace": "onsite",
+        "salary_range": null,
+        "url": "https://jobs.lever.co/osaro/da85dc15-7e19-449f-a79c-d416f54891c2",
+        "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
+      },
+      {
+        "id": "osaro:09de0522-722c-4c47-8792-2733349ed52e",
+        "company": "OSARO",
+        "title": "Backend Software Engineer",
+        "location": "San Francisco",
+        "country": "US",
+        "employment": "Full-time",
+        "workplace": "onsite",
+        "salary_range": {
+          "min": 135000,
+          "max": 165000,
+          "currency": "USD",
+          "interval": "per-year-salary",
+          "scope": "공고 명시 범위 · 실제 지급 연봉 아님"
+        },
+        "url": "https://jobs.lever.co/osaro/09de0522-722c-4c47-8792-2733349ed52e",
+        "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
+      },
+      {
+        "id": "osaro:c2137e2f-3e01-4eb4-b635-0c97fddc8c57",
+        "company": "OSARO",
+        "title": "Controls Engineer, PLC Programming",
+        "location": "San Francisco",
+        "country": "US",
+        "employment": "Full-time",
+        "workplace": "onsite",
+        "salary_range": {
+          "min": 125000,
+          "max": 145000,
+          "currency": "USD",
+          "interval": "per-year-salary",
+          "scope": "공고 명시 범위 · 실제 지급 연봉 아님"
+        },
+        "url": "https://jobs.lever.co/osaro/c2137e2f-3e01-4eb4-b635-0c97fddc8c57",
+        "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
+      },
+      {
+        "id": "osaro:ab8362cf-9932-4018-a8d4-3659fc188d4e",
+        "company": "OSARO",
+        "title": "Deployment Engineer",
+        "location": "San Francisco or Remote",
+        "country": "US",
+        "employment": "Full-time",
+        "workplace": "hybrid",
+        "salary_range": {
+          "min": 100000,
+          "max": 140000,
+          "currency": "USD",
+          "interval": "per-year-salary",
+          "scope": "공고 명시 범위 · 실제 지급 연봉 아님"
+        },
+        "url": "https://jobs.lever.co/osaro/ab8362cf-9932-4018-a8d4-3659fc188d4e",
+        "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
+      },
+      {
+        "id": "osaro:47d6dad3-7673-42cd-8054-90d24cadbb36",
+        "company": "OSARO",
+        "title": "Junior Mechatronics Engineer",
+        "location": "San Francisco",
+        "country": "US",
+        "employment": "Full-time",
+        "workplace": "onsite",
+        "salary_range": {
+          "min": 90000,
+          "max": 100000,
+          "currency": "USD",
+          "interval": "per-year-salary",
+          "scope": "공고 명시 범위 · 실제 지급 연봉 아님"
+        },
+        "url": "https://jobs.lever.co/osaro/47d6dad3-7673-42cd-8054-90d24cadbb36",
+        "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
+      },
+      {
+        "id": "osaro:8f66deed-01d8-42c4-bf32-1ebfa4a9ab78",
+        "company": "OSARO",
+        "title": "Maintenance Technician",
+        "location": "San Francisco",
+        "country": "US",
+        "employment": "Full-time",
+        "workplace": "onsite",
+        "salary_range": null,
+        "url": "https://jobs.lever.co/osaro/8f66deed-01d8-42c4-bf32-1ebfa4a9ab78",
+        "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
+      },
+      {
+        "id": "osaro:c5149892-220c-49f7-b180-8117c9d793ee",
+        "company": "OSARO",
+        "title": "Senior Electrical Technician",
+        "location": "San Francisco",
+        "country": "US",
+        "employment": "Full-time",
+        "workplace": "onsite",
+        "salary_range": {
+          "min": 35,
+          "max": 55,
+          "currency": "USD",
+          "interval": "per-hour-wage",
+          "scope": "공고 명시 범위 · 실제 지급 연봉 아님"
+        },
+        "url": "https://jobs.lever.co/osaro/c5149892-220c-49f7-b180-8117c9d793ee",
+        "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
+      },
+      {
+        "id": "osaro:0ab010ad-8c21-40e1-a44d-db570c2522e2",
+        "company": "OSARO",
+        "title": "Senior Mechatronics Engineer",
+        "location": "San Francisco",
+        "country": "US",
+        "employment": "Full-time",
+        "workplace": "onsite",
+        "salary_range": {
+          "min": 150000,
+          "max": 175000,
+          "currency": "USD",
+          "interval": "per-year-salary",
+          "scope": "공고 명시 범위 · 실제 지급 연봉 아님"
+        },
+        "url": "https://jobs.lever.co/osaro/0ab010ad-8c21-40e1-a44d-db570c2522e2",
+        "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
+      },
+      {
+        "id": "osaro:601ab3e8-f48b-473d-81ff-17c8eea17df0",
+        "company": "OSARO",
+        "title": "Senior Robotics Software Engineer",
+        "location": "San Francisco",
+        "country": "US",
+        "employment": "Full-time",
+        "workplace": "onsite",
+        "salary_range": {
+          "min": 160000,
+          "max": 190000,
+          "currency": "USD",
+          "interval": "per-year-salary",
+          "scope": "공고 명시 범위 · 실제 지급 연봉 아님"
+        },
+        "url": "https://jobs.lever.co/osaro/601ab3e8-f48b-473d-81ff-17c8eea17df0",
+        "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
+      },
+      {
+        "id": "osaro:9cc3bea4-f509-4253-9d0c-098f3ff6250f",
+        "company": "OSARO",
+        "title": "Software Engineering Manager",
+        "location": "San Francisco",
+        "country": "US",
+        "employment": "Full-time",
+        "workplace": "onsite",
+        "salary_range": {
+          "min": 190000,
+          "max": 220000,
+          "currency": "USD",
+          "interval": "per-year-salary",
+          "scope": "공고 명시 범위 · 실제 지급 연봉 아님"
+        },
+        "url": "https://jobs.lever.co/osaro/9cc3bea4-f509-4253-9d0c-098f3ff6250f",
+        "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
+      },
+      {
+        "id": "osaro:977be1c4-52c5-4136-b256-499cf7fb6538",
+        "company": "OSARO",
+        "title": "Technical Support Engineer",
+        "location": "San Francisco",
+        "country": "US",
+        "employment": "Full-time",
+        "workplace": "onsite",
+        "salary_range": {
+          "min": 100000,
+          "max": 160000,
+          "currency": "USD",
+          "interval": "per-year-salary",
+          "scope": "공고 명시 범위 · 실제 지급 연봉 아님"
+        },
+        "url": "https://jobs.lever.co/osaro/977be1c4-52c5-4136-b256-499cf7fb6538",
+        "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
+      }
     ]
   },
   "uk": [
+    {
+      "employer_id": "1041",
+      "name": "AIRBUS OPERATIONS LIMITED",
+      "company_number": "03468788",
+      "country": "GB",
+      "report_year": "2025-26",
+      "mean_hourly_gap_percent": 0.4,
+      "median_hourly_gap_percent": -1.7,
+      "male_bonus_share_percent": 91.6,
+      "female_bonus_share_percent": 85.6,
+      "size": "5,000 to 19,999",
+      "scope": "영국 신고 고용주 기준 · 연봉 금액·복지 점수 아님",
+      "url": "https://gender-pay-gap.service.gov.uk/employers/1041/reporting-year-2025/gender-pay-gap-report"
+    },
     {
       "employer_id": "10544",
       "name": "ROBERT BOSCH LIMITED",
@@ -5971,6 +6858,20 @@
       "size": "500 to 999",
       "scope": "영국 신고 고용주 기준 · 연봉 금액·복지 점수 아님",
       "url": "https://gender-pay-gap.service.gov.uk/employers/10544/reporting-year-2025/gender-pay-gap-report"
+    },
+    {
+      "employer_id": "10599",
+      "name": "ROLLS-ROYCE PLC",
+      "company_number": "01003142",
+      "country": "GB",
+      "report_year": "2025-26",
+      "mean_hourly_gap_percent": 1.2,
+      "median_hourly_gap_percent": 3.5,
+      "male_bonus_share_percent": 98.5,
+      "female_bonus_share_percent": 94.4,
+      "size": "5,000 to 19,999",
+      "scope": "영국 신고 고용주 기준 · 연봉 금액·복지 점수 아님",
+      "url": "https://gender-pay-gap.service.gov.uk/employers/10599/reporting-year-2025/gender-pay-gap-report"
     },
     {
       "employer_id": "10902",
@@ -6001,6 +6902,20 @@
       "url": "https://gender-pay-gap.service.gov.uk/employers/11172/reporting-year-2025/gender-pay-gap-report"
     },
     {
+      "employer_id": "14935",
+      "name": "BAE SYSTEMS (OPERATIONS) LIMITED",
+      "company_number": "01996687",
+      "country": "GB",
+      "report_year": "2025-26",
+      "mean_hourly_gap_percent": 6.1,
+      "median_hourly_gap_percent": 4.5,
+      "male_bonus_share_percent": 96.2,
+      "female_bonus_share_percent": 96.1,
+      "size": "5,000 to 19,999",
+      "scope": "영국 신고 고용주 기준 · 연봉 금액·복지 점수 아님",
+      "url": "https://gender-pay-gap.service.gov.uk/employers/14935/reporting-year-2025/gender-pay-gap-report"
+    },
+    {
       "employer_id": "155",
       "name": "SIEMENS PLC",
       "company_number": "00727817",
@@ -6027,6 +6942,20 @@
       "size": "1,000 to 4,999",
       "scope": "영국 신고 고용주 기준 · 연봉 금액·복지 점수 아님",
       "url": "https://gender-pay-gap.service.gov.uk/employers/235/reporting-year-2025/gender-pay-gap-report"
+    },
+    {
+      "employer_id": "24532",
+      "name": "ROLLS-ROYCE SOLUTIONS UK LIMITED",
+      "company_number": "04691779",
+      "country": "GB",
+      "report_year": "2025-26",
+      "mean_hourly_gap_percent": 10.4,
+      "median_hourly_gap_percent": 7.9,
+      "male_bonus_share_percent": 95.8,
+      "female_bonus_share_percent": 98.1,
+      "size": "250 to 499",
+      "scope": "영국 신고 고용주 기준 · 연봉 금액·복지 점수 아님",
+      "url": "https://gender-pay-gap.service.gov.uk/employers/24532/reporting-year-2025/gender-pay-gap-report"
     },
     {
       "employer_id": "377",
@@ -6069,6 +6998,34 @@
       "size": "500 to 999",
       "scope": "영국 신고 고용주 기준 · 연봉 금액·복지 점수 아님",
       "url": "https://gender-pay-gap.service.gov.uk/employers/6286/reporting-year-2025/gender-pay-gap-report"
+    },
+    {
+      "employer_id": "6897",
+      "name": "JAGUAR LAND ROVER LIMITED",
+      "company_number": "01672070",
+      "country": "GB",
+      "report_year": "2025-26",
+      "mean_hourly_gap_percent": -2.4,
+      "median_hourly_gap_percent": -3.2,
+      "male_bonus_share_percent": 90.3,
+      "female_bonus_share_percent": 88.3,
+      "size": "20,000 or more",
+      "scope": "영국 신고 고용주 기준 · 연봉 금액·복지 점수 아님",
+      "url": "https://gender-pay-gap.service.gov.uk/employers/6897/reporting-year-2025/gender-pay-gap-report"
+    },
+    {
+      "employer_id": "9017",
+      "name": "NISSAN MOTOR MANUFACTURING (UK) LIMITED",
+      "company_number": "01806912",
+      "country": "GB",
+      "report_year": "2025-26",
+      "mean_hourly_gap_percent": -14.95,
+      "median_hourly_gap_percent": -23.11,
+      "male_bonus_share_percent": 4.9,
+      "female_bonus_share_percent": 11.1,
+      "size": "5,000 to 19,999",
+      "scope": "영국 신고 고용주 기준 · 연봉 금액·복지 점수 아님",
+      "url": "https://gender-pay-gap.service.gov.uk/employers/9017/reporting-year-2025/gender-pay-gap-report"
     }
   ],
   "sec": {}

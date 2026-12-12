@@ -3,6 +3,8 @@ on:
   push:
     branches: [main, v3.0-archive-persistent]
     paths:
+      - data/canonical-jobs/manifest.json
+      - data/international-evidence.json
       - scripts/snapshot_archive.py
       - scripts/persist_snapshot_archive.sh
       - tests/test_snapshot_archive.py

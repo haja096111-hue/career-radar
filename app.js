@@ -283,7 +283,36 @@ for(const [k,v] of Object.entries(growthNames))$("growthmetric").append(new Opti
 function growthOptions(id,values){const e=$(id),previous=e.value;e.replaceChildren(...values.map(x=>new Option(x[1],x[0])));if(values.some(x=>x[0]===previous))e.value=previous}
 function growthValue(r){return r.value.toLocaleString("ko-KR",{maximumFractionDigits:2})+" "+r.unit}
 let growthPending=null;
-function ensureGrowth(renderFn,statusId){if(!data.growth_ref||data.growth)return true;const ref=data.growth_ref;if(!/^growth-[a-f0-9]{24}\.json$/.test(ref.file)){ $(statusId).textContent="성장성 데이터 경로 오류";return false; }$(statusId).textContent="성장성 데이터 불러오는 중";if(!growthPending){growthPending=fetch("data/"+ref.file).then(r=>{if(!r.ok)throw Error("growth unavailable");return r.json()}).then(g=>{if(!Array.isArray(g.records)||g.records.length!==ref.count)throw Error("growth mismatch");data={...data,growth:g};return true}).catch(()=>false).finally(()=>{growthPending=null})}growthPending.then(ok=>{if(ok)renderFn();else $(statusId).textContent="성장성 데이터 불러오기 실패 · 메뉴를 다시 선택해 재시도하세요."});return false;}
+// Bounded compressed growth transfer; no additional request during initial startup.
+async function readGrowth(ref){
+ const sha=async bytes=>Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",bytes)),b=>b.toString(16).padStart(2,"0")).join("");
+ const verify=async(bytes,size,hash)=>{
+  if(bytes.byteLength!==size||await sha(bytes)!==hash)throw Error("growth part integrity");
+  return bytes;
+ };
+ const read=async(file)=>{const r=await fetch("data/"+file);if(!r.ok)throw Error("growth unavailable");return new Uint8Array(await r.arrayBuffer())};
+ if(typeof DecompressionStream==="function"&&globalThis.crypto?.subtle&&Array.isArray(ref.parts)){
+  try{
+   if(ref.parts.length<1||ref.parts.length>64||!Number.isInteger(ref.bytes)||ref.bytes<1||ref.bytes>256*1024*1024||!/^[a-f0-9]{64}$/.test(ref.sha256))throw Error("growth manifest");
+   const chunks=await Promise.all(ref.parts.map(async(p,i)=>{
+    const filename=ref.file.slice(0,-5)+"-"+String(i).padStart(3,"0")+".json.gz";
+    if(p.file!==filename||!Number.isInteger(p.bytes)||p.bytes<1||p.bytes>16*1024*1024||!Number.isInteger(p.packed_bytes)||p.packed_bytes<1||p.packed_bytes>16*1024*1024+65536||!/^[a-f0-9]{64}$/.test(p.sha256))throw Error("growth part manifest");
+    const packed=await read(p.file);
+    const bytes=packed[0]===0x1f&&packed[1]===0x8b
+     ?new Uint8Array(await new Response(new Blob([packed]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer()):packed;
+    return verify(bytes,p.bytes,p.sha256);
+   }));
+   if(chunks.reduce((n,x)=>n+x.byteLength,0)!==ref.bytes)throw Error("growth total size");
+   const all=new Uint8Array(ref.bytes);let offset=0;for(const chunk of chunks){all.set(chunk,offset);offset+=chunk.byteLength}
+   await verify(all,ref.bytes,ref.sha256);
+   return JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(all));
+  }catch{/* Older deployment or failed chunk: use the full verified compatibility file. */}
+ }
+ const raw=await read(ref.file);
+ if(ref.sha256&&globalThis.crypto?.subtle)await verify(raw,ref.bytes,ref.sha256);
+ return JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(raw));
+}
+function ensureGrowth(renderFn,statusId){if(!data.growth_ref||data.growth)return true;const ref=data.growth_ref;if(!/^growth-[a-f0-9]{24}\.json$/.test(ref.file)){ $(statusId).textContent="성장성 데이터 경로 오류";return false; }$(statusId).textContent="성장성 데이터 불러오는 중";if(!growthPending){growthPending=readGrowth(ref).then(g=>{if(!Array.isArray(g.records)||g.records.length!==ref.count)throw Error("growth mismatch");data={...data,growth:g};return true}).catch(()=>false).finally(()=>{growthPending=null})}growthPending.then(ok=>{if(ok)renderFn();else $(statusId).textContent="성장성 데이터 불러오기 실패 · 메뉴를 다시 선택해 재시도하세요."});return false;}
 function renderGrowth(){
  if(!ensureGrowth(renderGrowth,"growthstate"))return;
  const g=data.growth||{},rows=g.records||[],q=$("growthquery").value.trim().toLowerCase(),metric=$("growthmetric").value,basis=$("growthbasis").value,root=$("growthmetrics");

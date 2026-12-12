@@ -1,4 +1,6 @@
 import gzip
+import hashlib
+from unittest.mock import patch
 import json
 import pathlib
 import tempfile
@@ -41,3 +43,17 @@ class SplitTests(unittest.TestCase):
             split(d,tmp)
             self.assertEqual((p/"core.json.gz").read_bytes(),packed)
             self.assertEqual(json.loads(gzip.decompress(packed)),json.loads(raw))
+
+    def test_growth_chunks_roundtrip_and_size(self):
+        d={"jobs":[],"growth":{"records":[{"id":str(i),"text":"한글"*20} for i in range(12)]}}
+        with tempfile.TemporaryDirectory() as tmp, patch("scripts.split_snapshot.GROWTH_PART_BYTES",100):
+            split(d,tmp);p=pathlib.Path(tmp);r=json.loads((p/"core.json").read_bytes())["growth_ref"]
+            self.assertGreater(len(r["parts"]),1)
+            result=[]
+            for item in r["parts"]:
+                raw=gzip.decompress((p/item["file"]).read_bytes())
+                self.assertEqual(len(raw),item["bytes"])
+                self.assertEqual(hashlib.sha256(raw).hexdigest(),item["sha256"])
+                result.append(raw)
+            self.assertEqual(b"".join(result),(p/r["file"]).read_bytes())
+            self.assertEqual(hashlib.sha256(b"".join(result)).hexdigest(),r["sha256"])

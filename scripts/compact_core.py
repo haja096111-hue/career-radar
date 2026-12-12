@@ -3,10 +3,10 @@ import argparse, collections, gzip, hashlib, json, pathlib
 from scripts.split_snapshot import encode
 
 def pack(value):
-    keys=collections.Counter(); strings=collections.Counter()
+    keys=collections.Counter(); strings=collections.Counter(); shapes=collections.Counter()
     def scan(x):
         if isinstance(x,dict):
-            keys.update(x.keys())
+            keys.update(x.keys()); shapes[tuple(x.keys())]+=1
             for y in x.values():scan(y)
         elif isinstance(x,list):
             for y in x:scan(y)
@@ -16,23 +16,31 @@ def pack(value):
     key_list=[k for k,_ in keys.most_common()]
     str_list=[s for s,n in strings.most_common() if n>1 and (len(encode(s))-6)*(n-1)>10]
     ki={k:i for i,k in enumerate(key_list)};si={s:i for i,s in enumerate(str_list)}
+    shape_list=[k for k,_ in shapes.most_common()]; shape_ids={k:i for i,k in enumerate(shape_list)}
     def node(x):
         if isinstance(x,dict):
-            return [0,*[v for k,y in x.items() for v in (ki[k],node(y))]]
+            return [0,shape_ids[tuple(x.keys())],*map(node,x.values())]
         if isinstance(x,list):return [1,*map(node,x)]
         if isinstance(x,str):return si[x] if x in si else x
         if type(x) in (int,float):return [2,x]
         if x is None or type(x) is bool:return x
         raise TypeError(type(x).__name__)
-    return {"format":"cr-dict-v1","keys":key_list,"strings":str_list,"root":node(value)}
+    return {"format":"cr-dict-v2","keys":key_list,"strings":str_list,"shapes":[[ki[k] for k in shape] for shape in shape_list],"root":node(value)}
 
 def unpack(p):
-    if p["format"]!="cr-dict-v1":raise ValueError("format")
+    if p["format"] not in ("cr-dict-v1","cr-dict-v2"):raise ValueError("format")
     keys=p["keys"];strings=p["strings"]
     def node(x):
         if isinstance(x,list):
             if not x:raise ValueError("empty node")
-            if x[0]==0 and len(x)%2==1:
+            if x[0]==0 and p["format"]=="cr-dict-v2":
+                shapes=p["shapes"]
+                if len(x)<2 or type(x[1]) is not int or not 0<=x[1]<len(shapes):raise ValueError("shape")
+                shape=shapes[x[1]]
+                if len(shape)!=len(x)-2 or len(set(shape))!=len(shape):raise ValueError("shape length")
+                if any(type(k) is not int or not 0<=k<len(keys) for k in shape):raise ValueError("key")
+                return {keys[k]:node(v) for k,v in zip(shape,x[2:])}
+            if x[0]==0 and p["format"]=="cr-dict-v1" and len(x)%2==1:
                 out={}
                 for k,v in zip(x[1::2],x[2::2]):
                     if type(k) is not int or not 0<=k<len(keys) or keys[k] in out:raise ValueError("key")

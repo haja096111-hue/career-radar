@@ -25,7 +25,7 @@ class InternationalEvidenceTests(unittest.TestCase):
             if url==UK_DATA:return uk_csv()
             b=url.split("/postings/")[1].split("?")[0];return json.dumps([posting(b)]).encode()
         a=collect({},now,fetch=fetch,force=True,sleep=lambda _:None)
-        self.assertEqual(len(calls),4);self.assertEqual(len(a["boards"]),3);self.assertTrue(all(s["status"]=="contact_required" for k,s in a["states"].items() if k.startswith("sec:")))
+        self.assertEqual(len(calls),len(BOARDS)+1);self.assertEqual(len(a["boards"]),len(BOARDS));self.assertTrue(all(s["status"]=="contact_required" for k,s in a["states"].items() if k.startswith("sec:")))
         calls.clear()
         b=collect(a,now,fetch=fetch,sleep=lambda _:None);self.assertEqual(calls,[]);self.assertEqual(a,b)
         def failure(*args):raise TimeoutError()

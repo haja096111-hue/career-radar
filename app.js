@@ -307,12 +307,13 @@ drawWeights();renderPresets();renderDocs();renderTasks();calcPay();calcGpa();cou
 /* V3.0 transport optimization: full core semantics, compatible plain JSON fallback. */
 // Dictionary codec retains every job field. Dedicated workspace data loads on demand.
 function decodeCompact(p){
- if(p?.format!=="cr-dict-v1")return p;
+ if(!["cr-dict-v1","cr-dict-v2"].includes(p?.format))return p;
  if(!Array.isArray(p.keys)||!Array.isArray(p.strings)||p.keys.some(x=>typeof x!=="string")||p.strings.some(x=>typeof x!=="string"))throw Error("compact dictionary");
  const at=(a,i)=>{if(!Number.isInteger(i)||i<0||i>=a.length)throw Error("compact reference");return a[i]};
  function node(x){
   if(Array.isArray(x)){
-   if(x[0]===0&&x.length%2===1){
+   if(x[0]===0&&p.format==="cr-dict-v2"){const shape=at(p.shapes,x[1]);if(!Array.isArray(shape)||shape.length!==x.length-2||new Set(shape).size!==shape.length)throw Error("compact shape");return Object.fromEntries(shape.map((k,i)=>[at(p.keys,k),node(x[i+2])]))}
+   if(x[0]===0&&p.format==="cr-dict-v1"&&x.length%2===1){
     const entries=[],seen=new Set();for(let i=1;i<x.length;i+=2){const k=at(p.keys,x[i]);if(seen.has(k))throw Error("duplicate key");seen.add(k);entries.push([k,node(x[i+1])])}return Object.fromEntries(entries);
    }
    if(x[0]===1)return x.slice(1).map(node);

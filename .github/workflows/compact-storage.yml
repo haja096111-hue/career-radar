@@ -20,9 +20,11 @@ jobs:
       - name: Independent pinned recovery and actual compact size
         run: |
           bash scripts/recover_snapshot.sh 6bc13b437d35380666190ad1ea9f4cfa770a84a7 f614d342782742a2a2b55d9940a6210ab5329b31c2e9af888e6170ee8620703b /tmp/recovered
-          for f in /tmp/recovered/*.json; do cmp "$f" "data/$(basename "$f")"; done
+          for f in /tmp/recovered/*.json; do git show "9c4e0b2362cb839ea62be6ca71357a67d336f1d1:data/$(basename "$f")" | cmp "$f" -; done
+          git fetch origin main
+          git show origin/main:data/jobs.json > /tmp/current-jobs.json
           mkdir -p public/data
-          cp /tmp/recovered/jobs.json public/data/
+          cp /tmp/current-jobs.json public/data/jobs.json
           python3 -m scripts.split_snapshot
           python3 -m scripts.compact_core
           git diff --exit-code

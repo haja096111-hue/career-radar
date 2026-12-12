@@ -1,0 +1,39 @@
+name: Official benefits and target coverage preflight
+on:
+  push:
+    branches: [v3.1-benefits-coverage]
+    paths: ['scripts/international_evidence.py','tests/test_international_evidence.py','.github/workflows/benefits-coverage.yml']
+permissions:
+  contents: write
+concurrency:
+  group: benefits-coverage
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install openpyxl==3.1.5
+      - run: python3 -m unittest discover -s tests -p 'test_international_evidence.py' -v
+      - name: Actual official posting benefit categories and target register
+        run: |
+          cp data/international-evidence.json /tmp/before.json
+          python3 -m scripts.international_evidence --require-success
+          python3 - <<'PY'
+          import json
+          old=json.load(open('/tmp/before.json'));d=json.load(open('data/international-evidence.json'))
+          assert set(old['boards'])<=set(d['boards'])
+          assert {r['employer_id'] for r in old['uk']}<={r['employer_id'] for r in d['uk']}
+          rows=[r for a in d['boards'].values() for r in a]
+          targets=d['target_coverage']
+          assert len(targets)==len({r['id'] for r in targets})==100
+          assert any(r.get('benefit_mentions') for r in rows)
+          assert all('description' not in r and 'lists' not in r for r in rows)
+          print('BENEFIT COVERAGE PASS',json.dumps({'boards':{k:len(v) for k,v in d['boards'].items()},'benefit_by_board':{k:sum(bool(r.get('benefit_mentions')) for r in v) for k,v in d['boards'].items()},'jobs':len(rows),'salary_ranges':sum(r.get('salary_range') is not None for r in rows),'benefit_postings':sum(bool(r.get('benefit_mentions')) for r in rows),'targets':len(targets),'link_only':sum(r['mode']=='link_only' for r in targets),'auto_verified':sum(r['mode']=='auto_verified' for r in targets),'uk':len(d['uk'])}))
+          PY
+          git diff --exit-code -- data/jobs.json data/private-pay.json data/private-finance-history.json data/private-source-inventory.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/international-evidence.json
+          if ! git diff --cached --quiet; then git commit -m "data: actual posting benefit evidence and target register"; git push origin HEAD:v3.1-benefits-coverage; fi

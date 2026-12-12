@@ -130,7 +130,7 @@ def collect(old,now,contact="",fetch=get,force=False,sleep=time.sleep):
     stamp=now.isoformat()
     def run(name,days,action):
         state=result["states"].get(name,{})
-        if not force and age_ok(state,now,days):return
+        if not force and age_ok(state,now,days) and (name!='uk:2025' or {r.get('employer_id') for r in result['uk']}==set(UK_IDS)):return
         try:
             meta=action()
             result["states"][name]={"status":"success","last_success_at":stamp,**meta}

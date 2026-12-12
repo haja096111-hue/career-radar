@@ -1,0 +1,49 @@
+{
+  "format": 1,
+  "bytes": 90965697,
+  "sha256": "0b0e2baf46e6a137984b9ae4a4d8ed49efd4c19d3220843b725558e4e56fc426",
+  "parts": [
+    {
+      "file": "part-0000-8f0147e87ab4b73155c087ac.gz",
+      "bytes": 16777216,
+      "packed_bytes": 1639137,
+      "sha256": "fff2f6c4a6f66dd2431a02966a85c5f493643461b245c0a3571bdf03a63e043a",
+      "packed_sha256": "8f0147e87ab4b73155c087ac62044a8b1f2c780ac574970cc2951578b6787913"
+    },
+    {
+      "file": "part-0001-e9e4df54d33b1f62d344d082.gz",
+      "bytes": 16777216,
+      "packed_bytes": 1906583,
+      "sha256": "8e9bb96e18088e7a1896062c40899f57a54387b654f1ebf953ca6256a4e3b543",
+      "packed_sha256": "e9e4df54d33b1f62d344d082c99c2edca7cec22464bbf9e82ebb97cdd08ed7f1"
+    },
+    {
+      "file": "part-0002-11a71d7a97be6004f343d288.gz",
+      "bytes": 16777216,
+      "packed_bytes": 1907370,
+      "sha256": "235f21f5643fde4773168e6c156ae07372e07f171a3076eda36bc1587dadd4c8",
+      "packed_sha256": "11a71d7a97be6004f343d2888d6cf9e1c0831600c3eebe565d7f15f43d6cde91"
+    },
+    {
+      "file": "part-0003-accd93d28ebc3f979f3013c5.gz",
+      "bytes": 16777216,
+      "packed_bytes": 1913322,
+      "sha256": "652e6820d915a0897f37d09568825255c1d7b7d869769214e8a3191b431dbe40",
+      "packed_sha256": "accd93d28ebc3f979f3013c5a2670a36effab3b6c79e867abbe362a337ede772"
+    },
+    {
+      "file": "part-0004-cdc4ceaea2cd3627f294a85c.gz",
+      "bytes": 16777216,
+      "packed_bytes": 1912492,
+      "sha256": "bfb0015d40659080c23e04c32707715c630c0d0e712df5b6f404f40b01bfc434",
+      "packed_sha256": "cdc4ceaea2cd3627f294a85cdece32d074271b647684f0982d0ea0e2ceb4706f"
+    },
+    {
+      "file": "part-0005-999bb8275768bf8f13762dc6.gz",
+      "bytes": 7079617,
+      "packed_bytes": 799249,
+      "sha256": "28651acebb56029e4a2991871ced92d4d97c77ab3d85d2d9ebc9d6197441b8b5",
+      "packed_sha256": "999bb8275768bf8f13762dc6f54f7470bdfbde741f860e23cd26f8d7e284a3f2"
+    }
+  ]
+}

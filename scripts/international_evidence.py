@@ -6,8 +6,8 @@ import argparse,csv,datetime as dt,io,json,math,os,re,time,urllib.request,urllib
 from pathlib import Path
 from scripts.collect import atomic_write,KST
 
-BOARDS={"zoox":"Zoox (Amazon 계열)","woven-by-toyota":"Woven by Toyota","palantir":"Palantir Technologies"}
-UK_IDS={"235":"SAMSUNG ELECTRONICS (UK) LIMITED","155":"SIEMENS PLC","11172":"SIEMENS INDUSTRY SOFTWARE LIMITED","10544":"ROBERT BOSCH LIMITED","10902":"SCHNEIDER ELECTRIC LIMITED","6286":"HONEYWELL CONTROL SYSTEMS LIMITED","377":"SIEMENS MOBILITY LIMITED","380":"SIEMENS ENERGY LIMITED"}
+BOARDS={"zoox":"Zoox (Amazon 계열)","woven-by-toyota":"Woven by Toyota","palantir":"Palantir Technologies","mujininc":"Mujin","anybotics":"ANYbotics","osaro":"OSARO"}
+UK_IDS={"235":"SAMSUNG ELECTRONICS (UK) LIMITED","155":"SIEMENS PLC","11172":"SIEMENS INDUSTRY SOFTWARE LIMITED","10544":"ROBERT BOSCH LIMITED","10902":"SCHNEIDER ELECTRIC LIMITED","6286":"HONEYWELL CONTROL SYSTEMS LIMITED","377":"SIEMENS MOBILITY LIMITED","380":"SIEMENS ENERGY LIMITED","6897":"JAGUAR LAND ROVER LIMITED","9017":"NISSAN MOTOR MANUFACTURING (UK) LIMITED","1041":"AIRBUS OPERATIONS LIMITED","10599":"ROLLS-ROYCE PLC","14935":"BAE SYSTEMS (OPERATIONS) LIMITED","24532":"ROLLS-ROYCE SOLUTIONS UK LIMITED"}
 CIKS={"0001024478":"Rockwell Automation","0000773840":"Honeywell","0001321655":"Palantir Technologies"}
 LEVER_DOC="https://github.com/lever/postings-api"
 UK_DATA="https://gender-pay-gap.service.gov.uk/viewing/download-data/2025"
@@ -130,7 +130,7 @@ def collect(old,now,contact="",fetch=get,force=False,sleep=time.sleep):
     stamp=now.isoformat()
     def run(name,days,action):
         state=result["states"].get(name,{})
-        if not force and age_ok(state,now,days):return
+        if not force and age_ok(state,now,days) and (name!='uk:2025' or {r.get('employer_id') for r in result['uk']}==set(UK_IDS)):return
         try:
             meta=action()
             result["states"][name]={"status":"success","last_success_at":stamp,**meta}

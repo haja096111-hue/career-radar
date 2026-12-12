@@ -28,3 +28,8 @@ jobs:
           python3 -m scripts.split_snapshot
           python3 -m scripts.compact_core
           git diff --exit-code
+          python3 - <<'PY'
+          import pathlib
+          p=pathlib.Path('public/data/core.json.compact')
+          assert p.stat().st_size < 3000000, p.stat().st_size
+          PY

@@ -269,6 +269,7 @@ jobs:
           cp config/official-company-evidence.json public/data/
           python3 -m scripts.official_company_evidence
           python3 -m scripts.split_snapshot
+          python3 -m scripts.compact_core
           python3 -m scripts.api_lifecycle
           python3 -m scripts.database --data public/data/jobs.json --validate-only --sqlite public/data/recruitment.sqlite
           python3 -c 'import json; from scripts.quality import verify; verify(json.load(open("public/data/jobs.json")))'

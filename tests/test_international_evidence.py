@@ -1,5 +1,5 @@
 import csv,datetime as dt,io,json,unittest
-from scripts.international_evidence import BOARDS,UK_IDS,UK_DATA,lever_row,uk_rows,collect,salary,sec_rows,KST
+from scripts.international_evidence import benefit_mentions,BOARDS,UK_IDS,UK_DATA,lever_row,uk_rows,collect,salary,sec_rows,KST
 
 def posting(board,ident="12345678-1234-1234-1234-123456789abc"):
     return {"id":ident,"text":"Automation Engineer","categories":{"location":"Seoul","commitment":"Full-time"},"country":"KR","hostedUrl":"https://jobs.lever.co/"+board+"/"+ident,"salaryRange":{"currency":"USD","interval":"per-year","min":100000,"max":130000},"description":"private irrelevant text"}
@@ -36,3 +36,8 @@ class InternationalEvidenceTests(unittest.TestCase):
         quarter={**row,"start":"2024-10-01","val":900}
         raw=json.dumps({"cik":1024478,"facts":{"us-gaap":{"Revenues":{"units":{"USD":[row,quarter]}}}}}).encode()
         d=sec_rows("0001024478",raw);self.assertEqual(d[0]["value"],100);self.assertRaises(ValueError,sec_rows,"0000773840",raw)
+
+    def test_benefits_scope_and_negative(self):
+        row={"lists":[{"text":"Benefits:","content":"<li>Medical insurance</li><li>Paid time off</li><li>No pension plan</li><li>401(k)</li><li>Stock options subject to eligibility</li>"},{"text":"Requirements","content":"<li>Tuition reimbursement</li>"}]}
+        self.assertEqual(benefit_mentions(row),["health_insurance","paid_leave","retirement"])
+        self.assertEqual(benefit_mentions({"descriptionPlain":"Medical insurance"}),[])

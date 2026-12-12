@@ -193,11 +193,32 @@ def collect(old,now,contact="",fetch=get,force=False,sleep=time.sleep):
         for cik in CIKS:result["states"].setdefault("sec:"+cik,{"status":"contact_required"})
     return result
 
+def target_coverage(d,folder=Path("data")):
+    """A 100-target research register, not a count of fully automated firms."""
+    inventory=json.loads((folder/"private-source-inventory.json").read_bytes())
+    pay=json.loads((folder/"private-pay.json").read_bytes())["companies"]
+    finance=json.loads((folder/"private-finance-history.json").read_bytes())["companies"]
+    rows=[r for r in inventory["rows"] if r.get("source_state")=="official_group_or_company_link" and r.get("priority") in ("technical_industry","seed_candidate") and re.fullmatch(r"\d{13}",str(r.get("crno",""))) and isinstance(r.get("url"),str) and r["url"].startswith("https://")]
+    rows.sort(key=lambda r:(r.get("scope") not in ("single_company","company_name_match"), not bool(finance.get(r["crno"],{}).get("records")),not bool(pay.get(r["crno"],{}).get("observations")),r["name"],r["crno"]))
+    result=[];seen=set()
+    for r in rows:
+        if r["crno"] in seen:continue
+        seen.add(r["crno"]);crno=r["crno"]
+        result.append({"id":"kr:"+crno,"name":r["name"],"group":r.get("group"),"country":"KR","career_url":r["url"],"career_scope":r.get("scope"),"mode":"link_only","pay_raw_count":len(pay.get(crno,{}).get("observations",[])),"finance_count":len(finance.get(crno,{}).get("records",[])),"benefit_postings":None})
+        if len(result)>=100-len(BOARDS):break
+    for board,name in BOARDS.items():
+        rows=d["boards"].get(board,[])
+        state=d["states"].get("lever:"+board,{})
+        result.append({"id":"lever:"+board,"name":name,"country":None,"career_url":"https://jobs.lever.co/"+board,"career_scope":"official_ats","mode":"auto_verified" if state.get("status")=="success" else "unverified_or_retained","posting_count":len(rows),"salary_range_count":sum(r.get("salary_range") is not None for r in rows),"benefit_postings":sum(bool(r.get("benefit_mentions")) for r in rows)})
+    if len(result)!=100 or len({r["id"] for r in result})!=100:raise ValueError("target coverage")
+    return result
+
 def main():
     p=argparse.ArgumentParser();p.add_argument("--out",default="data/international-evidence.json");p.add_argument("--force",action="store_true");p.add_argument("--require-success",action="store_true");a=p.parse_args()
     path=Path(a.out);old=json.loads(path.read_bytes()) if path.exists() else {}
     d=collect(old,dt.datetime.now(KST),os.getenv("SEC_CONTACT_EMAIL","").strip(),force=a.force)
     if a.require_success and not (any(d["boards"].values()) or d["uk"] or any(d["sec"].values())):raise SystemExit("No verified source output")
+    d["target_coverage"]=target_coverage(d)
     path.parent.mkdir(parents=True,exist_ok=True);atomic_write(path,d)
     print("INTERNATIONAL EVIDENCE",json.dumps(d["states"],ensure_ascii=False))
     print("INTERNATIONAL COUNTS",json.dumps({"jobs":sum(len(x) for x in d["boards"].values()),"salary_ranges":sum(r["salary_range"] is not None for x in d["boards"].values() for r in x),"benefit_postings":sum(bool(r.get("benefit_mentions")) for x in d["boards"].values() for r in x),"uk_employers":len(d["uk"]),"sec_facts":sum(len(x) for x in d["sec"].values())}))

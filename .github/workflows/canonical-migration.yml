@@ -1,0 +1,38 @@
+name: Canonical shard migration preflight
+on:
+  push:
+    branches: [v3.0-canonical-shards]
+    paths: ['scripts/canonical_jobs.py','tests/test_canonical_jobs.py','.github/workflows/canonical-migration.yml']
+permissions:
+  contents: write
+concurrency:
+  group: canonical-migration
+  cancel-in-progress: false
+jobs:
+  migrate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: v3.0-canonical-shards
+          fetch-depth: 0
+      - run: pip install openpyxl==3.1.5
+      - run: python3 -m unittest discover -s tests -p 'test_*.py' -v
+      - name: Pack current snapshot and validate independent hydration
+        run: |
+          python3 -m scripts.canonical_jobs pack
+          python3 -m scripts.canonical_jobs hydrate --source /tmp/restored-jobs.json
+          cmp data/jobs.json /tmp/restored-jobs.json
+          python3 -m scripts.database --data /tmp/restored-jobs.json --validate-only --sqlite /tmp/recruitment.sqlite
+          python3 -m scripts.compensation --data /tmp/restored-jobs.json --validate-only --sqlite /tmp/compensation.sqlite
+          python3 -m scripts.growth --data /tmp/restored-jobs.json --validate-only --sqlite /tmp/growth.sqlite
+          mkdir -p public/data
+          cp /tmp/restored-jobs.json public/data/jobs.json
+          python3 -m scripts.split_snapshot
+          python3 -m scripts.compact_core
+          git diff --exit-code -- data/jobs.json data/private-pay.json data/private-finance-history.json data/private-source-inventory.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/canonical-jobs
+          if ! git diff --cached --quiet; then git commit -m "data: validated canonical jobs shards"; git push origin HEAD:v3.0-canonical-shards; fi

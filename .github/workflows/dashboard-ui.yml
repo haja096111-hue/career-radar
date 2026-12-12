@@ -2,7 +2,7 @@ name: Dashboard UI preflight
 on:
   pull_request:
     branches: [main]
-    paths: ['index.html', 'app.js', 'tests/dashboard-ui.mjs', 'tests/browser.mjs', 'tests/core-transfer.mjs', 'tests/all-screens.mjs', 'scripts/split_snapshot.py', 'scripts/compact_core.py', 'scripts/international_evidence.py', 'tests/test_international_evidence.py', 'data/international-evidence.json', 'tests/test_compact_core.py', 'tests/test_split_snapshot.py', 'tests/live.mjs', '.github/workflows/dashboard-ui.yml']
+    paths: ['index.html', 'app.js', 'tests/dashboard-ui.mjs', 'tests/browser.mjs', 'tests/core-transfer.mjs', 'tests/all-screens.mjs', 'scripts/split_snapshot.py', 'scripts/compact_core.py', 'scripts/canonical_jobs.py', 'tests/test_canonical_jobs.py', '.github/workflows/pages.yml', 'scripts/international_evidence.py', 'tests/test_international_evidence.py', 'data/international-evidence.json', 'tests/test_compact_core.py', 'tests/test_split_snapshot.py', 'tests/live.mjs', '.github/workflows/dashboard-ui.yml']
   workflow_dispatch:
 concurrency:
   group: dashboard-ui-${{ github.event.pull_request.number || github.ref }}
@@ -29,7 +29,10 @@ jobs:
       - name: Preserve and stage actual snapshot
         run: |
           git fetch origin main
-          git diff --exit-code origin/main HEAD -- data config recommendation.js ':(exclude)data/international-evidence.json' ':(exclude)config/official-company-evidence.json'
+          git diff --exit-code origin/main HEAD -- data config recommendation.js ':(exclude)data/international-evidence.json' ':(exclude)config/official-company-evidence.json' ':(exclude)data/canonical-jobs/**'
+          python3 -m scripts.canonical_jobs verify
+          python3 -m scripts.canonical_jobs hydrate --source /tmp/canonical-ui.json
+          cmp data/jobs.json /tmp/canonical-ui.json
           mkdir -p public/data
           cp index.html app.js recommendation.js public/
           cp data/jobs.json data/private-source-inventory.json data/private-pay.json data/private-finance-history.json data/international-evidence.json public/data/

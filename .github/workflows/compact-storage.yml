@@ -1,0 +1,35 @@
+name: V3.0 compact and recovery preflight
+on:
+  push:
+    branches: [v3.0-compact-storage]
+permissions:
+  contents: read
+concurrency:
+  group: compact-storage-preflight
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: pip install openpyxl==3.1.5
+      - run: python3 -m unittest discover -s tests -p 'test_*.py' -v
+      - name: Independent pinned recovery and actual compact size
+        run: |
+          bash scripts/recover_snapshot.sh 6bc13b437d35380666190ad1ea9f4cfa770a84a7 f614d342782742a2a2b55d9940a6210ab5329b31c2e9af888e6170ee8620703b /tmp/recovered
+          for f in /tmp/recovered/*.json; do git show "9c4e0b2362cb839ea62be6ca71357a67d336f1d1:data/$(basename "$f")" | cmp "$f" -; done
+          git fetch origin main
+          git show origin/main:data/jobs.json > /tmp/current-jobs.json
+          mkdir -p public/data
+          cp /tmp/current-jobs.json public/data/jobs.json
+          python3 -m scripts.split_snapshot
+          python3 -m scripts.compact_core
+          git diff --exit-code
+          python3 - <<'PY'
+          import pathlib
+          p=pathlib.Path('public/data/core.json.compact')
+          assert p.stat().st_size < 3000000, p.stat().st_size
+          PY

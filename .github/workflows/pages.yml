@@ -37,6 +37,12 @@ jobs:
         run: |
           python3 -m unittest discover -s tests -p 'test_*.py' -v
           node --test tests/alio-finance-plan.mjs tests/recommendation.mjs
+      - name: Hydrate verified canonical shards before collection or deployment
+        run: |
+          python3 -m scripts.canonical_jobs verify
+          python3 -m scripts.canonical_jobs hydrate --source /tmp/canonical-jobs.json
+          cmp data/jobs.json /tmp/canonical-jobs.json
+          cp /tmp/canonical-jobs.json data/jobs.json
       - name: Preserve previous snapshot for change tracking
         if: env.PUBLISH_ONLY != 'true'
         run: cp data/jobs.json /tmp/previous-jobs.json
@@ -201,12 +207,16 @@ jobs:
         env:
           SEC_CONTACT_EMAIL: ${{ secrets.SEC_CONTACT_EMAIL }}
         run: python3 -m scripts.international_evidence
+      - name: Repack canonical shards after collection
+        if: env.PUBLISH_ONLY != 'true'
+        run: python3 -m scripts.canonical_jobs pack
       - name: Persist normalized public snapshot
         if: env.PUBLISH_ONLY != 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/jobs.json data/private-source-inventory.json data/private-pay.json data/private-finance-history.json data/international-evidence.json
+          git add -A data/canonical-jobs
           if [ -f data/alio-finance-catalog.json ]; then git add data/alio-finance-catalog.json; fi
           if ! git diff --cached --quiet; then
             git commit -m "data: persist normalized recruitment snapshot and history"
@@ -261,6 +271,7 @@ jobs:
           node --check recommendation.js
           node --check tests/browser.mjs
           node --check tests/live.mjs
+          python3 -m scripts.canonical_jobs verify
           python3 -m json.tool data/jobs.json >/dev/null
           mkdir -p public/data
           cp index.html app.js recommendation.js public/

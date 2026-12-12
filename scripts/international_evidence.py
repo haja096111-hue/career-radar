@@ -4,9 +4,10 @@ SEC collection requires explicitly configured operator contact.
 """
 import argparse,csv,datetime as dt,io,json,math,os,re,time,urllib.request,urllib.parse,urllib.error
 from pathlib import Path
+from html.parser import HTMLParser
 from scripts.collect import atomic_write,KST
 
-BOARDS={"zoox":"Zoox (Amazon 계열)","woven-by-toyota":"Woven by Toyota","palantir":"Palantir Technologies","mujininc":"Mujin","anybotics":"ANYbotics","osaro":"OSARO"}
+BOARDS={"zoox":"Zoox (Amazon 계열)","woven-by-toyota":"Woven by Toyota","palantir":"Palantir Technologies","mujininc":"Mujin","anybotics":"ANYbotics","osaro":"OSARO","tri":"Toyota Research Institute","weride":"WeRide","capstan-medical":"Capstan Medical","solestial":"Solestial"}
 UK_IDS={"235":"SAMSUNG ELECTRONICS (UK) LIMITED","155":"SIEMENS PLC","11172":"SIEMENS INDUSTRY SOFTWARE LIMITED","10544":"ROBERT BOSCH LIMITED","10902":"SCHNEIDER ELECTRIC LIMITED","6286":"HONEYWELL CONTROL SYSTEMS LIMITED","377":"SIEMENS MOBILITY LIMITED","380":"SIEMENS ENERGY LIMITED","6897":"JAGUAR LAND ROVER LIMITED","9017":"NISSAN MOTOR MANUFACTURING (UK) LIMITED","1041":"AIRBUS OPERATIONS LIMITED","10599":"ROLLS-ROYCE PLC","14935":"BAE SYSTEMS (OPERATIONS) LIMITED","24532":"ROLLS-ROYCE SOLUTIONS UK LIMITED"}
 CIKS={"0001024478":"Rockwell Automation","0000773840":"Honeywell","0001321655":"Palantir Technologies"}
 LEVER_DOC="https://github.com/lever/postings-api"
@@ -50,6 +51,41 @@ def salary(row):
     if low is None or high is None or not 0<low<=high or not isinstance(cur,str) or not re.fullmatch("[A-Z]{3}",cur) or not interval:return None
     return {"min":low,"max":high,"currency":cur,"interval":interval,"scope":"공고 명시 범위 · 실제 지급 연봉 아님"}
 
+BENEFIT_RULES={
+    "health_insurance":r"\b(?:medical|health|dental|vision)\s+(?:insurance|coverage|plans?)\b",
+    "retirement":r"\b(?:401\s*\(k\)|retirement plan|pension plan)\b",
+    "paid_leave":r"\b(?:paid time off|paid vacation|paid sick leave|PTO)\b",
+    "parental_leave":r"\b(?:paid parental leave|parental leave|maternity leave|paternity leave)\b",
+    "equity":r"\b(?:stock options|equity grants|restricted stock units)\b",
+    "education":r"\b(?:tuition reimbursement|education allowance|learning stipend|professional development budget)\b",
+    "commuter":r"\b(?:commuter benefits?|commuting allowance|transportation allowance)\b",
+}
+class BenefitText(HTMLParser):
+    def __init__(self):super().__init__(convert_charrefs=True);self.lines=[];self.buf=[]
+    def handle_data(self,data):self.buf.append(data)
+    def handle_starttag(self,tag,attrs):
+        if tag in ("li","p","br","div"):self.flush()
+    def handle_endtag(self,tag):
+        if tag in ("li","p","div"):self.flush()
+    def flush(self):
+        line=" ".join("".join(self.buf).split());self.buf=[]
+        if line:self.lines.append(line)
+def benefit_mentions(row):
+    # Only a section explicitly labelled benefits; keep categories, not source prose.
+    groups=row.get("lists")
+    if not isinstance(groups,list):return []
+    found=set()
+    for g in groups:
+        if not isinstance(g,dict) or not isinstance(g.get("text"),str) or not isinstance(g.get("content"),str):continue
+        heading=" ".join(g["text"].strip().lower().rstrip(":").split())
+        if not re.fullmatch(r"(?:our |employee |company |what we offer: )?(?:benefits|benefits and perks|benefits & perks|compensation and benefits|compensation & benefits|benefits package)",heading):continue
+        parser=BenefitText();parser.feed(g["content"][:100000]);parser.flush()
+        for line in parser.lines:
+            if re.search(r"\b(?:no|not|without|unpaid|ineligible|excluded|excludes|may|depending|subject to|eligible for|eligibility)\b",line,re.I):continue
+            for key,pattern in BENEFIT_RULES.items():
+                if re.search(pattern,line,re.I):found.add(key)
+    return sorted(found)
+
 def lever_row(board,row):
     ident=row.get("id");title=text(row.get("text"));url=row.get("hostedUrl")
     if not isinstance(ident,str) or not re.fullmatch("[0-9a-fA-F-]{36}",ident) or not title or not isinstance(url,str):raise ValueError("posting shape")
@@ -59,7 +95,7 @@ def lever_row(board,row):
     loc=text(cat.get("location"));country=row.get("country")
     if not isinstance(country,str) or not re.fullmatch("[A-Z]{2}",country):country=None
     if not TECH.search(title):return None
-    return {"id":board+":"+ident,"company":BOARDS[board],"title":title,"location":loc,"country":country,"employment":text(cat.get("commitment"),80),"workplace":text(row.get("workplaceType"),30),"salary_range":salary(row),"url":url,"eligibility":"지원 자격·비자·마감일 원문 확인 필요"}
+    return {"id":board+":"+ident,"company":BOARDS[board],"title":title,"location":loc,"country":country,"employment":text(cat.get("commitment"),80),"workplace":text(row.get("workplaceType"),30),"salary_range":salary(row),"benefit_mentions":benefit_mentions(row),"url":url,"eligibility":"지원 자격·비자·마감일 원문 확인 필요"}
 
 def lever(board,fetch=get,sleep=time.sleep):
     seen={};raw_ids=set();complete=False
@@ -130,7 +166,7 @@ def collect(old,now,contact="",fetch=get,force=False,sleep=time.sleep):
     stamp=now.isoformat()
     def run(name,days,action):
         state=result["states"].get(name,{})
-        if not force and age_ok(state,now,days) and (name!='uk:2025' or {r.get('employer_id') for r in result['uk']}==set(UK_IDS)):return
+        if not force and age_ok(state,now,days) and (not name.startswith("lever:") or state.get("benefit_schema")==1) and (name!='uk:2025' or {r.get('employer_id') for r in result['uk']}==set(UK_IDS)):return
         try:
             meta=action()
             result["states"][name]={"status":"success","last_success_at":stamp,**meta}
@@ -140,7 +176,7 @@ def collect(old,now,contact="",fetch=get,force=False,sleep=time.sleep):
         def board_action(b=b):
             rows,raw_count,complete=lever(b,fetch,sleep)
             result["boards"][b]=rows
-            return {"raw_count":raw_count,"count":len(rows),"salary_count":sum(r["salary_range"] is not None for r in rows),"complete":complete,"source":"https://jobs.lever.co/"+b}
+            return {"raw_count":raw_count,"count":len(rows),"salary_count":sum(r["salary_range"] is not None for r in rows),"benefit_schema":1,"benefit_count":sum(bool(r["benefit_mentions"]) for r in rows),"complete":complete,"source":"https://jobs.lever.co/"+b}
         run("lever:"+b,1,board_action);sleep(.7)
     def uk_action():
         result["uk"]=uk_rows(fetch(UK_DATA))
@@ -164,5 +200,5 @@ def main():
     if a.require_success and not (any(d["boards"].values()) or d["uk"] or any(d["sec"].values())):raise SystemExit("No verified source output")
     path.parent.mkdir(parents=True,exist_ok=True);atomic_write(path,d)
     print("INTERNATIONAL EVIDENCE",json.dumps(d["states"],ensure_ascii=False))
-    print("INTERNATIONAL COUNTS",json.dumps({"jobs":sum(len(x) for x in d["boards"].values()),"salary_ranges":sum(r["salary_range"] is not None for x in d["boards"].values() for r in x),"uk_employers":len(d["uk"]),"sec_facts":sum(len(x) for x in d["sec"].values())}))
+    print("INTERNATIONAL COUNTS",json.dumps({"jobs":sum(len(x) for x in d["boards"].values()),"salary_ranges":sum(r["salary_range"] is not None for x in d["boards"].values() for r in x),"benefit_postings":sum(bool(r.get("benefit_mentions")) for x in d["boards"].values() for r in x),"uk_employers":len(d["uk"]),"sec_facts":sum(len(x) for x in d["sec"].values())}))
 if __name__=="__main__":main()

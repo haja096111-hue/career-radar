@@ -8542,6 +8542,42 @@
       "benefit_postings": null
     },
     {
+      "id": "kr:1101110163115",
+      "name": "디엘건설(주)",
+      "group": "DL",
+      "country": "KR",
+      "career_url": "https://www.dlholdings.co.kr/ko/careers/careersInfo.do",
+      "career_scope": "group_guide",
+      "mode": "link_only",
+      "pay_raw_count": 20,
+      "finance_count": 4,
+      "benefit_postings": null
+    },
+    {
+      "id": "kr:1101117736808",
+      "name": "디엘이앤씨(주)",
+      "group": "DL",
+      "country": "KR",
+      "career_url": "https://www.dlholdings.co.kr/ko/careers/careersInfo.do",
+      "career_scope": "group_guide",
+      "mode": "link_only",
+      "pay_raw_count": 17,
+      "finance_count": 6,
+      "benefit_postings": null
+    },
+    {
+      "id": "kr:1101117736858",
+      "name": "디엘케미칼(주)",
+      "group": "DL",
+      "country": "KR",
+      "career_url": "https://www.dlholdings.co.kr/ko/careers/careersInfo.do",
+      "career_scope": "group_guide",
+      "mode": "link_only",
+      "pay_raw_count": 14,
+      "finance_count": 4,
+      "benefit_postings": null
+    },
+    {
       "id": "kr:1301110006246",
       "name": "삼성전자(주)",
       "group": "삼성",
@@ -8626,18 +8662,6 @@
       "benefit_postings": null
     },
     {
-      "id": "kr:1101110163115",
-      "name": "디엘건설(주)",
-      "group": "DL",
-      "country": "KR",
-      "career_url": "https://www.dlholdings.co.kr/ko/careers/careersInfo.do",
-      "career_scope": "group_guide",
-      "mode": "link_only",
-      "pay_raw_count": 20,
-      "finance_count": 0,
-      "benefit_postings": null
-    },
-    {
       "id": "kr:1101110227359",
       "name": "디엘모터스(주)",
       "group": "DL",
@@ -8658,30 +8682,6 @@
       "career_scope": "group_guide",
       "mode": "link_only",
       "pay_raw_count": 5,
-      "finance_count": 0,
-      "benefit_postings": null
-    },
-    {
-      "id": "kr:1101117736808",
-      "name": "디엘이앤씨(주)",
-      "group": "DL",
-      "country": "KR",
-      "career_url": "https://www.dlholdings.co.kr/ko/careers/careersInfo.do",
-      "career_scope": "group_guide",
-      "mode": "link_only",
-      "pay_raw_count": 17,
-      "finance_count": 0,
-      "benefit_postings": null
-    },
-    {
-      "id": "kr:1101117736858",
-      "name": "디엘케미칼(주)",
-      "group": "DL",
-      "country": "KR",
-      "career_url": "https://www.dlholdings.co.kr/ko/careers/careersInfo.do",
-      "career_scope": "group_guide",
-      "mode": "link_only",
-      "pay_raw_count": 14,
       "finance_count": 0,
       "benefit_postings": null
     },

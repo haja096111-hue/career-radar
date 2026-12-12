@@ -2,7 +2,7 @@ name: Dashboard UI preflight
 on:
   pull_request:
     branches: [main]
-    paths: ['index.html', 'app.js', 'tests/dashboard-ui.mjs', 'tests/browser.mjs', 'tests/core-transfer.mjs', 'tests/all-screens.mjs', 'scripts/split_snapshot.py', 'scripts/compact_core.py', 'tests/test_compact_core.py', 'tests/test_split_snapshot.py', 'tests/live.mjs', '.github/workflows/dashboard-ui.yml']
+    paths: ['index.html', 'app.js', 'tests/dashboard-ui.mjs', 'tests/browser.mjs', 'tests/core-transfer.mjs', 'tests/all-screens.mjs', 'scripts/split_snapshot.py', 'scripts/compact_core.py', 'scripts/international_evidence.py', 'tests/test_international_evidence.py', 'data/international-evidence.json', 'tests/test_compact_core.py', 'tests/test_split_snapshot.py', 'tests/live.mjs', '.github/workflows/dashboard-ui.yml']
   workflow_dispatch:
 concurrency:
   group: dashboard-ui-${{ github.event.pull_request.number || github.ref }}

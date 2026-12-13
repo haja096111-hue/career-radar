@@ -8602,6 +8602,42 @@
       "benefit_postings": null
     },
     {
+      "id": "kr:1101116363868",
+      "name": "에이치디건설기계(주)",
+      "group": "HD현대",
+      "country": "KR",
+      "career_url": "https://recruit.hd.com/kr/mainLayout",
+      "career_scope": "group_portal",
+      "mode": "link_only",
+      "pay_raw_count": 20,
+      "finance_count": 6,
+      "benefit_postings": null
+    },
+    {
+      "id": "kr:1801111065811",
+      "name": "에이치디현대마린솔루션(주)",
+      "group": "HD현대",
+      "country": "KR",
+      "career_url": "https://recruit.hd.com/kr/mainLayout",
+      "career_scope": "group_portal",
+      "mode": "link_only",
+      "pay_raw_count": 16,
+      "finance_count": 4,
+      "benefit_postings": null
+    },
+    {
+      "id": "kr:1942110048381",
+      "name": "에이치디현대마린엔진(주)",
+      "group": "HD현대",
+      "country": "KR",
+      "career_url": "https://recruit.hd.com/kr/mainLayout",
+      "career_scope": "group_portal",
+      "mode": "link_only",
+      "pay_raw_count": 17,
+      "finance_count": 6,
+      "benefit_postings": null
+    },
+    {
       "id": "kr:1101111081093",
       "name": "(주)대림",
       "group": "DL",
@@ -8698,18 +8734,6 @@
       "benefit_postings": null
     },
     {
-      "id": "kr:1101116363868",
-      "name": "에이치디건설기계(주)",
-      "group": "HD현대",
-      "country": "KR",
-      "career_url": "https://recruit.hd.com/kr/mainLayout",
-      "career_scope": "group_portal",
-      "mode": "link_only",
-      "pay_raw_count": 20,
-      "finance_count": 0,
-      "benefit_postings": null
-    },
-    {
       "id": "kr:1311110744639",
       "name": "에이치디하이드로젠(주)",
       "group": "HD현대",
@@ -8734,18 +8758,6 @@
       "benefit_postings": null
     },
     {
-      "id": "kr:1801111065811",
-      "name": "에이치디현대마린솔루션(주)",
-      "group": "HD현대",
-      "country": "KR",
-      "career_url": "https://recruit.hd.com/kr/mainLayout",
-      "career_scope": "group_portal",
-      "mode": "link_only",
-      "pay_raw_count": 16,
-      "finance_count": 0,
-      "benefit_postings": null
-    },
-    {
       "id": "kr:1801111430113",
       "name": "에이치디현대마린솔루션테크(주)",
       "group": "HD현대",
@@ -8754,18 +8766,6 @@
       "career_scope": "group_portal",
       "mode": "link_only",
       "pay_raw_count": 6,
-      "finance_count": 0,
-      "benefit_postings": null
-    },
-    {
-      "id": "kr:1942110048381",
-      "name": "에이치디현대마린엔진(주)",
-      "group": "HD현대",
-      "country": "KR",
-      "career_url": "https://recruit.hd.com/kr/mainLayout",
-      "career_scope": "group_portal",
-      "mode": "link_only",
-      "pay_raw_count": 17,
       "finance_count": 0,
       "benefit_postings": null
     },

@@ -3,7 +3,7 @@
   "states": {
     "lever:zoox": {
       "status": "success",
-      "last_success_at": "2026-12-12T19:31:01.687167+09:00",
+      "last_success_at": "2026-12-14T19:43:13.295340+09:00",
       "raw_count": 259,
       "count": 163,
       "salary_count": 148,
@@ -14,9 +14,9 @@
     },
     "lever:woven-by-toyota": {
       "status": "success",
-      "last_success_at": "2026-12-12T19:31:01.687167+09:00",
-      "raw_count": 150,
-      "count": 72,
+      "last_success_at": "2026-12-14T19:43:13.295340+09:00",
+      "raw_count": 157,
+      "count": 73,
       "salary_count": 0,
       "benefit_schema": 1,
       "benefit_count": 0,
@@ -25,7 +25,7 @@
     },
     "lever:palantir": {
       "status": "success",
-      "last_success_at": "2026-12-12T19:31:01.687167+09:00",
+      "last_success_at": "2026-12-14T19:43:13.295340+09:00",
       "raw_count": 309,
       "count": 186,
       "salary_count": 0,
@@ -52,7 +52,7 @@
     },
     "lever:mujininc": {
       "status": "success",
-      "last_success_at": "2026-12-12T19:31:01.687167+09:00",
+      "last_success_at": "2026-12-14T19:43:13.295340+09:00",
       "raw_count": 88,
       "count": 39,
       "salary_count": 0,
@@ -63,7 +63,7 @@
     },
     "lever:anybotics": {
       "status": "success",
-      "last_success_at": "2026-12-12T19:31:01.687167+09:00",
+      "last_success_at": "2026-12-14T19:43:13.295340+09:00",
       "raw_count": 29,
       "count": 12,
       "salary_count": 1,
@@ -74,7 +74,7 @@
     },
     "lever:osaro": {
       "status": "success",
-      "last_success_at": "2026-12-12T19:31:01.687167+09:00",
+      "last_success_at": "2026-12-14T19:43:13.295340+09:00",
       "raw_count": 11,
       "count": 11,
       "salary_count": 9,
@@ -85,7 +85,7 @@
     },
     "lever:tri": {
       "status": "success",
-      "last_success_at": "2026-12-12T19:31:01.687167+09:00",
+      "last_success_at": "2026-12-14T19:43:13.295340+09:00",
       "raw_count": 53,
       "count": 28,
       "salary_count": 0,
@@ -96,7 +96,7 @@
     },
     "lever:weride": {
       "status": "success",
-      "last_success_at": "2026-12-12T19:31:01.687167+09:00",
+      "last_success_at": "2026-12-14T19:43:13.295340+09:00",
       "raw_count": 4,
       "count": 3,
       "salary_count": 0,
@@ -107,7 +107,7 @@
     },
     "lever:capstan-medical": {
       "status": "success",
-      "last_success_at": "2026-12-12T19:31:01.687167+09:00",
+      "last_success_at": "2026-12-14T19:43:13.295340+09:00",
       "raw_count": 27,
       "count": 24,
       "salary_count": 0,
@@ -118,7 +118,7 @@
     },
     "lever:solestial": {
       "status": "success",
-      "last_success_at": "2026-12-12T19:31:01.687167+09:00",
+      "last_success_at": "2026-12-14T19:43:13.295340+09:00",
       "raw_count": 8,
       "count": 7,
       "salary_count": 0,
@@ -3166,19 +3166,6 @@
         "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
       },
       {
-        "id": "woven-by-toyota:19eba664-5273-4221-831c-e27a8266a4f7",
-        "company": "Woven by Toyota",
-        "title": "AI Engineer, Driver Workload Estimation",
-        "location": "Tokyo",
-        "country": "JP",
-        "employment": "Employee",
-        "workplace": "hybrid",
-        "salary_range": null,
-        "benefit_mentions": [],
-        "url": "https://jobs.lever.co/woven-by-toyota/19eba664-5273-4221-831c-e27a8266a4f7",
-        "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
-      },
-      {
         "id": "woven-by-toyota:f2f87d9d-d94d-42fe-90ae-4f39047508f7",
         "company": "Woven by Toyota",
         "title": "AI Platform Engineer (MLOps/LLMOps)",
@@ -3215,6 +3202,19 @@
         "salary_range": null,
         "benefit_mentions": [],
         "url": "https://jobs.lever.co/woven-by-toyota/32514b0d-47b7-45d8-b62a-3910e7bd22f1",
+        "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
+      },
+      {
+        "id": "woven-by-toyota:f33cfa8f-2368-4d2d-919f-eca2ac1a0880",
+        "company": "Woven by Toyota",
+        "title": "Assistant Manager, Circular Economy Operations, Test Course Operations",
+        "location": "Susono, Shizuoka",
+        "country": "JP",
+        "employment": "Employee",
+        "workplace": "hybrid",
+        "salary_range": null,
+        "benefit_mentions": [],
+        "url": "https://jobs.lever.co/woven-by-toyota/f33cfa8f-2368-4d2d-919f-eca2ac1a0880",
         "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
       },
       {
@@ -3891,6 +3891,19 @@
         "salary_range": null,
         "benefit_mentions": [],
         "url": "https://jobs.lever.co/woven-by-toyota/57330e8d-5053-4901-95a2-432f68f9bb56",
+        "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
+      },
+      {
+        "id": "woven-by-toyota:32f2ac1a-479a-4b89-a7a6-c77d504246c8",
+        "company": "Woven by Toyota",
+        "title": "サーキュラーエコノミー・オペレーション推進 アシスタントマネジャー・Test Course Operations",
+        "location": "静岡県裾野市",
+        "country": null,
+        "employment": "正社員",
+        "workplace": "hybrid",
+        "salary_range": null,
+        "benefit_mentions": [],
+        "url": "https://jobs.lever.co/woven-by-toyota/32f2ac1a-479a-4b89-a7a6-c77d504246c8",
         "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
       },
       {
@@ -8638,6 +8651,90 @@
       "benefit_postings": null
     },
     {
+      "id": "kr:2054110003915",
+      "name": "에이치디현대삼호(주)",
+      "group": "HD현대",
+      "country": "KR",
+      "career_url": "https://recruit.hd.com/kr/mainLayout",
+      "career_scope": "group_portal",
+      "mode": "link_only",
+      "pay_raw_count": 20,
+      "finance_count": 1,
+      "benefit_postings": null
+    },
+    {
+      "id": "kr:1101116265410",
+      "name": "에이치디현대에너지솔루션(주)",
+      "group": "HD현대",
+      "country": "KR",
+      "career_url": "https://recruit.hd.com/kr/mainLayout",
+      "career_scope": "group_portal",
+      "mode": "link_only",
+      "pay_raw_count": 16,
+      "finance_count": 6,
+      "benefit_postings": null
+    },
+    {
+      "id": "kr:2301110042146",
+      "name": "에이치디현대엠엔에스(주)",
+      "group": "HD현대",
+      "country": "KR",
+      "career_url": "https://recruit.hd.com/kr/mainLayout",
+      "career_scope": "group_portal",
+      "mode": "link_only",
+      "pay_raw_count": 3,
+      "finance_count": 1,
+      "benefit_postings": null
+    },
+    {
+      "id": "kr:1101110090558",
+      "name": "에이치디현대오일뱅크(주)",
+      "group": "HD현대",
+      "country": "KR",
+      "career_url": "https://recruit.hd.com/kr/mainLayout",
+      "career_scope": "group_portal",
+      "mode": "link_only",
+      "pay_raw_count": 15,
+      "finance_count": 6,
+      "benefit_postings": null
+    },
+    {
+      "id": "kr:1101116363850",
+      "name": "에이치디현대일렉트릭(주)",
+      "group": "HD현대",
+      "country": "KR",
+      "career_url": "https://recruit.hd.com/kr/mainLayout",
+      "career_scope": "group_portal",
+      "mode": "link_only",
+      "pay_raw_count": 17,
+      "finance_count": 4,
+      "benefit_postings": null
+    },
+    {
+      "id": "kr:2301110312741",
+      "name": "에이치디현대중공업(주)",
+      "group": "HD현대",
+      "country": "KR",
+      "career_url": "https://recruit.hd.com/kr/mainLayout",
+      "career_scope": "group_portal",
+      "mode": "link_only",
+      "pay_raw_count": 20,
+      "finance_count": 6,
+      "benefit_postings": null
+    },
+    {
+      "id": "kr:1614110031472",
+      "name": "에이치디현대케미칼(주)",
+      "group": "HD현대",
+      "country": "KR",
+      "career_url": "https://recruit.hd.com/kr/mainLayout",
+      "career_scope": "group_portal",
+      "mode": "link_only",
+      "pay_raw_count": 17,
+      "finance_count": 1,
+      "benefit_postings": null
+    },
+    {
       "id": "kr:1101111081093",
       "name": "(주)대림",
       "group": "DL",
@@ -8782,18 +8879,6 @@
       "benefit_postings": null
     },
     {
-      "id": "kr:2054110003915",
-      "name": "에이치디현대삼호(주)",
-      "group": "HD현대",
-      "country": "KR",
-      "career_url": "https://recruit.hd.com/kr/mainLayout",
-      "career_scope": "group_portal",
-      "mode": "link_only",
-      "pay_raw_count": 20,
-      "finance_count": 0,
-      "benefit_postings": null
-    },
-    {
       "id": "kr:1614110027067",
       "name": "에이치디현대쉘베이스오일(주)",
       "group": "HD현대",
@@ -8802,18 +8887,6 @@
       "career_scope": "group_portal",
       "mode": "link_only",
       "pay_raw_count": 6,
-      "finance_count": 0,
-      "benefit_postings": null
-    },
-    {
-      "id": "kr:1101116265410",
-      "name": "에이치디현대에너지솔루션(주)",
-      "group": "HD현대",
-      "country": "KR",
-      "career_url": "https://recruit.hd.com/kr/mainLayout",
-      "career_scope": "group_portal",
-      "mode": "link_only",
-      "pay_raw_count": 16,
       "finance_count": 0,
       "benefit_postings": null
     },
@@ -8830,18 +8903,6 @@
       "benefit_postings": null
     },
     {
-      "id": "kr:2301110042146",
-      "name": "에이치디현대엠엔에스(주)",
-      "group": "HD현대",
-      "country": "KR",
-      "career_url": "https://recruit.hd.com/kr/mainLayout",
-      "career_scope": "group_portal",
-      "mode": "link_only",
-      "pay_raw_count": 3,
-      "finance_count": 0,
-      "benefit_postings": null
-    },
-    {
       "id": "kr:1614110036258",
       "name": "에이치디현대오씨아이(주)",
       "group": "HD현대",
@@ -8850,18 +8911,6 @@
       "career_scope": "group_portal",
       "mode": "link_only",
       "pay_raw_count": 6,
-      "finance_count": 0,
-      "benefit_postings": null
-    },
-    {
-      "id": "kr:1101110090558",
-      "name": "에이치디현대오일뱅크(주)",
-      "group": "HD현대",
-      "country": "KR",
-      "career_url": "https://recruit.hd.com/kr/mainLayout",
-      "career_scope": "group_portal",
-      "mode": "link_only",
-      "pay_raw_count": 15,
       "finance_count": 0,
       "benefit_postings": null
     },
@@ -8886,42 +8935,6 @@
       "career_scope": "group_portal",
       "mode": "link_only",
       "pay_raw_count": 6,
-      "finance_count": 0,
-      "benefit_postings": null
-    },
-    {
-      "id": "kr:1101116363850",
-      "name": "에이치디현대일렉트릭(주)",
-      "group": "HD현대",
-      "country": "KR",
-      "career_url": "https://recruit.hd.com/kr/mainLayout",
-      "career_scope": "group_portal",
-      "mode": "link_only",
-      "pay_raw_count": 17,
-      "finance_count": 0,
-      "benefit_postings": null
-    },
-    {
-      "id": "kr:2301110312741",
-      "name": "에이치디현대중공업(주)",
-      "group": "HD현대",
-      "country": "KR",
-      "career_url": "https://recruit.hd.com/kr/mainLayout",
-      "career_scope": "group_portal",
-      "mode": "link_only",
-      "pay_raw_count": 20,
-      "finance_count": 0,
-      "benefit_postings": null
-    },
-    {
-      "id": "kr:1614110031472",
-      "name": "에이치디현대케미칼(주)",
-      "group": "HD현대",
-      "country": "KR",
-      "career_url": "https://recruit.hd.com/kr/mainLayout",
-      "career_scope": "group_portal",
-      "mode": "link_only",
-      "pay_raw_count": 17,
       "finance_count": 0,
       "benefit_postings": null
     },
@@ -9495,7 +9508,7 @@
       "career_url": "https://jobs.lever.co/woven-by-toyota",
       "career_scope": "official_ats",
       "mode": "auto_verified",
-      "posting_count": 72,
+      "posting_count": 73,
       "salary_range_count": 0,
       "benefit_postings": 0
     },

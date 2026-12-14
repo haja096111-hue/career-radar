@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "bytes": 2018772,
+  "sha256": "cce3bc90902cd78709ac235d98413c0b4f4162d0056d6ceebadf06b883d3a8ba",
+  "parts": [
+    {
+      "file": "part-0000-06a8af474d851d3808e33134.gz",
+      "bytes": 2018772,
+      "packed_bytes": 130361,
+      "sha256": "cce3bc90902cd78709ac235d98413c0b4f4162d0056d6ceebadf06b883d3a8ba",
+      "packed_sha256": "06a8af474d851d3808e33134b0c770362c7ee0d7e05b67a2436c29629de77690"
+    }
+  ]
+}

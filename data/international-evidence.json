@@ -3,10 +3,10 @@
   "states": {
     "lever:zoox": {
       "status": "success",
-      "last_success_at": "2026-12-14T19:43:13.295340+09:00",
-      "raw_count": 259,
-      "count": 163,
-      "salary_count": 148,
+      "last_success_at": "2026-12-16T01:46:38.071090+09:00",
+      "raw_count": 260,
+      "count": 162,
+      "salary_count": 147,
       "benefit_schema": 1,
       "benefit_count": 0,
       "complete": true,
@@ -14,8 +14,8 @@
     },
     "lever:woven-by-toyota": {
       "status": "success",
-      "last_success_at": "2026-12-14T19:43:13.295340+09:00",
-      "raw_count": 157,
+      "last_success_at": "2026-12-16T01:46:38.071090+09:00",
+      "raw_count": 154,
       "count": 73,
       "salary_count": 0,
       "benefit_schema": 1,
@@ -25,9 +25,9 @@
     },
     "lever:palantir": {
       "status": "success",
-      "last_success_at": "2026-12-14T19:43:13.295340+09:00",
-      "raw_count": 309,
-      "count": 186,
+      "last_success_at": "2026-12-16T01:46:38.071090+09:00",
+      "raw_count": 312,
+      "count": 188,
       "salary_count": 0,
       "benefit_schema": 1,
       "benefit_count": 0,
@@ -52,7 +52,7 @@
     },
     "lever:mujininc": {
       "status": "success",
-      "last_success_at": "2026-12-14T19:43:13.295340+09:00",
+      "last_success_at": "2026-12-16T01:46:38.071090+09:00",
       "raw_count": 88,
       "count": 39,
       "salary_count": 0,
@@ -63,8 +63,8 @@
     },
     "lever:anybotics": {
       "status": "success",
-      "last_success_at": "2026-12-14T19:43:13.295340+09:00",
-      "raw_count": 29,
+      "last_success_at": "2026-12-16T01:46:38.071090+09:00",
+      "raw_count": 28,
       "count": 12,
       "salary_count": 1,
       "benefit_schema": 1,
@@ -74,7 +74,7 @@
     },
     "lever:osaro": {
       "status": "success",
-      "last_success_at": "2026-12-14T19:43:13.295340+09:00",
+      "last_success_at": "2026-12-16T01:46:38.071090+09:00",
       "raw_count": 11,
       "count": 11,
       "salary_count": 9,
@@ -85,7 +85,7 @@
     },
     "lever:tri": {
       "status": "success",
-      "last_success_at": "2026-12-14T19:43:13.295340+09:00",
+      "last_success_at": "2026-12-16T01:46:38.071090+09:00",
       "raw_count": 53,
       "count": 28,
       "salary_count": 0,
@@ -96,7 +96,7 @@
     },
     "lever:weride": {
       "status": "success",
-      "last_success_at": "2026-12-14T19:43:13.295340+09:00",
+      "last_success_at": "2026-12-16T01:46:38.071090+09:00",
       "raw_count": 4,
       "count": 3,
       "salary_count": 0,
@@ -107,7 +107,7 @@
     },
     "lever:capstan-medical": {
       "status": "success",
-      "last_success_at": "2026-12-14T19:43:13.295340+09:00",
+      "last_success_at": "2026-12-16T01:46:38.071090+09:00",
       "raw_count": 27,
       "count": 24,
       "salary_count": 0,
@@ -118,12 +118,12 @@
     },
     "lever:solestial": {
       "status": "success",
-      "last_success_at": "2026-12-14T19:43:13.295340+09:00",
-      "raw_count": 8,
-      "count": 7,
+      "last_success_at": "2026-12-16T01:46:38.071090+09:00",
+      "raw_count": 7,
+      "count": 6,
       "salary_count": 0,
       "benefit_schema": 1,
-      "benefit_count": 7,
+      "benefit_count": 6,
       "complete": true,
       "source": "https://jobs.lever.co/solestial"
     }
@@ -369,8 +369,8 @@
         "employment": "Full-time",
         "workplace": "onsite",
         "salary_range": {
-          "min": 173000,
-          "max": 191000,
+          "min": 138000,
+          "max": 192000,
           "currency": "USD",
           "interval": "per-year-salary",
           "scope": "공고 명시 범위 · 실제 지급 연봉 아님"
@@ -2846,25 +2846,6 @@
         "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
       },
       {
-        "id": "zoox:bdeeba8c-947d-474d-9d90-d788d09d0ce6",
-        "company": "Zoox (Amazon 계열)",
-        "title": "Staff/Senior Staff Software Engineer - Product Security",
-        "location": "Foster City, CA",
-        "country": "US",
-        "employment": "Full-time",
-        "workplace": "hybrid",
-        "salary_range": {
-          "min": 292000,
-          "max": 375000,
-          "currency": "USD",
-          "interval": "per-year-salary",
-          "scope": "공고 명시 범위 · 실제 지급 연봉 아님"
-        },
-        "benefit_mentions": [],
-        "url": "https://jobs.lever.co/zoox/bdeeba8c-947d-474d-9d90-d788d09d0ce6",
-        "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
-      },
-      {
         "id": "zoox:80d07c0a-731c-45df-bb69-4ee5e18ea1b0",
         "company": "Zoox (Amazon 계열)",
         "title": "Strategic Sourcing Manager, Mechanical Components",
@@ -3013,7 +2994,7 @@
       {
         "id": "zoox:80d8492a-0cf3-41d8-b381-5c0014874e59",
         "company": "Zoox (Amazon 계열)",
-        "title": "Team Lead, Vehicle Technicians",
+        "title": "Team Lead, Vehicle Technicians (1st Shift)",
         "location": "San Francisco, CA",
         "country": "US",
         "employment": "Full-time",
@@ -3166,16 +3147,16 @@
         "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
       },
       {
-        "id": "woven-by-toyota:f2f87d9d-d94d-42fe-90ae-4f39047508f7",
+        "id": "woven-by-toyota:19eba664-5273-4221-831c-e27a8266a4f7",
         "company": "Woven by Toyota",
-        "title": "AI Platform Engineer (MLOps/LLMOps)",
+        "title": "AI Engineer, Driver Workload Estimation",
         "location": "Tokyo",
         "country": "JP",
         "employment": "Employee",
         "workplace": "hybrid",
         "salary_range": null,
         "benefit_mentions": [],
-        "url": "https://jobs.lever.co/woven-by-toyota/f2f87d9d-d94d-42fe-90ae-4f39047508f7",
+        "url": "https://jobs.lever.co/woven-by-toyota/19eba664-5273-4221-831c-e27a8266a4f7",
         "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
       },
       {
@@ -5089,6 +5070,32 @@
         "salary_range": null,
         "benefit_mentions": [],
         "url": "https://jobs.lever.co/palantir/c44510a1-9537-4c52-ae81-51546979fe47",
+        "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
+      },
+      {
+        "id": "palantir:8ed92b23-7e85-4659-84fb-87229d35632c",
+        "company": "Palantir Technologies",
+        "title": "Full Stack Software Engineer - Sovereign AI Platform",
+        "location": "New York, NY",
+        "country": "US",
+        "employment": "Full-time",
+        "workplace": "hybrid",
+        "salary_range": null,
+        "benefit_mentions": [],
+        "url": "https://jobs.lever.co/palantir/8ed92b23-7e85-4659-84fb-87229d35632c",
+        "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
+      },
+      {
+        "id": "palantir:ed33f634-71ca-47d4-89c0-9bb1eaea1878",
+        "company": "Palantir Technologies",
+        "title": "Full Stack Software Engineer - Sovereign AI Platform",
+        "location": "London, United Kingdom",
+        "country": "GB",
+        "employment": "Full-time",
+        "workplace": "hybrid",
+        "salary_range": null,
+        "benefit_mentions": [],
+        "url": "https://jobs.lever.co/palantir/ed33f634-71ca-47d4-89c0-9bb1eaea1878",
         "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
       },
       {
@@ -7565,6 +7572,19 @@
         "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
       },
       {
+        "id": "tri:b2bed6be-16bd-48ee-ba71-215307fa2ab8",
+        "company": "Toyota Research Institute",
+        "title": "Robotics Intern, Program Management and Operations",
+        "location": "Cambridge, MA",
+        "country": "US",
+        "employment": "Intern",
+        "workplace": "hybrid",
+        "salary_range": null,
+        "benefit_mentions": [],
+        "url": "https://jobs.lever.co/tri/b2bed6be-16bd-48ee-ba71-215307fa2ab8",
+        "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
+      },
+      {
         "id": "tri:4f1efb39-385b-4ff9-8e82-1459a6b22628",
         "company": "Toyota Research Institute",
         "title": "Robotics Intern, Prototyping and Research Operations",
@@ -7575,19 +7595,6 @@
         "salary_range": null,
         "benefit_mentions": [],
         "url": "https://jobs.lever.co/tri/4f1efb39-385b-4ff9-8e82-1459a6b22628",
-        "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
-      },
-      {
-        "id": "tri:b2bed6be-16bd-48ee-ba71-215307fa2ab8",
-        "company": "Toyota Research Institute",
-        "title": "Robotics Intern, Prototyping and Robotics Operations",
-        "location": "Cambridge, MA",
-        "country": "US",
-        "employment": "Intern",
-        "workplace": "hybrid",
-        "salary_range": null,
-        "benefit_mentions": [],
-        "url": "https://jobs.lever.co/tri/b2bed6be-16bd-48ee-ba71-215307fa2ab8",
         "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
       },
       {
@@ -8104,21 +8111,6 @@
     ],
     "solestial": [
       {
-        "id": "solestial:1e9c7940-f17d-44ab-bf94-ecad27eab14a",
-        "company": "Solestial",
-        "title": "Facilities & Equipment Technician",
-        "location": "1121 West Warner Rd; Tempe, AZ 85284",
-        "country": "US",
-        "employment": "Full-time",
-        "workplace": "onsite",
-        "salary_range": null,
-        "benefit_mentions": [
-          "health_insurance"
-        ],
-        "url": "https://jobs.lever.co/solestial/1e9c7940-f17d-44ab-bf94-ecad27eab14a",
-        "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
-      },
-      {
         "id": "solestial:60cb5712-b4d4-4e5b-9858-7c18d560698d",
         "company": "Solestial",
         "title": "Mechatronics Engineer – Solar Manufacturing Equipment",
@@ -8483,6 +8475,18 @@
       "benefit_postings": null
     },
     {
+      "id": "kr:1101118651633",
+      "name": "동국제강(주)",
+      "group": "동국제강",
+      "country": "KR",
+      "career_url": "https://www.dongkuksteel.com/ko/recruit/index",
+      "career_scope": "single_company",
+      "mode": "link_only",
+      "pay_raw_count": 10,
+      "finance_count": 0,
+      "benefit_postings": null
+    },
+    {
       "id": "kr:1942110000125",
       "name": "현대위아(주)",
       "group": "현대자동차",
@@ -8501,18 +8505,6 @@
       "country": "KR",
       "career_url": "https://careers.koreazinc.co.kr/",
       "career_scope": "company_name_match",
-      "mode": "link_only",
-      "pay_raw_count": 0,
-      "finance_count": 0,
-      "benefit_postings": null
-    },
-    {
-      "id": "kr:1101118651633",
-      "name": "동국제강(주)",
-      "group": "동국제강",
-      "country": "KR",
-      "career_url": "https://www.dongkuksteel.com/ko/recruit/index",
-      "career_scope": "single_company",
       "mode": "link_only",
       "pay_raw_count": 0,
       "finance_count": 0,
@@ -8747,6 +8739,42 @@
       "benefit_postings": null
     },
     {
+      "id": "kr:1101110013774",
+      "name": "(주)두산",
+      "group": "두산",
+      "country": "KR",
+      "career_url": "https://career.doosan.com/dsp/sa/RecList.jsp",
+      "career_scope": "group_portal",
+      "mode": "link_only",
+      "pay_raw_count": 18,
+      "finance_count": 0,
+      "benefit_postings": null
+    },
+    {
+      "id": "kr:1345110308129",
+      "name": "(주)두산모빌리티이노베이션",
+      "group": "두산",
+      "country": "KR",
+      "career_url": "https://career.doosan.com/dsp/sa/RecList.jsp",
+      "career_scope": "group_portal",
+      "mode": "link_only",
+      "pay_raw_count": 5,
+      "finance_count": 0,
+      "benefit_postings": null
+    },
+    {
+      "id": "kr:1311110082427",
+      "name": "(주)두산테스나",
+      "group": "두산",
+      "country": "KR",
+      "career_url": "https://career.doosan.com/dsp/sa/RecList.jsp",
+      "career_scope": "group_portal",
+      "mode": "link_only",
+      "pay_raw_count": 15,
+      "finance_count": 0,
+      "benefit_postings": null
+    },
+    {
       "id": "kr:2062110084976",
       "name": "금오도해상풍력(주)",
       "group": "DL",
@@ -8771,6 +8799,30 @@
       "benefit_postings": null
     },
     {
+      "id": "kr:1101118651659",
+      "name": "동국씨엠(주)",
+      "group": "동국제강",
+      "country": "KR",
+      "career_url": "https://www.dongkuk.com/ko/recruit/index",
+      "career_scope": "group_guide",
+      "mode": "link_only",
+      "pay_raw_count": 10,
+      "finance_count": 0,
+      "benefit_postings": null
+    },
+    {
+      "id": "kr:1101110031338",
+      "name": "동국홀딩스(주)",
+      "group": "동국제강",
+      "country": "KR",
+      "career_url": "https://www.dongkuk.com/ko/recruit/index",
+      "career_scope": "group_guide",
+      "mode": "link_only",
+      "pay_raw_count": 13,
+      "finance_count": 0,
+      "benefit_postings": null
+    },
+    {
       "id": "kr:1101115798272",
       "name": "두산로보틱스(주)",
       "group": "두산",
@@ -8779,6 +8831,42 @@
       "career_scope": "group_portal",
       "mode": "link_only",
       "pay_raw_count": 15,
+      "finance_count": 0,
+      "benefit_postings": null
+    },
+    {
+      "id": "kr:1311110711860",
+      "name": "두산리사이클솔루션(주)",
+      "group": "두산",
+      "country": "KR",
+      "career_url": "https://career.doosan.com/dsp/sa/RecList.jsp",
+      "career_scope": "group_portal",
+      "mode": "link_only",
+      "pay_raw_count": 3,
+      "finance_count": 0,
+      "benefit_postings": null
+    },
+    {
+      "id": "kr:1942110376328",
+      "name": "두산모트롤(주)",
+      "group": "두산",
+      "country": "KR",
+      "career_url": "https://career.doosan.com/dsp/sa/RecList.jsp",
+      "career_scope": "group_portal",
+      "mode": "link_only",
+      "pay_raw_count": 6,
+      "finance_count": 0,
+      "benefit_postings": null
+    },
+    {
+      "id": "kr:1101115402237",
+      "name": "두산밥캣(주)",
+      "group": "두산",
+      "country": "KR",
+      "career_url": "https://career.doosan.com/dsp/sa/RecList.jsp",
+      "career_scope": "group_portal",
+      "mode": "link_only",
+      "pay_raw_count": 12,
       "finance_count": 0,
       "benefit_postings": null
     },
@@ -8827,6 +8915,18 @@
       "career_scope": "group_guide",
       "mode": "link_only",
       "pay_raw_count": 3,
+      "finance_count": 0,
+      "benefit_postings": null
+    },
+    {
+      "id": "kr:1760110020145",
+      "name": "아주스틸(주)",
+      "group": "동국제강",
+      "country": "KR",
+      "career_url": "https://www.dongkuk.com/ko/recruit/index",
+      "career_scope": "group_guide",
+      "mode": "link_only",
+      "pay_raw_count": 13,
       "finance_count": 0,
       "benefit_postings": null
     },
@@ -8987,6 +9087,18 @@
       "benefit_postings": null
     },
     {
+      "id": "kr:1801110001973",
+      "name": "인터지스(주)",
+      "group": "동국제강",
+      "country": "KR",
+      "career_url": "https://www.dongkuk.com/ko/recruit/index",
+      "career_scope": "group_guide",
+      "mode": "link_only",
+      "pay_raw_count": 14,
+      "finance_count": 0,
+      "benefit_postings": null
+    },
+    {
       "id": "kr:2844110050771",
       "name": "포천파워(주)",
       "group": "DL",
@@ -9028,42 +9140,6 @@
       "group": "롯데",
       "country": "KR",
       "career_url": "https://recruit.lotte.co.kr/",
-      "career_scope": "group_portal",
-      "mode": "link_only",
-      "pay_raw_count": 0,
-      "finance_count": 0,
-      "benefit_postings": null
-    },
-    {
-      "id": "kr:1101110013774",
-      "name": "(주)두산",
-      "group": "두산",
-      "country": "KR",
-      "career_url": "https://career.doosan.com/dsp/sa/RecList.jsp",
-      "career_scope": "group_portal",
-      "mode": "link_only",
-      "pay_raw_count": 0,
-      "finance_count": 0,
-      "benefit_postings": null
-    },
-    {
-      "id": "kr:1345110308129",
-      "name": "(주)두산모빌리티이노베이션",
-      "group": "두산",
-      "country": "KR",
-      "career_url": "https://career.doosan.com/dsp/sa/RecList.jsp",
-      "career_scope": "group_portal",
-      "mode": "link_only",
-      "pay_raw_count": 0,
-      "finance_count": 0,
-      "benefit_postings": null
-    },
-    {
-      "id": "kr:1311110082427",
-      "name": "(주)두산테스나",
-      "group": "두산",
-      "country": "KR",
-      "career_url": "https://career.doosan.com/dsp/sa/RecList.jsp",
       "career_scope": "group_portal",
       "mode": "link_only",
       "pay_raw_count": 0,
@@ -9407,98 +9483,14 @@
       "benefit_postings": null
     },
     {
-      "id": "kr:1101110658637",
-      "name": "(주)포스코디엑스",
-      "group": "포스코",
-      "country": "KR",
-      "career_url": "https://recruit.posco.com/",
-      "career_scope": "group_portal",
-      "mode": "link_only",
-      "pay_raw_count": 0,
-      "finance_count": 0,
-      "benefit_postings": null
-    },
-    {
-      "id": "kr:1615110269609",
-      "name": "(주)포스코모빌리티솔루션",
-      "group": "포스코",
-      "country": "KR",
-      "career_url": "https://recruit.posco.com/",
-      "career_scope": "group_portal",
-      "mode": "link_only",
-      "pay_raw_count": 0,
-      "finance_count": 0,
-      "benefit_postings": null
-    },
-    {
-      "id": "kr:1314110060766",
-      "name": "(주)포스코에스피",
-      "group": "포스코",
-      "country": "KR",
-      "career_url": "https://recruit.posco.com/",
-      "career_scope": "group_portal",
-      "mode": "link_only",
-      "pay_raw_count": 0,
-      "finance_count": 0,
-      "benefit_postings": null
-    },
-    {
-      "id": "kr:2046110038977",
-      "name": "(주)포스코엠씨머티리얼즈",
-      "group": "포스코",
-      "country": "KR",
-      "career_url": "https://recruit.posco.com/",
-      "career_scope": "group_portal",
-      "mode": "link_only",
-      "pay_raw_count": 0,
-      "finance_count": 0,
-      "benefit_postings": null
-    },
-    {
-      "id": "kr:1746110000866",
-      "name": "(주)포스코엠텍",
-      "group": "포스코",
-      "country": "KR",
-      "career_url": "https://recruit.posco.com/",
-      "career_scope": "group_portal",
-      "mode": "link_only",
-      "pay_raw_count": 0,
-      "finance_count": 0,
-      "benefit_postings": null
-    },
-    {
-      "id": "kr:1101110739841",
-      "name": "(주)포스코와이드",
-      "group": "포스코",
-      "country": "KR",
-      "career_url": "https://recruit.posco.com/",
-      "career_scope": "group_portal",
-      "mode": "link_only",
-      "pay_raw_count": 0,
-      "finance_count": 0,
-      "benefit_postings": null
-    },
-    {
-      "id": "kr:1746110002979",
-      "name": "(주)포스코이앤씨",
-      "group": "포스코",
-      "country": "KR",
-      "career_url": "https://recruit.posco.com/",
-      "career_scope": "group_portal",
-      "mode": "link_only",
-      "pay_raw_count": 0,
-      "finance_count": 0,
-      "benefit_postings": null
-    },
-    {
       "id": "lever:zoox",
       "name": "Zoox (Amazon 계열)",
       "country": null,
       "career_url": "https://jobs.lever.co/zoox",
       "career_scope": "official_ats",
       "mode": "auto_verified",
-      "posting_count": 163,
-      "salary_range_count": 148,
+      "posting_count": 162,
+      "salary_range_count": 147,
       "benefit_postings": 0
     },
     {
@@ -9519,7 +9511,7 @@
       "career_url": "https://jobs.lever.co/palantir",
       "career_scope": "official_ats",
       "mode": "auto_verified",
-      "posting_count": 186,
+      "posting_count": 188,
       "salary_range_count": 0,
       "benefit_postings": 0
     },
@@ -9596,9 +9588,9 @@
       "career_url": "https://jobs.lever.co/solestial",
       "career_scope": "official_ats",
       "mode": "auto_verified",
-      "posting_count": 7,
+      "posting_count": 6,
       "salary_range_count": 0,
-      "benefit_postings": 7
+      "benefit_postings": 6
     }
   ]
 }

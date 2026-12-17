@@ -32,6 +32,7 @@ jobs:
         run: |
           git fetch origin main
           git diff --exit-code origin/main HEAD -- data config recommendation.js ':(exclude)data/international-evidence.json' ':(exclude)config/official-company-evidence.json' ':(exclude)data/canonical-jobs/**' ':(exclude)data/jobs.json'
+          # Check current main, including changes merged after this candidate was opened.
           git show origin/main:data/canonical-jobs/manifest.json | cmp - data/canonical-jobs/manifest.json
           if git cat-file -e origin/main:data/jobs.json 2>/dev/null; then git show origin/main:data/jobs.json | cmp - data/jobs.json; fi
           python3 -m scripts.canonical_jobs verify

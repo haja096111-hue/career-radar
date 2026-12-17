@@ -42,6 +42,17 @@ jobs:
           python3 -m scripts.growth --data public/data/jobs.json --validate-only --sqlite public/data/growth.sqlite
           cmp /tmp/expected-jobs.json public/data/jobs.json
           echo 'SHARD ONLY REHEARSAL PASS'
+      - name: Remove only candidate branch tracked mirror after verified archive and rehearsal
+        run: |
+          test "$(git branch --show-current)" = v3.0-shard-only-candidate
+          cmp /tmp/expected-jobs.json data/jobs.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm --cached -- data/jobs.json
+          test -f data/jobs.json
+          git diff --cached --name-status
+          git commit -m "storage: use canonical shards instead of tracked raw compatibility copy"
+          git push origin HEAD:v3.0-shard-only-candidate
       - uses: actions/upload-artifact@v4
         with:
           name: raw-path-reference-audit

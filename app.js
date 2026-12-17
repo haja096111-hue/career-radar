@@ -283,7 +283,36 @@ for(const [k,v] of Object.entries(growthNames))$("growthmetric").append(new Opti
 function growthOptions(id,values){const e=$(id),previous=e.value;e.replaceChildren(...values.map(x=>new Option(x[1],x[0])));if(values.some(x=>x[0]===previous))e.value=previous}
 function growthValue(r){return r.value.toLocaleString("ko-KR",{maximumFractionDigits:2})+" "+r.unit}
 let growthPending=null;
-function ensureGrowth(renderFn,statusId){if(!data.growth_ref||data.growth)return true;const ref=data.growth_ref;if(!/^growth-[a-f0-9]{24}\.json$/.test(ref.file)){ $(statusId).textContent="성장성 데이터 경로 오류";return false; }$(statusId).textContent="성장성 데이터 불러오는 중";if(!growthPending){growthPending=fetch("data/"+ref.file).then(r=>{if(!r.ok)throw Error("growth unavailable");return r.json()}).then(g=>{if(!Array.isArray(g.records)||g.records.length!==ref.count)throw Error("growth mismatch");data={...data,growth:g};return true}).catch(()=>false).finally(()=>{growthPending=null})}growthPending.then(ok=>{if(ok)renderFn();else $(statusId).textContent="성장성 데이터 불러오기 실패 · 메뉴를 다시 선택해 재시도하세요."});return false;}
+// Bounded compressed growth transfer; no additional request during initial startup.
+async function readGrowth(ref){
+ const sha=async bytes=>Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",bytes)),b=>b.toString(16).padStart(2,"0")).join("");
+ const verify=async(bytes,size,hash)=>{
+  if(bytes.byteLength!==size||await sha(bytes)!==hash)throw Error("growth part integrity");
+  return bytes;
+ };
+ const read=async(file)=>{const r=await fetch("data/"+file);if(!r.ok)throw Error("growth unavailable");return new Uint8Array(await r.arrayBuffer())};
+ if(typeof DecompressionStream==="function"&&globalThis.crypto?.subtle&&Array.isArray(ref.parts)){
+  try{
+   if(ref.parts.length<1||ref.parts.length>64||!Number.isInteger(ref.bytes)||ref.bytes<1||ref.bytes>256*1024*1024||!/^[a-f0-9]{64}$/.test(ref.sha256))throw Error("growth manifest");
+   const chunks=await Promise.all(ref.parts.map(async(p,i)=>{
+    const filename=ref.file.slice(0,-5)+"-"+String(i).padStart(3,"0")+".json.gz";
+    if(p.file!==filename||!Number.isInteger(p.bytes)||p.bytes<1||p.bytes>16*1024*1024||!Number.isInteger(p.packed_bytes)||p.packed_bytes<1||p.packed_bytes>16*1024*1024+65536||!/^[a-f0-9]{64}$/.test(p.sha256))throw Error("growth part manifest");
+    const packed=await read(p.file);
+    const bytes=packed[0]===0x1f&&packed[1]===0x8b
+     ?new Uint8Array(await new Response(new Blob([packed]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer()):packed;
+    return verify(bytes,p.bytes,p.sha256);
+   }));
+   if(chunks.reduce((n,x)=>n+x.byteLength,0)!==ref.bytes)throw Error("growth total size");
+   const all=new Uint8Array(ref.bytes);let offset=0;for(const chunk of chunks){all.set(chunk,offset);offset+=chunk.byteLength}
+   await verify(all,ref.bytes,ref.sha256);
+   return JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(all));
+  }catch{/* Older deployment or failed chunk: use the full verified compatibility file. */}
+ }
+ const raw=await read(ref.file);
+ if(ref.sha256&&globalThis.crypto?.subtle)await verify(raw,ref.bytes,ref.sha256);
+ return JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(raw));
+}
+function ensureGrowth(renderFn,statusId){if(!data.growth_ref||data.growth)return true;const ref=data.growth_ref;if(!/^growth-[a-f0-9]{24}\.json$/.test(ref.file)){ $(statusId).textContent="성장성 데이터 경로 오류";return false; }$(statusId).textContent="성장성 데이터 불러오는 중";if(!growthPending){growthPending=readGrowth(ref).then(g=>{if(!Array.isArray(g.records)||g.records.length!==ref.count)throw Error("growth mismatch");data={...data,growth:g};return true}).catch(()=>false).finally(()=>{growthPending=null})}growthPending.then(ok=>{if(ok)renderFn();else $(statusId).textContent="성장성 데이터 불러오기 실패 · 메뉴를 다시 선택해 재시도하세요."});return false;}
 function renderGrowth(){
  if(!ensureGrowth(renderGrowth,"growthstate"))return;
  const g=data.growth||{},rows=g.records||[],q=$("growthquery").value.trim().toLowerCase(),metric=$("growthmetric").value,basis=$("growthbasis").value,root=$("growthmetrics");
@@ -307,12 +336,15 @@ drawWeights();renderPresets();renderDocs();renderTasks();calcPay();calcGpa();cou
 /* V3.0 transport optimization: full core semantics, compatible plain JSON fallback. */
 // Dictionary codec retains every job field. Dedicated workspace data loads on demand.
 function decodeCompact(p){
- if(!["cr-dict-v1","cr-dict-v2"].includes(p?.format))return p;
+ if(!["cr-dict-v1","cr-dict-v2","cr-dict-v3"].includes(p?.format))return p;
  if(!Array.isArray(p.keys)||!Array.isArray(p.strings)||p.keys.some(x=>typeof x!=="string")||p.strings.some(x=>typeof x!=="string"))throw Error("compact dictionary");
+ const v3=p.format==="cr-dict-v3";if(v3&&(!Array.isArray(p.tokens)||p.tokens.length>6399||p.tokens.some(t=>typeof t!=="string")))throw Error("compact tokens");
+ const expand=text=>{if(!v3)return text;let out="";for(let i=0;i<text.length;i++){const c=text.charCodeAt(i);if(c===0xe000){const next=text.charCodeAt(++i);if(!(next>=0xe000&&next<=0xf8ff))throw Error("compact escape");out+=text[i]}else if(c>=0xe001&&c<=0xf8ff){const token=p.tokens[c-0xe001];if(typeof token!=="string")throw Error("compact token");out+=token}else out+=text[i]}return out};
+ const strings=p.strings.map(expand);
  const at=(a,i)=>{if(!Number.isInteger(i)||i<0||i>=a.length)throw Error("compact reference");return a[i]};
  function node(x){
   if(Array.isArray(x)){
-   if(x[0]===0&&p.format==="cr-dict-v2"){const shape=at(p.shapes,x[1]);if(!Array.isArray(shape)||shape.length!==x.length-2||new Set(shape).size!==shape.length)throw Error("compact shape");return Object.fromEntries(shape.map((k,i)=>[at(p.keys,k),node(x[i+2])]))}
+   if(x[0]===0&&["cr-dict-v2","cr-dict-v3"].includes(p.format)){const shape=at(p.shapes,x[1]);if(!Array.isArray(shape)||shape.length!==x.length-2||new Set(shape).size!==shape.length)throw Error("compact shape");return Object.fromEntries(shape.map((k,i)=>[at(p.keys,k),node(x[i+2])]))}
    if(x[0]===0&&p.format==="cr-dict-v1"&&x.length%2===1){
     const entries=[],seen=new Set();for(let i=1;i<x.length;i+=2){const k=at(p.keys,x[i]);if(seen.has(k))throw Error("duplicate key");seen.add(k);entries.push([k,node(x[i+1])])}return Object.fromEntries(entries);
    }
@@ -320,8 +352,9 @@ function decodeCompact(p){
    if(x[0]===2&&x.length===2&&typeof x[1]==="number"&&Number.isFinite(x[1]))return x[1];
    throw Error("compact node");
   }
-  if(Number.isInteger(x))return at(p.strings,x);
-  if(x===null||typeof x==="string"||typeof x==="boolean")return x;
+  if(Number.isInteger(x))return at(strings,x);
+  if(typeof x==="string")return expand(x);
+  if(x===null||typeof x==="boolean")return x;
   throw Error("compact scalar");
  }
  return node(p.root);

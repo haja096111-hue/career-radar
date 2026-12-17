@@ -1,0 +1,20 @@
+name: Domestic ATS source evaluation
+on:
+  push:
+    branches: [v3.1-domestic-ats-probe]
+    paths: ['.github/workflows/domestic-ats-probe.yml']
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest discover -s tests -p 'test_domestic_ats_probe.py' -v
+      - run: python3 -m scripts.domestic_ats_probe
+      - uses: actions/upload-artifact@v4
+        with:
+          name: domestic-ats-aggregate-audit
+          path: /tmp/domestic-ats-probe.json
+          retention-days: 7

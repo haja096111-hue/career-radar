@@ -8,6 +8,8 @@ store=snapshot-archive-store
 tmp="$(mktemp -d)"
 trap 'rm -rf -- "$tmp"' EXIT
 cd "$root"
+# A clean shard-only checkout materializes a working copy; never overwrite drift.
+python3 -m scripts.canonical_jobs hydrate
 python3 -m unittest discover -s tests -p 'test_snapshot_archive.py' -v
 files=(jobs.json private-source-inventory.json private-pay.json private-finance-history.json alio-finance-catalog.json)
 if git ls-files --error-unmatch data/international-evidence.json >/dev/null 2>&1; then files+=(international-evidence.json); fi

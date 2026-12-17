@@ -1,0 +1,49 @@
+name: Shard-only migration rehearsal
+on:
+  push:
+    branches: [v3.0-shard-only-candidate]
+    paths: ['.github/workflows/shard-only-rehearsal.yml']
+permissions:
+  contents: write
+concurrency:
+  group: persistent-snapshot-archive
+  cancel-in-progress: false
+jobs:
+  rehearse:
+    if: github.repository == 'haja096111-hue/career-radar'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: pip install openpyxl==3.1.5
+      - name: Persist independent current archive and verify remote restoration
+        run: bash scripts/persist_snapshot_archive.sh
+      - name: Rehearse clean checkout with no raw mirror, without deleting tracked files
+        run: |
+          git grep -l 'data/jobs.json' -- .github scripts tests > /tmp/raw-path-references.txt
+          cat /tmp/raw-path-references.txt
+          mkdir -p /tmp/shard-rehearsal
+          git archive HEAD | tar -x -C /tmp/shard-rehearsal
+          cd /tmp/shard-rehearsal
+          mv data/jobs.json /tmp/expected-jobs.json
+          python3 -m scripts.canonical_jobs hydrate
+          cmp /tmp/expected-jobs.json data/jobs.json
+          python3 -m scripts.canonical_jobs verify
+          python3 -m unittest discover -s tests -p 'test_*.py' -v
+          node --test tests/alio-finance-plan.mjs tests/recommendation.mjs
+          mkdir -p public/data
+          cp data/jobs.json public/data/
+          python3 -m scripts.split_snapshot
+          python3 -m scripts.compact_core
+          python3 -m scripts.database --data public/data/jobs.json --validate-only --sqlite public/data/recruitment.sqlite
+          python3 -m scripts.compensation --data public/data/jobs.json --validate-only --sqlite public/data/compensation.sqlite
+          python3 -m scripts.growth --data public/data/jobs.json --validate-only --sqlite public/data/growth.sqlite
+          cmp /tmp/expected-jobs.json public/data/jobs.json
+          echo 'SHARD ONLY REHEARSAL PASS'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: raw-path-reference-audit
+          path: /tmp/raw-path-references.txt
+          retention-days: 7

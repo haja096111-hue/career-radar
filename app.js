@@ -603,8 +603,8 @@ function renderOfficialCompanyEvidence(){
   for(const r of officialCompanyData.rows){
    const card=el("div",null,"sourcecard");card.append(el("strong",r.name+" ("+r.country+")"),el("p","확인일 "+r.verified_on+" · "+r.career_scope+" · 링크 전용"),link("공식 채용",r.career),document.createTextNode(" · "),link("재무 공시",r.finance));
    if(r.welfare)card.append(document.createTextNode(" · "),link("복지 안내",r.welfare));else card.append(el("small"," · 복지 근거 미확인"));
-   for(const f of r.facts){card.append(el("p",f.label+" "+new Intl.NumberFormat("ko-KR").format(f.value)+" "+f.currency+" · "+f.period+" · "+f.scope),link("수치 원문",f.source))}
-   if(!r.facts.some(f=>f.label==="중위 직원 연간 총보상"))card.append(el("small"," 연봉 수치 미확인"));
+   for(const f of r.facts){card.append(el("p",f.label+" "+new Intl.NumberFormat("ko-KR").format(f.value)+" "+(f.currency||f.unit)+" · "+f.period+" · "+f.scope+(f.report_page?" · 보고서 p."+f.report_page:"")),link("수치 원문",f.source))}
+   if(!r.facts.some(f=>["중위 직원 연간 총보상","직원 1인 연간 평균 보상"].includes(f.label)))card.append(el("small"," 연봉 수치 미확인"));
    root.append(card);
   }
   root.dataset.loaded="true";return;

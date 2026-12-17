@@ -11,6 +11,8 @@ try{
  const raw=await get(ref.file);const chunks=[];
  for(const p of ref.parts){const packed=await get(p.file);assert.equal(packed.length,p.packed_bytes);const bytes=gunzipSync(packed);assert.equal(bytes.length,p.bytes);assert.equal(createHash("sha256").update(bytes).digest("hex"),p.sha256);chunks.push(bytes)}
  assert.deepEqual(Buffer.concat(chunks),raw);
+ assert.equal(createHash('sha256').update(raw).digest('hex'),ref.sha256);
+ assert.equal(raw.length,ref.bytes);
  assert.ok(ref.parts.every(p=>p.packed_bytes<50*1024*1024));
  console.log("GROWTH TRANSFER PASS "+JSON.stringify({raw:raw.length,gzip:ref.parts.reduce((n,p)=>n+p.packed_bytes,0),parts:ref.parts.length,records:ref.count}));
  await c.close();

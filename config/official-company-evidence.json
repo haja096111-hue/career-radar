@@ -9,9 +9,28 @@
       "career_scope": "그룹 채용 포털",
       "finance": "https://www.samsung.com/global/ir/",
       "welfare": "https://www.samsung.com/sec/about-us/careers/working-at-samsung/kr/",
-      "facts": [],
+      "facts": [
+        {
+          "label": "직원 1인 연간 평균 보상",
+          "value": 158000000,
+          "currency": "KRW",
+          "period": "2025 사업연도",
+          "scope": "국내 본사 별도 기준 · 휴직자 포함·등기임원 제외 · 세전 근로소득 · 평균 재직인원 기준 · 신입초임 아님",
+          "source": "https://images.samsung.com/is/content/samsung/assets/global/ir/docs/2025_4Q_Interim_Report.pdf",
+          "report_page": 251
+        },
+        {
+          "label": "육아휴직 사용 직원 수",
+          "value": 5435,
+          "unit": "명",
+          "period": "2025 사업연도",
+          "scope": "사업보고서 연중 육아휴직 사용 인원 · 개인별 적용 자격 또는 복지 등급 아님",
+          "source": "https://images.samsung.com/is/content/samsung/assets/global/ir/docs/2025_4Q_Interim_Report.pdf",
+          "report_page": 251
+        }
+      ],
       "automation": "link_only",
-      "verified_on": "2026-12-11"
+      "verified_on": "2026-12-17"
     },
     {
       "id": "kr-hyundai-motor",

@@ -18,6 +18,8 @@ jobs:
         with:
           fetch-depth: 0
       - run: pip install openpyxl==3.1.5
+      - name: Hydrate canonical input before tests
+        run: python3 -m scripts.canonical_jobs hydrate
       - name: Existing unit tests and syntax
         run: |
           python3 -m unittest discover -s tests -p 'test_*.py' -v
@@ -29,8 +31,11 @@ jobs:
       - name: Preserve and stage actual snapshot
         run: |
           git fetch origin main
-          git diff --exit-code origin/main HEAD -- data config recommendation.js ':(exclude)data/international-evidence.json' ':(exclude)config/official-company-evidence.json' ':(exclude)data/canonical-jobs/**'
+          git diff --exit-code origin/main HEAD -- data config recommendation.js ':(exclude)data/international-evidence.json' ':(exclude)config/official-company-evidence.json' ':(exclude)data/canonical-jobs/**' ':(exclude)data/jobs.json'
+          git show origin/main:data/canonical-jobs/manifest.json | cmp - data/canonical-jobs/manifest.json
+          if git cat-file -e origin/main:data/jobs.json 2>/dev/null; then git show origin/main:data/jobs.json | cmp - data/jobs.json; fi
           python3 -m scripts.canonical_jobs verify
+          test -z "$(git ls-files data/jobs.json)"
           python3 -m scripts.canonical_jobs hydrate --source /tmp/canonical-ui.json
           cmp data/jobs.json /tmp/canonical-ui.json
           mkdir -p public/data

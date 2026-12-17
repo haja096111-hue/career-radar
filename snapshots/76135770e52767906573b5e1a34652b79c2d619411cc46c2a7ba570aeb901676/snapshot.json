@@ -1,0 +1,43 @@
+{
+  "format": 1,
+  "identity": "76135770e52767906573b5e1a34652b79c2d619411cc46c2a7ba570aeb901676",
+  "source_commit": "0be7a9e61fc88683b726cabe6ebdf6529a0316d2",
+  "inputs": {
+    "alio-finance-catalog.json": {
+      "sha256": "2c12339c7b8a27ce32ea0feb2ff5f5cc70f0d63936acccbe0ad55e8b2c73f424",
+      "bytes": 4837,
+      "parts": 1,
+      "packed_bytes": 1012
+    },
+    "international-evidence.json": {
+      "sha256": "87b473ea4551860843461922a0147eaea656442f2ca78e23c36ebdcd82c5fe58",
+      "bytes": 384741,
+      "parts": 1,
+      "packed_bytes": 35145
+    },
+    "jobs.json": {
+      "sha256": "59f347ca6daddbd0e6d889fe06a4e5eaa6b20b25dba61c96eb73dae06e7a21b5",
+      "bytes": 93505743,
+      "parts": 6,
+      "packed_bytes": 10360795
+    },
+    "private-finance-history.json": {
+      "sha256": "7ed48af29f642dd8ee9cd5c8226b17f23911c7068e2b4fb4aa6146565deb33e3",
+      "bytes": 220299,
+      "parts": 1,
+      "packed_bytes": 20647
+    },
+    "private-pay.json": {
+      "sha256": "210ec07b6a53a31c8d3347e4c8c6179ee9fb0b529d0a4602643ac213fa5e48a3",
+      "bytes": 973832,
+      "parts": 1,
+      "packed_bytes": 40334
+    },
+    "private-source-inventory.json": {
+      "sha256": "2eefc716bb26be9d59b51c845484bb4cc9185f2429459950f0d4b4a669976e21",
+      "bytes": 2018772,
+      "parts": 1,
+      "packed_bytes": 130361
+    }
+  }
+}

@@ -336,12 +336,15 @@ drawWeights();renderPresets();renderDocs();renderTasks();calcPay();calcGpa();cou
 /* V3.0 transport optimization: full core semantics, compatible plain JSON fallback. */
 // Dictionary codec retains every job field. Dedicated workspace data loads on demand.
 function decodeCompact(p){
- if(!["cr-dict-v1","cr-dict-v2"].includes(p?.format))return p;
+ if(!["cr-dict-v1","cr-dict-v2","cr-dict-v3"].includes(p?.format))return p;
  if(!Array.isArray(p.keys)||!Array.isArray(p.strings)||p.keys.some(x=>typeof x!=="string")||p.strings.some(x=>typeof x!=="string"))throw Error("compact dictionary");
+ const v3=p.format==="cr-dict-v3";if(v3&&(!Array.isArray(p.tokens)||p.tokens.length>6399||p.tokens.some(t=>typeof t!=="string")))throw Error("compact tokens");
+ const expand=text=>{if(!v3)return text;let out="";for(let i=0;i<text.length;i++){const c=text.charCodeAt(i);if(c===0xe000){const next=text.charCodeAt(++i);if(!(next>=0xe000&&next<=0xf8ff))throw Error("compact escape");out+=text[i]}else if(c>=0xe001&&c<=0xf8ff){const token=p.tokens[c-0xe001];if(typeof token!=="string")throw Error("compact token");out+=token}else out+=text[i]}return out};
+ const strings=p.strings.map(expand);
  const at=(a,i)=>{if(!Number.isInteger(i)||i<0||i>=a.length)throw Error("compact reference");return a[i]};
  function node(x){
   if(Array.isArray(x)){
-   if(x[0]===0&&p.format==="cr-dict-v2"){const shape=at(p.shapes,x[1]);if(!Array.isArray(shape)||shape.length!==x.length-2||new Set(shape).size!==shape.length)throw Error("compact shape");return Object.fromEntries(shape.map((k,i)=>[at(p.keys,k),node(x[i+2])]))}
+   if(x[0]===0&&["cr-dict-v2","cr-dict-v3"].includes(p.format)){const shape=at(p.shapes,x[1]);if(!Array.isArray(shape)||shape.length!==x.length-2||new Set(shape).size!==shape.length)throw Error("compact shape");return Object.fromEntries(shape.map((k,i)=>[at(p.keys,k),node(x[i+2])]))}
    if(x[0]===0&&p.format==="cr-dict-v1"&&x.length%2===1){
     const entries=[],seen=new Set();for(let i=1;i<x.length;i+=2){const k=at(p.keys,x[i]);if(seen.has(k))throw Error("duplicate key");seen.add(k);entries.push([k,node(x[i+1])])}return Object.fromEntries(entries);
    }
@@ -349,8 +352,9 @@ function decodeCompact(p){
    if(x[0]===2&&x.length===2&&typeof x[1]==="number"&&Number.isFinite(x[1]))return x[1];
    throw Error("compact node");
   }
-  if(Number.isInteger(x))return at(p.strings,x);
-  if(x===null||typeof x==="string"||typeof x==="boolean")return x;
+  if(Number.isInteger(x))return at(strings,x);
+  if(typeof x==="string")return expand(x);
+  if(x===null||typeof x==="boolean")return x;
   throw Error("compact scalar");
  }
  return node(p.root);

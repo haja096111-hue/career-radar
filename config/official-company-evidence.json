@@ -206,6 +206,54 @@
       "facts": [],
       "automation": "link_only",
       "verified_on": "2026-12-11"
+    },
+    {
+      "id": "kr-doosan-enerbility",
+      "name": "두산에너빌리티",
+      "career": "https://www.doosanenerbility.com/kr/employment/recruitment",
+      "career_scope": "회사 채용 절차 안내",
+      "finance": "https://www.doosanenerbility.com/kr/investment/ir_data",
+      "welfare": "https://www.doosanenerbility.com/kr/employment/welfare",
+      "country": "KR",
+      "facts": [],
+      "automation": "link_only",
+      "verified_on": "2026-12-17"
+    },
+    {
+      "id": "kr-hanwha-aerospace",
+      "name": "한화에어로스페이스",
+      "career": "https://www.hanwhaaerospace.com/kor/careers/recruit.do",
+      "career_scope": "회사 채용 안내 · 복지 근거는 지속가능경영보고서 목록",
+      "finance": "https://www.hanwhaaerospace.com/kor/ir/financial-info/finance02.do",
+      "welfare": "https://www.hanwhaaerospace.com/kor/esg/sustain-business.do",
+      "country": "KR",
+      "facts": [],
+      "automation": "link_only",
+      "verified_on": "2026-12-17"
+    },
+    {
+      "id": "kr-hd-hyundai-electric",
+      "name": "HD현대일렉트릭",
+      "career": "https://recruit.hd.com/kr/mainLayout",
+      "career_scope": "HD현대 그룹 채용·복지 안내 (개별 적용 미확인)",
+      "finance": "https://www.hd-hyundaielectric.com/elect/ko/IR/finance.jsp",
+      "welfare": "https://recruit.hd.com/kr/mainLayout/benefit",
+      "country": "KR",
+      "facts": [],
+      "automation": "link_only",
+      "verified_on": "2026-12-17"
+    },
+    {
+      "id": "kr-samsung-heavy-industries",
+      "name": "삼성중공업",
+      "career": "https://www.samsungshi.com/Ko/Recruit_step.aspx",
+      "career_scope": "회사 채용절차 안내 (공고 목록 아님)",
+      "finance": "https://www.samsungshi.com/Ko/Ir_data.aspx",
+      "welfare": null,
+      "country": "KR",
+      "facts": [],
+      "automation": "link_only",
+      "verified_on": "2026-12-17"
     }
   ]
 }

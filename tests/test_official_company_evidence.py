@@ -4,7 +4,7 @@ from scripts.official_company_evidence import check
 class OfficialEvidenceTests(unittest.TestCase):
     def setUp(self):self.d=json.loads(Path("config/official-company-evidence.json").read_text(encoding="utf-8"))
     def test_real_catalog(self):
-        self.assertEqual(len(check(self.d)["rows"]),12)
+        self.assertEqual(len(check(self.d)["rows"]),16)
         self.assertEqual(sum(len(r["facts"]) for r in self.d["rows"]),7)
     def test_scope_and_untrusted_origin(self):
         d=copy.deepcopy(self.d);d["rows"][0]["career"]="https://evil.example/";self.assertRaises(ValueError,check,d)

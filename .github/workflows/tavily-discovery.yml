@@ -1,0 +1,27 @@
+name: Tavily free source discovery preflight
+on:
+  push:
+    branches: [v3.1-source-discovery]
+    paths: ['.github/workflows/tavily-discovery.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: tavily-source-discovery
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest discover -s tests -p 'test_tavily_source_discovery.py' -v
+      - name: Verify account and discover up to three official source queries
+        env:
+          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
+        run: python3 -m scripts.tavily_source_discovery
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tavily-source-discovery
+          path: /tmp/tavily-source-discovery.json
+          retention-days: 7

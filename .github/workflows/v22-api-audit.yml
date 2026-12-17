@@ -11,6 +11,8 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+      - name: Hydrate generated snapshot when absent
+        run: if [ ! -f data/jobs.json ]; then python3 -m scripts.canonical_jobs hydrate; fi
         with:
           persist-credentials: false
       - name: Install existing test dependency

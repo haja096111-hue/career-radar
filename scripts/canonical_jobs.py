@@ -1,5 +1,5 @@
 """Canonical jobs snapshot stored as verified, deterministic gzip shards.
-The raw jobs.json remains a compatibility mirror during migration."""
+The raw jobs.json is a generated working copy and public compatibility export."""
 import argparse,hashlib,json,pathlib,tempfile,shutil
 from scripts.snapshot_archive import pack,restore
 

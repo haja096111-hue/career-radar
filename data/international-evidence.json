@@ -3,10 +3,10 @@
   "states": {
     "lever:zoox": {
       "status": "success",
-      "last_success_at": "2026-12-17T12:15:35.532470+09:00",
-      "raw_count": 270,
-      "count": 166,
-      "salary_count": 152,
+      "last_success_at": "2026-12-19T11:05:15.222710+09:00",
+      "raw_count": 272,
+      "count": 169,
+      "salary_count": 155,
       "benefit_schema": 1,
       "benefit_count": 0,
       "complete": true,
@@ -14,9 +14,9 @@
     },
     "lever:woven-by-toyota": {
       "status": "success",
-      "last_success_at": "2026-12-17T12:15:35.532470+09:00",
-      "raw_count": 162,
-      "count": 82,
+      "last_success_at": "2026-12-19T11:05:15.222710+09:00",
+      "raw_count": 168,
+      "count": 84,
       "salary_count": 0,
       "benefit_schema": 1,
       "benefit_count": 0,
@@ -25,9 +25,9 @@
     },
     "lever:palantir": {
       "status": "success",
-      "last_success_at": "2026-12-17T12:15:35.532470+09:00",
-      "raw_count": 312,
-      "count": 189,
+      "last_success_at": "2026-12-19T11:05:15.222710+09:00",
+      "raw_count": 315,
+      "count": 191,
       "salary_count": 0,
       "benefit_schema": 1,
       "benefit_count": 0,
@@ -52,9 +52,9 @@
     },
     "lever:mujininc": {
       "status": "success",
-      "last_success_at": "2026-12-17T12:15:35.532470+09:00",
-      "raw_count": 89,
-      "count": 39,
+      "last_success_at": "2026-12-19T11:05:15.222710+09:00",
+      "raw_count": 88,
+      "count": 38,
       "salary_count": 0,
       "benefit_schema": 1,
       "benefit_count": 0,
@@ -63,9 +63,9 @@
     },
     "lever:anybotics": {
       "status": "success",
-      "last_success_at": "2026-12-17T12:15:35.532470+09:00",
-      "raw_count": 26,
-      "count": 12,
+      "last_success_at": "2026-12-19T11:05:15.222710+09:00",
+      "raw_count": 22,
+      "count": 10,
       "salary_count": 1,
       "benefit_schema": 1,
       "benefit_count": 0,
@@ -74,7 +74,7 @@
     },
     "lever:osaro": {
       "status": "success",
-      "last_success_at": "2026-12-17T12:15:35.532470+09:00",
+      "last_success_at": "2026-12-19T11:05:15.222710+09:00",
       "raw_count": 9,
       "count": 9,
       "salary_count": 7,
@@ -85,9 +85,9 @@
     },
     "lever:tri": {
       "status": "success",
-      "last_success_at": "2026-12-17T12:15:35.532470+09:00",
-      "raw_count": 54,
-      "count": 29,
+      "last_success_at": "2026-12-19T11:05:15.222710+09:00",
+      "raw_count": 55,
+      "count": 30,
       "salary_count": 0,
       "benefit_schema": 1,
       "benefit_count": 0,
@@ -96,7 +96,7 @@
     },
     "lever:weride": {
       "status": "success",
-      "last_success_at": "2026-12-17T12:15:35.532470+09:00",
+      "last_success_at": "2026-12-19T11:05:15.222710+09:00",
       "raw_count": 4,
       "count": 3,
       "salary_count": 0,
@@ -107,7 +107,7 @@
     },
     "lever:capstan-medical": {
       "status": "success",
-      "last_success_at": "2026-12-17T12:15:35.532470+09:00",
+      "last_success_at": "2026-12-19T11:05:15.222710+09:00",
       "raw_count": 27,
       "count": 24,
       "salary_count": 0,
@@ -118,7 +118,7 @@
     },
     "lever:solestial": {
       "status": "success",
-      "last_success_at": "2026-12-17T12:15:35.532470+09:00",
+      "last_success_at": "2026-12-19T11:05:15.222710+09:00",
       "raw_count": 7,
       "count": 6,
       "salary_count": 0,
@@ -239,6 +239,25 @@
         "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
       },
       {
+        "id": "zoox:41551642-a9ed-40d3-b537-9751f2038153",
+        "company": "Zoox (Amazon 계열)",
+        "title": "Chassis Structures Engineer",
+        "location": "Foster City, CA",
+        "country": "US",
+        "employment": "Full-time",
+        "workplace": "onsite",
+        "salary_range": {
+          "min": 151000,
+          "max": 213000,
+          "currency": "USD",
+          "interval": "per-year-salary",
+          "scope": "공고 명시 범위 · 실제 지급 연봉 아님"
+        },
+        "benefit_mentions": [],
+        "url": "https://jobs.lever.co/zoox/41551642-a9ed-40d3-b537-9751f2038153",
+        "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
+      },
+      {
         "id": "zoox:116fa648-0397-47b5-a7ab-08d7f96594b3",
         "company": "Zoox (Amazon 계열)",
         "title": "Contract Student Worker - Software Engineer (20/hrs week)",
@@ -326,6 +345,25 @@
         },
         "benefit_mentions": [],
         "url": "https://jobs.lever.co/zoox/6a06c4b3-a7f3-4726-a64f-6696c25bb45a",
+        "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
+      },
+      {
+        "id": "zoox:1a8361c4-350b-404e-9205-c1400ed3f2d9",
+        "company": "Zoox (Amazon 계열)",
+        "title": "Director, Supplier Quality and Industrialization",
+        "location": "Foster City, CA",
+        "country": "US",
+        "employment": "Full-time",
+        "workplace": "onsite",
+        "salary_range": {
+          "min": 298000,
+          "max": 359000,
+          "currency": "USD",
+          "interval": "per-year-salary",
+          "scope": "공고 명시 범위 · 실제 지급 연봉 아님"
+        },
+        "benefit_mentions": [],
+        "url": "https://jobs.lever.co/zoox/1a8361c4-350b-404e-9205-c1400ed3f2d9",
         "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
       },
       {
@@ -875,25 +913,6 @@
         "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
       },
       {
-        "id": "zoox:408784a4-36c2-4d4c-ad50-d2952e2e64cc",
-        "company": "Zoox (Amazon 계열)",
-        "title": "Principal Systems Engineer, Safety",
-        "location": "Foster City, CA",
-        "country": "US",
-        "employment": "Full-time",
-        "workplace": "hybrid",
-        "salary_range": {
-          "min": 349000,
-          "max": 419000,
-          "currency": "USD",
-          "interval": "per-year-salary",
-          "scope": "공고 명시 범위 · 실제 지급 연봉 아님"
-        },
-        "benefit_mentions": [],
-        "url": "https://jobs.lever.co/zoox/408784a4-36c2-4d4c-ad50-d2952e2e64cc",
-        "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
-      },
-      {
         "id": "zoox:04ccd0b8-2a8c-49b7-9468-2046f8b51ad5",
         "company": "Zoox (Amazon 계열)",
         "title": "Seating and Passive Safety HW Validation Engineer",
@@ -1312,6 +1331,25 @@
         "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
       },
       {
+        "id": "zoox:cfa4b2c7-0364-48a8-9c00-afc7ded98daf",
+        "company": "Zoox (Amazon 계열)",
+        "title": "Senior Operational Safety Data Engineer",
+        "location": "Foster City, CA",
+        "country": "US",
+        "employment": "Full-time",
+        "workplace": "hybrid",
+        "salary_range": {
+          "min": 184000,
+          "max": 250000,
+          "currency": "USD",
+          "interval": "per-year-salary",
+          "scope": "공고 명시 범위 · 실제 지급 연봉 아님"
+        },
+        "benefit_mentions": [],
+        "url": "https://jobs.lever.co/zoox/cfa4b2c7-0364-48a8-9c00-afc7ded98daf",
+        "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
+      },
+      {
         "id": "zoox:8356bb90-10cf-4c91-ba81-11acff1bdf60",
         "company": "Zoox (Amazon 계열)",
         "title": "Senior Optical & Mechanical Engineer (Interior lighting)",
@@ -1404,25 +1442,6 @@
         },
         "benefit_mentions": [],
         "url": "https://jobs.lever.co/zoox/09924dfa-16b4-415a-828e-4ae7d903ecc2",
-        "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
-      },
-      {
-        "id": "zoox:cc074dc6-e1a1-43cc-a02b-164b7b56da74",
-        "company": "Zoox (Amazon 계열)",
-        "title": "Senior Sensor Hardware Functional Safety Engineer",
-        "location": "Foster City, CA",
-        "country": "US",
-        "employment": "Full-time",
-        "workplace": "hybrid",
-        "salary_range": {
-          "min": 226000,
-          "max": 271000,
-          "currency": "USD",
-          "interval": "per-year-salary",
-          "scope": "공고 명시 범위 · 실제 지급 연봉 아님"
-        },
-        "benefit_mentions": [],
-        "url": "https://jobs.lever.co/zoox/cc074dc6-e1a1-43cc-a02b-164b7b56da74",
         "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
       },
       {
@@ -1787,6 +1806,25 @@
         "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
       },
       {
+        "id": "zoox:408784a4-36c2-4d4c-ad50-d2952e2e64cc",
+        "company": "Zoox (Amazon 계열)",
+        "title": "Senior Staff/Principal Systems Engineer, Safety",
+        "location": "Foster City, CA",
+        "country": "US",
+        "employment": "Full-time",
+        "workplace": "hybrid",
+        "salary_range": {
+          "min": 293000,
+          "max": 419000,
+          "currency": "USD",
+          "interval": "per-year-salary",
+          "scope": "공고 명시 범위 · 실제 지급 연봉 아님"
+        },
+        "benefit_mentions": [],
+        "url": "https://jobs.lever.co/zoox/408784a4-36c2-4d4c-ad50-d2952e2e64cc",
+        "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
+      },
+      {
         "id": "zoox:a799dc16-3204-48e5-a2ab-98c8a94e8486",
         "company": "Zoox (Amazon 계열)",
         "title": "Senior Strategic Sourcing Manager, Enterprise Software & SaaS",
@@ -1882,6 +1920,25 @@
         "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
       },
       {
+        "id": "zoox:336cf454-6cd2-4ebe-9bac-993c970dc6eb",
+        "company": "Zoox (Amazon 계열)",
+        "title": "Senior Team Lead, Vehicle Technicians (1st Shift)",
+        "location": "San Diego, CA",
+        "country": "US",
+        "employment": "Full-time",
+        "workplace": "onsite",
+        "salary_range": {
+          "min": 49,
+          "max": 67,
+          "currency": "USD",
+          "interval": "per-hour-wage",
+          "scope": "공고 명시 범위 · 실제 지급 연봉 아님"
+        },
+        "benefit_mentions": [],
+        "url": "https://jobs.lever.co/zoox/336cf454-6cd2-4ebe-9bac-993c970dc6eb",
+        "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
+      },
+      {
         "id": "zoox:631d12c7-b8fb-403d-9f5b-c2690a1c6a01",
         "company": "Zoox (Amazon 계열)",
         "title": "Senior Team Lead, Vehicle Technicians (1st Shift)",
@@ -1939,6 +1996,25 @@
         "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
       },
       {
+        "id": "zoox:e7752a49-0a9f-42e0-a657-78e1c8c455f0",
+        "company": "Zoox (Amazon 계열)",
+        "title": "Senior Technical Program Manager, Manufacturing Operations",
+        "location": "Foster City, CA",
+        "country": "US",
+        "employment": "Full-time",
+        "workplace": "onsite",
+        "salary_range": {
+          "min": 193000,
+          "max": 230000,
+          "currency": "USD",
+          "interval": "per-year-salary",
+          "scope": "공고 명시 범위 · 실제 지급 연봉 아님"
+        },
+        "benefit_mentions": [],
+        "url": "https://jobs.lever.co/zoox/e7752a49-0a9f-42e0-a657-78e1c8c455f0",
+        "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
+      },
+      {
         "id": "zoox:75cbaeec-967a-45e8-ba50-cb18bcb56afd",
         "company": "Zoox (Amazon 계열)",
         "title": "Senior Trim & Lighting Engineer",
@@ -1993,6 +2069,25 @@
         },
         "benefit_mentions": [],
         "url": "https://jobs.lever.co/zoox/1eb508c2-2ffb-4b75-8d22-6232f1f02d2b",
+        "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
+      },
+      {
+        "id": "zoox:aa14b0e1-2089-4ce8-b711-c737b8e980f4",
+        "company": "Zoox (Amazon 계열)",
+        "title": "Senior/Staff Embedded Software Engineer",
+        "location": "Foster City, CA",
+        "country": "US",
+        "employment": "Full-time",
+        "workplace": "onsite",
+        "salary_range": {
+          "min": 195000,
+          "max": 301000,
+          "currency": "USD",
+          "interval": "per-year-salary",
+          "scope": "공고 명시 범위 · 실제 지급 연봉 아님"
+        },
+        "benefit_mentions": [],
+        "url": "https://jobs.lever.co/zoox/aa14b0e1-2089-4ce8-b711-c737b8e980f4",
         "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
       },
       {
@@ -2169,8 +2264,8 @@
         "employment": "Full-time",
         "workplace": "hybrid",
         "salary_range": {
-          "min": 195000,
-          "max": 265000,
+          "min": 215000,
+          "max": 315000,
           "currency": "USD",
           "interval": "per-year-salary",
           "scope": "공고 명시 범위 · 실제 지급 연봉 아님"
@@ -2966,44 +3061,6 @@
         "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
       },
       {
-        "id": "zoox:f10acec0-4887-4e3b-b6dc-2fd351ae2ca5",
-        "company": "Zoox (Amazon 계열)",
-        "title": "System Test Engineer",
-        "location": "San Diego, CA",
-        "country": "US",
-        "employment": "Full-time",
-        "workplace": "hybrid",
-        "salary_range": {
-          "min": 153000,
-          "max": 209000,
-          "currency": "USD",
-          "interval": "per-year-salary",
-          "scope": "공고 명시 범위 · 실제 지급 연봉 아님"
-        },
-        "benefit_mentions": [],
-        "url": "https://jobs.lever.co/zoox/f10acec0-4887-4e3b-b6dc-2fd351ae2ca5",
-        "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
-      },
-      {
-        "id": "zoox:cc60a930-5343-4e56-8e13-b7bce71e9945",
-        "company": "Zoox (Amazon 계열)",
-        "title": "System Test Engineer, System Behavioral Analysis",
-        "location": "Foster City, CA",
-        "country": "US",
-        "employment": "Full-time",
-        "workplace": "hybrid",
-        "salary_range": {
-          "min": 140000,
-          "max": 190000,
-          "currency": "USD",
-          "interval": "per-year-salary",
-          "scope": "공고 명시 범위 · 실제 지급 연봉 아님"
-        },
-        "benefit_mentions": [],
-        "url": "https://jobs.lever.co/zoox/cc60a930-5343-4e56-8e13-b7bce71e9945",
-        "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
-      },
-      {
         "id": "zoox:442845d1-33b0-4801-a553-7fd9b806e46f",
         "company": "Zoox (Amazon 계열)",
         "title": "Systems & Safety Engineering Intern [Summer 2027]",
@@ -3645,6 +3702,32 @@
         "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
       },
       {
+        "id": "woven-by-toyota:0ce631a1-63bd-4b02-9f53-ff2a0805cef6",
+        "company": "Woven by Toyota",
+        "title": "Robotics Electrical System Design Engineer, Robot PF Hardware (Internship)",
+        "location": "Tokyo",
+        "country": "JP",
+        "employment": "Intern",
+        "workplace": "onsite",
+        "salary_range": null,
+        "benefit_mentions": [],
+        "url": "https://jobs.lever.co/woven-by-toyota/0ce631a1-63bd-4b02-9f53-ff2a0805cef6",
+        "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
+      },
+      {
+        "id": "woven-by-toyota:ab01e5d9-3959-4948-b942-3a42e53747c0",
+        "company": "Woven by Toyota",
+        "title": "Robotics Mechanical Engineer, Robot PF Hardware (Internship)",
+        "location": "Tokyo",
+        "country": "JP",
+        "employment": "Intern",
+        "workplace": "onsite",
+        "salary_range": null,
+        "benefit_mentions": [],
+        "url": "https://jobs.lever.co/woven-by-toyota/ab01e5d9-3959-4948-b942-3a42e53747c0",
+        "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
+      },
+      {
         "id": "woven-by-toyota:23a6f817-a26f-48af-b320-97725c2ec56c",
         "company": "Woven by Toyota",
         "title": "SIL Environment Development Engineer, Automated Driving",
@@ -3723,19 +3806,6 @@
         "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
       },
       {
-        "id": "woven-by-toyota:d316e027-081a-4288-a894-c3fcec8fbc04",
-        "company": "Woven by Toyota",
-        "title": "Senior Machine Learning Engineer, Energy Products",
-        "location": "Tokyo",
-        "country": "JP",
-        "employment": "Employee",
-        "workplace": "hybrid",
-        "salary_range": null,
-        "benefit_mentions": [],
-        "url": "https://jobs.lever.co/woven-by-toyota/d316e027-081a-4288-a894-c3fcec8fbc04",
-        "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
-      },
-      {
         "id": "woven-by-toyota:68828d67-165c-470e-bab3-5d3cd531e7e1",
         "company": "Woven by Toyota",
         "title": "Senior Machine Learning Engineer, MLOps",
@@ -3764,7 +3834,7 @@
       {
         "id": "woven-by-toyota:f4d54e55-2127-4a14-905b-a2c9a6bee097",
         "company": "Woven by Toyota",
-        "title": "Senior Manager, Automated Driving Data and Software Validation & Release",
+        "title": "Senior Manager, Technical Program Management, Automated Driving Data and Software Validation & Release",
         "location": "Ann Arbor, MI",
         "country": "US",
         "employment": "Employee",
@@ -4074,19 +4144,6 @@
         "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
       },
       {
-        "id": "woven-by-toyota:1ec1d935-ec09-4368-927a-37fbd10f030c",
-        "company": "Woven by Toyota",
-        "title": "シニア機械学習エンジニア・Energy Products",
-        "location": "東京都中央区",
-        "country": null,
-        "employment": "正社員",
-        "workplace": "hybrid",
-        "salary_range": null,
-        "benefit_mentions": [],
-        "url": "https://jobs.lever.co/woven-by-toyota/1ec1d935-ec09-4368-927a-37fbd10f030c",
-        "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
-      },
-      {
         "id": "woven-by-toyota:577d6e41-f656-4110-be93-0de734caf05b",
         "company": "Woven by Toyota",
         "title": "ソフトウェアエンジニア・Applied Robot Learning (インターンシップ)",
@@ -4191,6 +4248,19 @@
         "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
       },
       {
+        "id": "woven-by-toyota:26e27448-44ad-42c5-bce6-5daf7e580c49",
+        "company": "Woven by Toyota",
+        "title": "ロボット機構設計エンジニア・Robot PF Hardware (インターンシップ)",
+        "location": "東京都中央区",
+        "country": null,
+        "employment": "インターン",
+        "workplace": "onsite",
+        "salary_range": null,
+        "benefit_mentions": [],
+        "url": "https://jobs.lever.co/woven-by-toyota/26e27448-44ad-42c5-bce6-5daf7e580c49",
+        "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
+      },
+      {
         "id": "woven-by-toyota:e9d73b84-41f0-4a7a-83e7-bc72db27ee87",
         "company": "Woven by Toyota",
         "title": "ロボット機構設計エンジニア・Robot Platform Hardware",
@@ -4201,6 +4271,19 @@
         "salary_range": null,
         "benefit_mentions": [],
         "url": "https://jobs.lever.co/woven-by-toyota/e9d73b84-41f0-4a7a-83e7-bc72db27ee87",
+        "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
+      },
+      {
+        "id": "woven-by-toyota:21890477-6351-43e4-869d-e51e9aac7565",
+        "company": "Woven by Toyota",
+        "title": "ロボティクス電気システム設計エンジニア ・Robot PF Hardware (インターンシップ)",
+        "location": "東京都中央区",
+        "country": null,
+        "employment": "インターン",
+        "workplace": "onsite",
+        "salary_range": null,
+        "benefit_mentions": [],
+        "url": "https://jobs.lever.co/woven-by-toyota/21890477-6351-43e4-869d-e51e9aac7565",
         "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
       },
       {
@@ -5194,6 +5277,19 @@
         "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
       },
       {
+        "id": "palantir:f10a06c2-0589-4b4b-8a4d-04deac23c82d",
+        "company": "Palantir Technologies",
+        "title": "Forward Deployed Software Engineer, New Grad - Commercial",
+        "location": "Warsaw, Poland",
+        "country": "PL",
+        "employment": "Full-time",
+        "workplace": "hybrid",
+        "salary_range": null,
+        "benefit_mentions": [],
+        "url": "https://jobs.lever.co/palantir/f10a06c2-0589-4b4b-8a4d-04deac23c82d",
+        "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
+      },
+      {
         "id": "palantir:fbca0358-083a-4222-bdbb-3bd729b48382",
         "company": "Palantir Technologies",
         "title": "Forward Deployed Software Engineer, New Grad - Intel, US Government",
@@ -5464,32 +5560,6 @@
         "salary_range": null,
         "benefit_mentions": [],
         "url": "https://jobs.lever.co/palantir/a753a9e7-a361-426b-9c25-3cf2488c1730",
-        "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
-      },
-      {
-        "id": "palantir:95e0d2b0-437a-4096-a5c6-0f247f426c90",
-        "company": "Palantir Technologies",
-        "title": "Privacy & Civil Liberties Engineer - New Grad",
-        "location": "New York, NY",
-        "country": "US",
-        "employment": "Full-time",
-        "workplace": "hybrid",
-        "salary_range": null,
-        "benefit_mentions": [],
-        "url": "https://jobs.lever.co/palantir/95e0d2b0-437a-4096-a5c6-0f247f426c90",
-        "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
-      },
-      {
-        "id": "palantir:09846827-b931-4a9f-bd64-c3bb8860187b",
-        "company": "Palantir Technologies",
-        "title": "Privacy and Civil Liberties Software Engineer, Internship",
-        "location": "New York, NY",
-        "country": "US",
-        "employment": "Internship",
-        "workplace": "onsite",
-        "salary_range": null,
-        "benefit_mentions": [],
-        "url": "https://jobs.lever.co/palantir/09846827-b931-4a9f-bd64-c3bb8860187b",
         "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
       },
       {
@@ -5935,6 +6005,19 @@
         "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
       },
       {
+        "id": "palantir:3fad64c5-8560-483b-a73e-c34dec2fda7b",
+        "company": "Palantir Technologies",
+        "title": "Software Engineer - Connectivity Platform and Product",
+        "location": "New York, NY",
+        "country": "US",
+        "employment": "Full-time",
+        "workplace": "hybrid",
+        "salary_range": null,
+        "benefit_mentions": [],
+        "url": "https://jobs.lever.co/palantir/3fad64c5-8560-483b-a73e-c34dec2fda7b",
+        "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
+      },
+      {
         "id": "palantir:3b4ae28e-c4f2-4654-83b4-64366bfe72fa",
         "company": "Palantir Technologies",
         "title": "Software Engineer - Core Interfaces",
@@ -6325,6 +6408,19 @@
         "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
       },
       {
+        "id": "palantir:09846827-b931-4a9f-bd64-c3bb8860187b",
+        "company": "Palantir Technologies",
+        "title": "Software Engineer, Internship - Privacy & Civil Liberties Engineering",
+        "location": "New York, NY",
+        "country": "US",
+        "employment": "Internship",
+        "workplace": "onsite",
+        "salary_range": null,
+        "benefit_mentions": [],
+        "url": "https://jobs.lever.co/palantir/09846827-b931-4a9f-bd64-c3bb8860187b",
+        "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
+      },
+      {
         "id": "palantir:373367a9-3160-49d8-b7af-2efec062fad1",
         "company": "Palantir Technologies",
         "title": "Software Engineer, Internship - Production Infrastructure",
@@ -6543,6 +6639,19 @@
         "salary_range": null,
         "benefit_mentions": [],
         "url": "https://jobs.lever.co/palantir/9265acce-12cd-4179-8c50-55d15963532b",
+        "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
+      },
+      {
+        "id": "palantir:95e0d2b0-437a-4096-a5c6-0f247f426c90",
+        "company": "Palantir Technologies",
+        "title": "Software Engineer, New Grad - Privacy & Civil Liberties Engineering",
+        "location": "New York, NY",
+        "country": "US",
+        "employment": "Full-time",
+        "workplace": "hybrid",
+        "salary_range": null,
+        "benefit_mentions": [],
+        "url": "https://jobs.lever.co/palantir/95e0d2b0-437a-4096-a5c6-0f247f426c90",
         "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
       },
       {
@@ -7042,19 +7151,6 @@
         "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
       },
       {
-        "id": "mujininc:fab8333f-e079-432d-b51d-6c77c7ca82be",
-        "company": "Mujin",
-        "title": "Technical Project Manager – Robotics",
-        "location": "Best, Netherlands",
-        "country": "NL",
-        "employment": "Full-Time (English)",
-        "workplace": "onsite",
-        "salary_range": null,
-        "benefit_mentions": [],
-        "url": "https://jobs.lever.co/mujininc/fab8333f-e079-432d-b51d-6c77c7ca82be",
-        "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
-      },
-      {
         "id": "mujininc:2bf535cf-da27-474a-806d-b9eff365aab6",
         "company": "Mujin",
         "title": "WES開発システムエンジニア（第二新卒歓迎）",
@@ -7284,19 +7380,6 @@
         "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
       },
       {
-        "id": "anybotics:df94dc1d-e83d-4008-a6ee-46c7a54d5572",
-        "company": "ANYbotics",
-        "title": "Head of Business Automation",
-        "location": "Zurich, Switzerland",
-        "country": "CH",
-        "employment": "Employee, full time (100%)",
-        "workplace": "hybrid",
-        "salary_range": null,
-        "benefit_mentions": [],
-        "url": "https://jobs.lever.co/anybotics/df94dc1d-e83d-4008-a6ee-46c7a54d5572",
-        "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
-      },
-      {
         "id": "anybotics:a4531e9b-c912-4a65-bab0-12304771eb77",
         "company": "ANYbotics",
         "title": "Head of Software Infrastructure",
@@ -7359,19 +7442,6 @@
         "salary_range": null,
         "benefit_mentions": [],
         "url": "https://jobs.lever.co/anybotics/bfe43888-eee4-488f-817b-e674634398ee",
-        "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
-      },
-      {
-        "id": "anybotics:9cf13987-8abc-4678-a0f0-c524dcf08c3e",
-        "company": "ANYbotics",
-        "title": "Senior Industrialization Engineer",
-        "location": "Zurich, Switzerland",
-        "country": "CH",
-        "employment": "Employee, full or part time flexible (100-80%)",
-        "workplace": "onsite",
-        "salary_range": null,
-        "benefit_mentions": [],
-        "url": "https://jobs.lever.co/anybotics/9cf13987-8abc-4678-a0f0-c524dcf08c3e",
         "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
       },
       {
@@ -7613,6 +7683,19 @@
         "salary_range": null,
         "benefit_mentions": [],
         "url": "https://jobs.lever.co/tri/6afc7585-a464-4c41-93a2-96d15962f325",
+        "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
+      },
+      {
+        "id": "tri:dbdce3b6-fc88-47d2-a78c-9ec34c66e6d1",
+        "company": "Toyota Research Institute",
+        "title": "Research Scientist, Robot Learning - Continual Adaptation",
+        "location": "Cambridge, MA",
+        "country": "US",
+        "employment": "Full-time",
+        "workplace": "hybrid",
+        "salary_range": null,
+        "benefit_mentions": [],
+        "url": "https://jobs.lever.co/tri/dbdce3b6-fc88-47d2-a78c-9ec34c66e6d1",
         "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
       },
       {
@@ -8987,6 +9070,18 @@
       "benefit_postings": null
     },
     {
+      "id": "kr:1101111931686",
+      "name": "(주)씨브이네트",
+      "group": "삼성",
+      "country": "KR",
+      "career_url": "https://www.samsungcareers.com/",
+      "career_scope": "group_portal",
+      "mode": "link_only",
+      "pay_raw_count": 10,
+      "finance_count": 0,
+      "benefit_postings": null
+    },
+    {
       "id": "kr:1342110053291",
       "name": "(주)씨와이글로벌",
       "group": "롯데",
@@ -9011,6 +9106,18 @@
       "benefit_postings": null
     },
     {
+      "id": "kr:1101110221939",
+      "name": "(주)에스원",
+      "group": "삼성",
+      "country": "KR",
+      "career_url": "https://www.samsungcareers.com/",
+      "career_scope": "group_portal",
+      "mode": "link_only",
+      "pay_raw_count": 14,
+      "finance_count": 0,
+      "benefit_postings": null
+    },
+    {
       "id": "kr:1314110292939",
       "name": "(주)엔젤위드",
       "group": "롯데",
@@ -9019,6 +9126,18 @@
       "career_scope": "group_portal",
       "mode": "link_only",
       "pay_raw_count": 4,
+      "finance_count": 0,
+      "benefit_postings": null
+    },
+    {
+      "id": "kr:1101110139017",
+      "name": "(주)제일기획",
+      "group": "삼성",
+      "country": "KR",
+      "career_url": "https://www.samsungcareers.com/",
+      "career_scope": "group_portal",
+      "mode": "link_only",
+      "pay_raw_count": 14,
       "finance_count": 0,
       "benefit_postings": null
     },
@@ -9047,6 +9166,18 @@
       "benefit_postings": null
     },
     {
+      "id": "kr:1101113145673",
+      "name": "(주)하만인터내셔널코리아",
+      "group": "삼성",
+      "country": "KR",
+      "career_url": "https://www.samsungcareers.com/",
+      "career_scope": "group_portal",
+      "mode": "link_only",
+      "pay_raw_count": 4,
+      "finance_count": 0,
+      "benefit_postings": null
+    },
+    {
       "id": "kr:1101110145410",
       "name": "(주)호텔롯데",
       "group": "롯데",
@@ -9055,6 +9186,18 @@
       "career_scope": "group_portal",
       "mode": "link_only",
       "pay_raw_count": 15,
+      "finance_count": 0,
+      "benefit_postings": null
+    },
+    {
+      "id": "kr:1101110145519",
+      "name": "(주)호텔신라",
+      "group": "삼성",
+      "country": "KR",
+      "career_url": "https://www.samsungcareers.com/",
+      "career_scope": "group_portal",
+      "mode": "link_only",
+      "pay_raw_count": 13,
       "finance_count": 0,
       "benefit_postings": null
     },
@@ -9611,74 +9754,14 @@
       "benefit_postings": null
     },
     {
-      "id": "kr:1346110040480",
-      "name": "씨에이치음료(주)",
-      "group": "롯데",
-      "country": "KR",
-      "career_url": "https://recruit.lotte.co.kr/",
-      "career_scope": "group_portal",
-      "mode": "link_only",
-      "pay_raw_count": 4,
-      "finance_count": 0,
-      "benefit_postings": null
-    },
-    {
-      "id": "kr:1760110020145",
-      "name": "아주스틸(주)",
-      "group": "동국제강",
-      "country": "KR",
-      "career_url": "https://www.dongkuk.com/ko/recruit/index",
-      "career_scope": "group_guide",
-      "mode": "link_only",
-      "pay_raw_count": 13,
-      "finance_count": 0,
-      "benefit_postings": null
-    },
-    {
-      "id": "kr:1311110744639",
-      "name": "에이치디하이드로젠(주)",
-      "group": "HD현대",
-      "country": "KR",
-      "career_url": "https://recruit.hd.com/kr/mainLayout",
-      "career_scope": "group_portal",
-      "mode": "link_only",
-      "pay_raw_count": 3,
-      "finance_count": 0,
-      "benefit_postings": null
-    },
-    {
-      "id": "kr:1701110769416",
-      "name": "에이치디현대로보틱스(주)",
-      "group": "HD현대",
-      "country": "KR",
-      "career_url": "https://recruit.hd.com/kr/mainLayout",
-      "career_scope": "group_portal",
-      "mode": "link_only",
-      "pay_raw_count": 7,
-      "finance_count": 0,
-      "benefit_postings": null
-    },
-    {
-      "id": "kr:1801111430113",
-      "name": "에이치디현대마린솔루션테크(주)",
-      "group": "HD현대",
-      "country": "KR",
-      "career_url": "https://recruit.hd.com/kr/mainLayout",
-      "career_scope": "group_portal",
-      "mode": "link_only",
-      "pay_raw_count": 6,
-      "finance_count": 0,
-      "benefit_postings": null
-    },
-    {
       "id": "lever:zoox",
       "name": "Zoox (Amazon 계열)",
       "country": null,
       "career_url": "https://jobs.lever.co/zoox",
       "career_scope": "official_ats",
       "mode": "auto_verified",
-      "posting_count": 166,
-      "salary_range_count": 152,
+      "posting_count": 169,
+      "salary_range_count": 155,
       "benefit_postings": 0
     },
     {
@@ -9688,7 +9771,7 @@
       "career_url": "https://jobs.lever.co/woven-by-toyota",
       "career_scope": "official_ats",
       "mode": "auto_verified",
-      "posting_count": 82,
+      "posting_count": 84,
       "salary_range_count": 0,
       "benefit_postings": 0
     },
@@ -9699,7 +9782,7 @@
       "career_url": "https://jobs.lever.co/palantir",
       "career_scope": "official_ats",
       "mode": "auto_verified",
-      "posting_count": 189,
+      "posting_count": 191,
       "salary_range_count": 0,
       "benefit_postings": 0
     },
@@ -9710,7 +9793,7 @@
       "career_url": "https://jobs.lever.co/mujininc",
       "career_scope": "official_ats",
       "mode": "auto_verified",
-      "posting_count": 39,
+      "posting_count": 38,
       "salary_range_count": 0,
       "benefit_postings": 0
     },
@@ -9721,7 +9804,7 @@
       "career_url": "https://jobs.lever.co/anybotics",
       "career_scope": "official_ats",
       "mode": "auto_verified",
-      "posting_count": 12,
+      "posting_count": 10,
       "salary_range_count": 1,
       "benefit_postings": 0
     },
@@ -9743,7 +9826,7 @@
       "career_url": "https://jobs.lever.co/tri",
       "career_scope": "official_ats",
       "mode": "auto_verified",
-      "posting_count": 29,
+      "posting_count": 30,
       "salary_range_count": 0,
       "benefit_postings": 0
     },

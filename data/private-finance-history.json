@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-19T11:04:18.787030+09:00",
+  "generated_at": "2026-12-20T11:10:40.021337+09:00",
   "source": "https://www.data.go.kr/data/15043459/openapi.do",
   "summary": {
     "eligible": 1129,
@@ -10,9 +10,9 @@
       2023
     ],
     "attempted": 36,
-    "verified": 31,
-    "nonempty": 3,
-    "failed": 5,
+    "verified": 0,
+    "nonempty": 0,
+    "failed": 36,
     "companies_with_records": 49,
     "companies_all_three_years": 31,
     "records": 225,
@@ -2358,6 +2358,186 @@
       "attempted_at": "2026-12-19T11:04:18.787030+09:00",
       "status": "empty",
       "last_success_at": "2026-12-19T11:04:18.787030+09:00"
+    },
+    "1801111262053:2025": {
+      "attempted_at": "2026-12-20T11:10:40.021337+09:00",
+      "status": "failed_retained",
+      "error_type": "URLError"
+    },
+    "1801111262053:2024": {
+      "attempted_at": "2026-12-20T11:10:40.021337+09:00",
+      "status": "failed_retained",
+      "error_type": "URLError"
+    },
+    "1801111262053:2023": {
+      "attempted_at": "2026-12-20T11:10:40.021337+09:00",
+      "status": "failed_retained",
+      "error_type": "URLError"
+    },
+    "1101110612980:2025": {
+      "attempted_at": "2026-12-20T11:10:40.021337+09:00",
+      "status": "failed_retained",
+      "error_type": "URLError"
+    },
+    "1101110612980:2024": {
+      "attempted_at": "2026-12-20T11:10:40.021337+09:00",
+      "status": "failed_retained",
+      "error_type": "URLError"
+    },
+    "1101110612980:2023": {
+      "attempted_at": "2026-12-20T11:10:40.021337+09:00",
+      "status": "failed_retained",
+      "error_type": "URLError"
+    },
+    "1101110205975:2025": {
+      "attempted_at": "2026-12-20T11:10:40.021337+09:00",
+      "status": "failed_retained",
+      "error_type": "URLError"
+    },
+    "1101110205975:2024": {
+      "attempted_at": "2026-12-20T11:10:40.021337+09:00",
+      "status": "failed_retained",
+      "error_type": "URLError"
+    },
+    "1101110205975:2023": {
+      "attempted_at": "2026-12-20T11:10:40.021337+09:00",
+      "status": "failed_retained",
+      "error_type": "URLError"
+    },
+    "1101110400533:2025": {
+      "attempted_at": "2026-12-20T11:10:40.021337+09:00",
+      "status": "failed_retained",
+      "error_type": "URLError"
+    },
+    "1101110400533:2024": {
+      "attempted_at": "2026-12-20T11:10:40.021337+09:00",
+      "status": "failed_retained",
+      "error_type": "URLError"
+    },
+    "1101110400533:2023": {
+      "attempted_at": "2026-12-20T11:10:40.021337+09:00",
+      "status": "failed_retained",
+      "error_type": "URLError"
+    },
+    "2062110018313:2025": {
+      "attempted_at": "2026-12-20T11:10:40.021337+09:00",
+      "status": "failed_retained",
+      "error_type": "URLError"
+    },
+    "2062110018313:2024": {
+      "attempted_at": "2026-12-20T11:10:40.021337+09:00",
+      "status": "failed_retained",
+      "error_type": "URLError"
+    },
+    "2062110018313:2023": {
+      "attempted_at": "2026-12-20T11:10:40.021337+09:00",
+      "status": "failed_retained",
+      "error_type": "URLError"
+    },
+    "2001110366942:2025": {
+      "attempted_at": "2026-12-20T11:10:40.021337+09:00",
+      "status": "failed_retained",
+      "error_type": "URLError"
+    },
+    "2001110366942:2024": {
+      "attempted_at": "2026-12-20T11:10:40.021337+09:00",
+      "status": "failed_retained",
+      "error_type": "URLError"
+    },
+    "2001110366942:2023": {
+      "attempted_at": "2026-12-20T11:10:40.021337+09:00",
+      "status": "failed_retained",
+      "error_type": "URLError"
+    },
+    "1101115223964:2025": {
+      "attempted_at": "2026-12-20T11:10:40.021337+09:00",
+      "status": "failed_retained",
+      "error_type": "URLError"
+    },
+    "1101115223964:2024": {
+      "attempted_at": "2026-12-20T11:10:40.021337+09:00",
+      "status": "failed_retained",
+      "error_type": "URLError"
+    },
+    "1101115223964:2023": {
+      "attempted_at": "2026-12-20T11:10:40.021337+09:00",
+      "status": "failed_retained",
+      "error_type": "URLError"
+    },
+    "2062110089934:2025": {
+      "attempted_at": "2026-12-20T11:10:40.021337+09:00",
+      "status": "failed_retained",
+      "error_type": "URLError"
+    },
+    "2062110089934:2024": {
+      "attempted_at": "2026-12-20T11:10:40.021337+09:00",
+      "status": "failed_retained",
+      "error_type": "URLError"
+    },
+    "2062110089934:2023": {
+      "attempted_at": "2026-12-20T11:10:40.021337+09:00",
+      "status": "failed_retained",
+      "error_type": "URLError"
+    },
+    "1101114881218:2025": {
+      "attempted_at": "2026-12-20T11:10:40.021337+09:00",
+      "status": "failed_retained",
+      "error_type": "URLError"
+    },
+    "1101114881218:2024": {
+      "attempted_at": "2026-12-20T11:10:40.021337+09:00",
+      "status": "failed_retained",
+      "error_type": "URLError"
+    },
+    "1101114881218:2023": {
+      "attempted_at": "2026-12-20T11:10:40.021337+09:00",
+      "status": "failed_retained",
+      "error_type": "URLError"
+    },
+    "2849110246627:2025": {
+      "attempted_at": "2026-12-20T11:10:40.021337+09:00",
+      "status": "failed_retained",
+      "error_type": "URLError"
+    },
+    "2849110246627:2024": {
+      "attempted_at": "2026-12-20T11:10:40.021337+09:00",
+      "status": "failed_retained",
+      "error_type": "URLError"
+    },
+    "2849110246627:2023": {
+      "attempted_at": "2026-12-20T11:10:40.021337+09:00",
+      "status": "failed_retained",
+      "error_type": "URLError"
+    },
+    "1101113466178:2025": {
+      "attempted_at": "2026-12-20T11:10:40.021337+09:00",
+      "status": "failed_retained",
+      "error_type": "URLError"
+    },
+    "1101113466178:2024": {
+      "attempted_at": "2026-12-20T11:10:40.021337+09:00",
+      "status": "failed_retained",
+      "error_type": "URLError"
+    },
+    "1101113466178:2023": {
+      "attempted_at": "2026-12-20T11:10:40.021337+09:00",
+      "status": "failed_retained",
+      "error_type": "URLError"
+    },
+    "1101110626501:2025": {
+      "attempted_at": "2026-12-20T11:10:40.021337+09:00",
+      "status": "failed_retained",
+      "error_type": "URLError"
+    },
+    "1101110626501:2024": {
+      "attempted_at": "2026-12-20T11:10:40.021337+09:00",
+      "status": "failed_retained",
+      "error_type": "URLError"
+    },
+    "1101110626501:2023": {
+      "attempted_at": "2026-12-20T11:10:40.021337+09:00",
+      "status": "failed_retained",
+      "error_type": "URLError"
     }
   },
   "companies": {

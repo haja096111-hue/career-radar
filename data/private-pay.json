@@ -1,14 +1,14 @@
 {
   "version": 1,
-  "generated_at": "2026-12-19T11:04:11.691158+09:00",
+  "generated_at": "2026-12-20T11:05:43.011139+09:00",
   "source": "https://www.data.go.kr/data/15043184/openapi.do",
   "policy": "공식 평균급여 원본 수치. 금액 단위·급여 산정기간 미확인. 신입초임이나 확정 연봉 아님. 연봉순위·5천만원 필터 제외.",
   "summary": {
     "eligible": 1129,
     "attempted": 24,
-    "verified": 24,
-    "failed": 0,
-    "positive_this_run": 10,
+    "verified": 0,
+    "failed": 24,
+    "positive_this_run": 0,
     "companies_with_observations": 333,
     "companies_with_positive_raw": 101,
     "observations": 2347,
@@ -1695,6 +1695,126 @@
       "attempted_at": "2026-12-19T11:04:11.691158+09:00",
       "status": "verified",
       "last_success_at": "2026-12-19T11:04:11.691158+09:00"
+    },
+    "1345110611259": {
+      "attempted_at": "2026-12-20T11:05:43.011139+09:00",
+      "status": "failed_retained",
+      "error_type": "URLError"
+    },
+    "1345110187812": {
+      "attempted_at": "2026-12-20T11:05:43.011139+09:00",
+      "status": "failed_retained",
+      "error_type": "URLError"
+    },
+    "1346110001036": {
+      "attempted_at": "2026-12-20T11:05:43.011139+09:00",
+      "status": "failed_retained",
+      "error_type": "URLError"
+    },
+    "1101110015762": {
+      "attempted_at": "2026-12-20T11:05:43.011139+09:00",
+      "status": "failed_retained",
+      "error_type": "URLError"
+    },
+    "1201110566317": {
+      "attempted_at": "2026-12-20T11:05:43.011139+09:00",
+      "status": "failed_retained",
+      "error_type": "URLError"
+    },
+    "1201110601501": {
+      "attempted_at": "2026-12-20T11:05:43.011139+09:00",
+      "status": "failed_retained",
+      "error_type": "URLError"
+    },
+    "1101110394174": {
+      "attempted_at": "2026-12-20T11:05:43.011139+09:00",
+      "status": "failed_retained",
+      "error_type": "URLError"
+    },
+    "1101115282077": {
+      "attempted_at": "2026-12-20T11:05:43.011139+09:00",
+      "status": "failed_retained",
+      "error_type": "URLError"
+    },
+    "1101110240509": {
+      "attempted_at": "2026-12-20T11:05:43.011139+09:00",
+      "status": "failed_retained",
+      "error_type": "URLError"
+    },
+    "1301110001626": {
+      "attempted_at": "2026-12-20T11:05:43.011139+09:00",
+      "status": "failed_retained",
+      "error_type": "URLError"
+    },
+    "1101110335649": {
+      "attempted_at": "2026-12-20T11:05:43.011139+09:00",
+      "status": "failed_retained",
+      "error_type": "URLError"
+    },
+    "1101110346901": {
+      "attempted_at": "2026-12-20T11:05:43.011139+09:00",
+      "status": "failed_retained",
+      "error_type": "URLError"
+    },
+    "1648140003466": {
+      "attempted_at": "2026-12-20T11:05:43.011139+09:00",
+      "status": "failed_retained",
+      "error_type": "URLError"
+    },
+    "1615110011795": {
+      "attempted_at": "2026-12-20T11:05:43.011139+09:00",
+      "status": "failed_retained",
+      "error_type": "URLError"
+    },
+    "1647110003490": {
+      "attempted_at": "2026-12-20T11:05:43.011139+09:00",
+      "status": "failed_retained",
+      "error_type": "URLError"
+    },
+    "1760110039005": {
+      "attempted_at": "2026-12-20T11:05:43.011139+09:00",
+      "status": "failed_retained",
+      "error_type": "URLError"
+    },
+    "1648110061337": {
+      "attempted_at": "2026-12-20T11:05:43.011139+09:00",
+      "status": "failed_retained",
+      "error_type": "URLError"
+    },
+    "2301110176840": {
+      "attempted_at": "2026-12-20T11:05:43.011139+09:00",
+      "status": "failed_retained",
+      "error_type": "URLError"
+    },
+    "1311110077896": {
+      "attempted_at": "2026-12-20T11:05:43.011139+09:00",
+      "status": "failed_retained",
+      "error_type": "URLError"
+    },
+    "1101114720945": {
+      "attempted_at": "2026-12-20T11:05:43.011139+09:00",
+      "status": "failed_retained",
+      "error_type": "URLError"
+    },
+    "1314110209166": {
+      "attempted_at": "2026-12-20T11:05:43.011139+09:00",
+      "status": "failed_retained",
+      "error_type": "URLError"
+    },
+    "1244110011884": {
+      "attempted_at": "2026-12-20T11:05:43.011139+09:00",
+      "status": "failed_retained",
+      "error_type": "URLError"
+    },
+    "1101115554418": {
+      "attempted_at": "2026-12-20T11:05:43.011139+09:00",
+      "status": "failed_retained",
+      "error_type": "URLError"
+    },
+    "1101110557061": {
+      "attempted_at": "2026-12-20T11:05:43.011139+09:00",
+      "status": "failed_retained",
+      "error_type": "URLError"
     }
   },
   "companies": {

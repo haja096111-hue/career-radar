@@ -3,7 +3,7 @@
   "states": {
     "lever:zoox": {
       "status": "success",
-      "last_success_at": "2026-12-19T11:05:15.222710+09:00",
+      "last_success_at": "2026-12-20T11:18:05.027696+09:00",
       "raw_count": 272,
       "count": 169,
       "salary_count": 155,
@@ -14,7 +14,7 @@
     },
     "lever:woven-by-toyota": {
       "status": "success",
-      "last_success_at": "2026-12-19T11:05:15.222710+09:00",
+      "last_success_at": "2026-12-20T11:18:05.027696+09:00",
       "raw_count": 168,
       "count": 84,
       "salary_count": 0,
@@ -25,7 +25,7 @@
     },
     "lever:palantir": {
       "status": "success",
-      "last_success_at": "2026-12-19T11:05:15.222710+09:00",
+      "last_success_at": "2026-12-20T11:18:05.027696+09:00",
       "raw_count": 315,
       "count": 191,
       "salary_count": 0,
@@ -52,7 +52,7 @@
     },
     "lever:mujininc": {
       "status": "success",
-      "last_success_at": "2026-12-19T11:05:15.222710+09:00",
+      "last_success_at": "2026-12-20T11:18:05.027696+09:00",
       "raw_count": 88,
       "count": 38,
       "salary_count": 0,
@@ -63,7 +63,7 @@
     },
     "lever:anybotics": {
       "status": "success",
-      "last_success_at": "2026-12-19T11:05:15.222710+09:00",
+      "last_success_at": "2026-12-20T11:18:05.027696+09:00",
       "raw_count": 22,
       "count": 10,
       "salary_count": 1,
@@ -74,7 +74,7 @@
     },
     "lever:osaro": {
       "status": "success",
-      "last_success_at": "2026-12-19T11:05:15.222710+09:00",
+      "last_success_at": "2026-12-20T11:18:05.027696+09:00",
       "raw_count": 9,
       "count": 9,
       "salary_count": 7,
@@ -85,7 +85,7 @@
     },
     "lever:tri": {
       "status": "success",
-      "last_success_at": "2026-12-19T11:05:15.222710+09:00",
+      "last_success_at": "2026-12-20T11:18:05.027696+09:00",
       "raw_count": 55,
       "count": 30,
       "salary_count": 0,
@@ -96,7 +96,7 @@
     },
     "lever:weride": {
       "status": "success",
-      "last_success_at": "2026-12-19T11:05:15.222710+09:00",
+      "last_success_at": "2026-12-20T11:18:05.027696+09:00",
       "raw_count": 4,
       "count": 3,
       "salary_count": 0,
@@ -107,7 +107,7 @@
     },
     "lever:capstan-medical": {
       "status": "success",
-      "last_success_at": "2026-12-19T11:05:15.222710+09:00",
+      "last_success_at": "2026-12-20T11:18:05.027696+09:00",
       "raw_count": 27,
       "count": 24,
       "salary_count": 0,
@@ -118,7 +118,7 @@
     },
     "lever:solestial": {
       "status": "success",
-      "last_success_at": "2026-12-19T11:05:15.222710+09:00",
+      "last_success_at": "2026-12-20T11:18:05.027696+09:00",
       "raw_count": 7,
       "count": 6,
       "salary_count": 0,
@@ -3096,7 +3096,7 @@
         "id": "zoox:e1f6143d-a18d-4d92-ad6c-fb2cd661609e",
         "company": "Zoox (Amazon 계열)",
         "title": "Systems Test Engineer, System Behavior Analysis",
-        "location": "San Diego, CA",
+        "location": "Foster City, CA",
         "country": "US",
         "employment": "Full-time",
         "workplace": "hybrid",

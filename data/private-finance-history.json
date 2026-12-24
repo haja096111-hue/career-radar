@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-23T12:21:26.098823+09:00",
+  "generated_at": "2026-12-24T12:14:42.371631+09:00",
   "source": "https://www.data.go.kr/data/15043459/openapi.do",
   "summary": {
     "eligible": 1129,
@@ -10,12 +10,12 @@
       2023
     ],
     "attempted": 36,
-    "verified": 28,
-    "nonempty": 4,
-    "failed": 8,
-    "companies_with_records": 51,
-    "companies_all_three_years": 32,
-    "records": 232,
+    "verified": 26,
+    "nonempty": 5,
+    "failed": 10,
+    "companies_with_records": 53,
+    "companies_all_three_years": 33,
+    "records": 242,
     "verified_growth_rates": 0
   },
   "states": {
@@ -2898,6 +2898,186 @@
       "attempted_at": "2026-12-23T12:21:26.098823+09:00",
       "status": "empty",
       "last_success_at": "2026-12-23T12:21:26.098823+09:00"
+    },
+    "1311110701465:2025": {
+      "attempted_at": "2026-12-24T12:14:42.371631+09:00",
+      "status": "failed_retained",
+      "error_type": "RemoteDisconnected"
+    },
+    "1311110701465:2024": {
+      "attempted_at": "2026-12-24T12:14:42.371631+09:00",
+      "status": "empty",
+      "last_success_at": "2026-12-24T12:14:42.371631+09:00"
+    },
+    "1311110701465:2023": {
+      "attempted_at": "2026-12-24T12:14:42.371631+09:00",
+      "status": "failed_retained",
+      "error_type": "RemoteDisconnected"
+    },
+    "2001110091979:2025": {
+      "attempted_at": "2026-12-24T12:14:42.371631+09:00",
+      "status": "empty",
+      "last_success_at": "2026-12-24T12:14:42.371631+09:00"
+    },
+    "2001110091979:2024": {
+      "attempted_at": "2026-12-24T12:14:42.371631+09:00",
+      "status": "failed_retained",
+      "error_type": "RemoteDisconnected"
+    },
+    "2001110091979:2023": {
+      "attempted_at": "2026-12-24T12:14:42.371631+09:00",
+      "status": "failed_retained",
+      "error_type": "RemoteDisconnected"
+    },
+    "2001110076391:2025": {
+      "attempted_at": "2026-12-24T12:14:42.371631+09:00",
+      "status": "empty",
+      "last_success_at": "2026-12-24T12:14:42.371631+09:00"
+    },
+    "2001110076391:2024": {
+      "attempted_at": "2026-12-24T12:14:42.371631+09:00",
+      "status": "empty",
+      "last_success_at": "2026-12-24T12:14:42.371631+09:00"
+    },
+    "2001110076391:2023": {
+      "attempted_at": "2026-12-24T12:14:42.371631+09:00",
+      "status": "empty",
+      "last_success_at": "2026-12-24T12:14:42.371631+09:00"
+    },
+    "1346110027454:2025": {
+      "attempted_at": "2026-12-24T12:14:42.371631+09:00",
+      "status": "empty",
+      "last_success_at": "2026-12-24T12:14:42.371631+09:00"
+    },
+    "1346110027454:2024": {
+      "attempted_at": "2026-12-24T12:14:42.371631+09:00",
+      "status": "empty",
+      "last_success_at": "2026-12-24T12:14:42.371631+09:00"
+    },
+    "1346110027454:2023": {
+      "attempted_at": "2026-12-24T12:14:42.371631+09:00",
+      "status": "empty",
+      "last_success_at": "2026-12-24T12:14:42.371631+09:00"
+    },
+    "1101117980570:2025": {
+      "attempted_at": "2026-12-24T12:14:42.371631+09:00",
+      "status": "empty",
+      "last_success_at": "2026-12-24T12:14:42.371631+09:00"
+    },
+    "1101117980570:2024": {
+      "attempted_at": "2026-12-24T12:14:42.371631+09:00",
+      "status": "empty",
+      "last_success_at": "2026-12-24T12:14:42.371631+09:00"
+    },
+    "1101117980570:2023": {
+      "attempted_at": "2026-12-24T12:14:42.371631+09:00",
+      "status": "empty",
+      "last_success_at": "2026-12-24T12:14:42.371631+09:00"
+    },
+    "1244110006602:2025": {
+      "attempted_at": "2026-12-24T12:14:42.371631+09:00",
+      "status": "verified",
+      "last_success_at": "2026-12-24T12:14:42.371631+09:00"
+    },
+    "1244110006602:2024": {
+      "attempted_at": "2026-12-24T12:14:42.371631+09:00",
+      "status": "failed_retained",
+      "error_type": "RemoteDisconnected"
+    },
+    "1244110006602:2023": {
+      "attempted_at": "2026-12-24T12:14:42.371631+09:00",
+      "status": "verified",
+      "last_success_at": "2026-12-24T12:14:42.371631+09:00"
+    },
+    "1101114708149:2025": {
+      "attempted_at": "2026-12-24T12:14:42.371631+09:00",
+      "status": "empty",
+      "last_success_at": "2026-12-24T12:14:42.371631+09:00"
+    },
+    "1101114708149:2024": {
+      "attempted_at": "2026-12-24T12:14:42.371631+09:00",
+      "status": "empty",
+      "last_success_at": "2026-12-24T12:14:42.371631+09:00"
+    },
+    "1101114708149:2023": {
+      "attempted_at": "2026-12-24T12:14:42.371631+09:00",
+      "status": "empty",
+      "last_success_at": "2026-12-24T12:14:42.371631+09:00"
+    },
+    "1101115440485:2025": {
+      "attempted_at": "2026-12-24T12:14:42.371631+09:00",
+      "status": "failed_retained",
+      "error_type": "URLError"
+    },
+    "1101115440485:2024": {
+      "attempted_at": "2026-12-24T12:14:42.371631+09:00",
+      "status": "empty",
+      "last_success_at": "2026-12-24T12:14:42.371631+09:00"
+    },
+    "1101115440485:2023": {
+      "attempted_at": "2026-12-24T12:14:42.371631+09:00",
+      "status": "failed_retained",
+      "error_type": "RemoteDisconnected"
+    },
+    "1101115239862:2025": {
+      "attempted_at": "2026-12-24T12:14:42.371631+09:00",
+      "status": "empty",
+      "last_success_at": "2026-12-24T12:14:42.371631+09:00"
+    },
+    "1101115239862:2024": {
+      "attempted_at": "2026-12-24T12:14:42.371631+09:00",
+      "status": "failed_retained",
+      "error_type": "RemoteDisconnected"
+    },
+    "1101115239862:2023": {
+      "attempted_at": "2026-12-24T12:14:42.371631+09:00",
+      "status": "failed_retained",
+      "error_type": "RemoteDisconnected"
+    },
+    "1101116841070:2025": {
+      "attempted_at": "2026-12-24T12:14:42.371631+09:00",
+      "status": "empty",
+      "last_success_at": "2026-12-24T12:14:42.371631+09:00"
+    },
+    "1101116841070:2024": {
+      "attempted_at": "2026-12-24T12:14:42.371631+09:00",
+      "status": "empty",
+      "last_success_at": "2026-12-24T12:14:42.371631+09:00"
+    },
+    "1101116841070:2023": {
+      "attempted_at": "2026-12-24T12:14:42.371631+09:00",
+      "status": "empty",
+      "last_success_at": "2026-12-24T12:14:42.371631+09:00"
+    },
+    "1101118113146:2025": {
+      "attempted_at": "2026-12-24T12:14:42.371631+09:00",
+      "status": "empty",
+      "last_success_at": "2026-12-24T12:14:42.371631+09:00"
+    },
+    "1101118113146:2024": {
+      "attempted_at": "2026-12-24T12:14:42.371631+09:00",
+      "status": "failed_retained",
+      "error_type": "RemoteDisconnected"
+    },
+    "1101118113146:2023": {
+      "attempted_at": "2026-12-24T12:14:42.371631+09:00",
+      "status": "empty",
+      "last_success_at": "2026-12-24T12:14:42.371631+09:00"
+    },
+    "1355110106027:2025": {
+      "attempted_at": "2026-12-24T12:14:42.371631+09:00",
+      "status": "verified",
+      "last_success_at": "2026-12-24T12:14:42.371631+09:00"
+    },
+    "1355110106027:2024": {
+      "attempted_at": "2026-12-24T12:14:42.371631+09:00",
+      "status": "verified",
+      "last_success_at": "2026-12-24T12:14:42.371631+09:00"
+    },
+    "1355110106027:2023": {
+      "attempted_at": "2026-12-24T12:14:42.371631+09:00",
+      "status": "verified",
+      "last_success_at": "2026-12-24T12:14:42.371631+09:00"
     }
   },
   "companies": {
@@ -8135,6 +8315,260 @@
       "name": "(주)포레지아",
       "group": "대광",
       "records": []
+    },
+    "1311110701465": {
+      "crno": "1311110701465",
+      "name": "공공제1호양주회천피에프브이(주)",
+      "group": "대광",
+      "records": []
+    },
+    "2001110091979": {
+      "crno": "2001110091979",
+      "name": "대광로제비앙(주)",
+      "group": "대광",
+      "records": []
+    },
+    "2001110076391": {
+      "crno": "2001110076391",
+      "name": "로제비앙건설(주)",
+      "group": "대광",
+      "records": []
+    },
+    "1346110027454": {
+      "crno": "1346110027454",
+      "name": "(주)고려에프앤에프",
+      "group": "대명화학",
+      "records": []
+    },
+    "1101117980570": {
+      "crno": "1101117980570",
+      "name": "(주)더블유엠엠스튜디오스",
+      "group": "대명화학",
+      "records": []
+    },
+    "1244110006602": {
+      "crno": "1244110006602",
+      "name": "(주)디에이피",
+      "group": "대명화학",
+      "records": [
+        {
+          "crno": "1244110006602",
+          "year": 2025,
+          "scope_code": "110",
+          "scope": "연결요약재무제표",
+          "currency": "KRW",
+          "base_date": "20251231",
+          "amounts": {
+            "revenue": "543196073695",
+            "operating_profit": "-57819484914",
+            "net_income": "-64776389429",
+            "assets": "555426058972",
+            "liabilities": "576197511000",
+            "equity": "-20771452028",
+            "capital": "11372251500"
+          },
+          "source": "https://www.data.go.kr/data/15043459/openapi.do"
+        },
+        {
+          "crno": "1244110006602",
+          "year": 2025,
+          "scope_code": "120",
+          "scope": "별도요약재무제표",
+          "currency": "KRW",
+          "base_date": "20251231",
+          "amounts": {
+            "revenue": "329542961820",
+            "operating_profit": "1928283924",
+            "net_income": "8446852735",
+            "assets": "243025566990",
+            "liabilities": "150004666001",
+            "equity": "93020900989",
+            "capital": "11372251500"
+          },
+          "source": "https://www.data.go.kr/data/15043459/openapi.do"
+        },
+        {
+          "crno": "1244110006602",
+          "year": 2023,
+          "scope_code": "110",
+          "scope": "연결요약재무제표",
+          "currency": "KRW",
+          "base_date": "20231231",
+          "amounts": {
+            "revenue": "403492017530",
+            "operating_profit": "-13064221797",
+            "net_income": "-12543777266",
+            "assets": "328660731412",
+            "liabilities": "231734838297",
+            "equity": "96925893115",
+            "capital": "11372251500"
+          },
+          "source": "https://www.data.go.kr/data/15043459/openapi.do"
+        },
+        {
+          "crno": "1244110006602",
+          "year": 2023,
+          "scope_code": "120",
+          "scope": "별도요약재무제표",
+          "currency": "KRW",
+          "base_date": "20231231",
+          "amounts": {
+            "revenue": "356284540225",
+            "operating_profit": "11256661109",
+            "net_income": "-4798540695",
+            "assets": "216710548565",
+            "liabilities": "110159586692",
+            "equity": "106550961873",
+            "capital": "11372251500"
+          },
+          "source": "https://www.data.go.kr/data/15043459/openapi.do"
+        }
+      ]
+    },
+    "1101114708149": {
+      "crno": "1101114708149",
+      "name": "(주)디코드컴퍼니",
+      "group": "대명화학",
+      "records": []
+    },
+    "1101115440485": {
+      "crno": "1101115440485",
+      "name": "(주)레시피그룹",
+      "group": "대명화학",
+      "records": []
+    },
+    "1101115239862": {
+      "crno": "1101115239862",
+      "name": "(주)레이어",
+      "group": "대명화학",
+      "records": []
+    },
+    "1101116841070": {
+      "crno": "1101116841070",
+      "name": "(주)마뗑킴",
+      "group": "대명화학",
+      "records": []
+    },
+    "1101118113146": {
+      "crno": "1101118113146",
+      "name": "(주)머슬암드",
+      "group": "대명화학",
+      "records": []
+    },
+    "1355110106027": {
+      "crno": "1355110106027",
+      "name": "(주)모다이노칩",
+      "group": "대명화학",
+      "records": [
+        {
+          "crno": "1355110106027",
+          "year": 2025,
+          "scope_code": "110",
+          "scope": "연결요약재무제표",
+          "currency": "KRW",
+          "base_date": "20251231",
+          "amounts": {
+            "revenue": "358077406550",
+            "operating_profit": "27867506133",
+            "net_income": "-6231449470",
+            "assets": "951365885337",
+            "liabilities": "577830893089",
+            "equity": "373534992248",
+            "capital": "39860811000"
+          },
+          "source": "https://www.data.go.kr/data/15043459/openapi.do"
+        },
+        {
+          "crno": "1355110106027",
+          "year": 2025,
+          "scope_code": "120",
+          "scope": "별도요약재무제표",
+          "currency": "KRW",
+          "base_date": "20251231",
+          "amounts": {
+            "revenue": "148004498039",
+            "operating_profit": "18899288975",
+            "net_income": "-3182027749",
+            "assets": "841012561135",
+            "liabilities": "475292112918",
+            "equity": "365720448217",
+            "capital": "39860811000"
+          },
+          "source": "https://www.data.go.kr/data/15043459/openapi.do"
+        },
+        {
+          "crno": "1355110106027",
+          "year": 2024,
+          "scope_code": "110",
+          "scope": "연결요약재무제표",
+          "currency": "KRW",
+          "base_date": "20241231",
+          "amounts": {
+            "revenue": "388939088953",
+            "operating_profit": "38613148988",
+            "net_income": "12696768035",
+            "assets": "968063580695",
+            "liabilities": "586504931429",
+            "equity": "381558649266",
+            "capital": "39860811000"
+          },
+          "source": "https://www.data.go.kr/data/15043459/openapi.do"
+        },
+        {
+          "crno": "1355110106027",
+          "year": 2024,
+          "scope_code": "120",
+          "scope": "별도요약재무제표",
+          "currency": "KRW",
+          "base_date": "20241231",
+          "amounts": {
+            "revenue": "159936091913",
+            "operating_profit": "29993078071",
+            "net_income": "15668064884",
+            "assets": "847919109961",
+            "liabilities": "477368585203",
+            "equity": "370550524758",
+            "capital": "39860811000"
+          },
+          "source": "https://www.data.go.kr/data/15043459/openapi.do"
+        },
+        {
+          "crno": "1355110106027",
+          "year": 2023,
+          "scope_code": "110",
+          "scope": "연결요약재무제표",
+          "currency": "KRW",
+          "base_date": "20231231",
+          "amounts": {
+            "revenue": "390033884588",
+            "operating_profit": "16227308107",
+            "net_income": "-9848998086",
+            "assets": "983711819525",
+            "liabilities": "615418500849",
+            "equity": "368293318676",
+            "capital": "39860811000"
+          },
+          "source": "https://www.data.go.kr/data/15043459/openapi.do"
+        },
+        {
+          "crno": "1355110106027",
+          "year": 2023,
+          "scope_code": "120",
+          "scope": "별도요약재무제표",
+          "currency": "KRW",
+          "base_date": "20231231",
+          "amounts": {
+            "revenue": "152239461805",
+            "operating_profit": "21174641657",
+            "net_income": "-8116362666",
+            "assets": "871616339557",
+            "liabilities": "516639704233",
+            "equity": "354976635324",
+            "capital": "39860811000"
+          },
+          "source": "https://www.data.go.kr/data/15043459/openapi.do"
+        }
+      ]
     }
   },
   "policy": "사업연도·통화·재무제표 구분·기준일별 원본 자료. 동일 단위 및 비교 가능한 결산 기간 확인 전 성장률·수익률·추천 점수 미산출."

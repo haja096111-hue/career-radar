@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-24T12:14:35.993426+09:00",
+  "generated_at": "2026-12-25T12:11:12.513612+09:00",
   "source": "https://www.data.go.kr/data/15043184/openapi.do",
   "policy": "공식 평균급여 원본 수치. 금액 단위·급여 산정기간 미확인. 신입초임이나 확정 연봉 아님. 연봉순위·5천만원 필터 제외.",
   "summary": {
@@ -8,10 +8,10 @@
     "attempted": 24,
     "verified": 24,
     "failed": 0,
-    "positive_this_run": 2,
-    "companies_with_observations": 379,
-    "companies_with_positive_raw": 118,
-    "observations": 2665,
+    "positive_this_run": 5,
+    "companies_with_observations": 403,
+    "companies_with_positive_raw": 123,
+    "observations": 2811,
     "verified_annual_pay": 0,
     "verified_entry_pay": 0
   },
@@ -1935,6 +1935,126 @@
       "attempted_at": "2026-12-24T12:14:35.993426+09:00",
       "status": "verified",
       "last_success_at": "2026-12-24T12:14:35.993426+09:00"
+    },
+    "1716110015355": {
+      "attempted_at": "2026-12-25T12:11:12.513612+09:00",
+      "status": "verified",
+      "last_success_at": "2026-12-25T12:11:12.513612+09:00"
+    },
+    "1716110024976": {
+      "attempted_at": "2026-12-25T12:11:12.513612+09:00",
+      "status": "verified",
+      "last_success_at": "2026-12-25T12:11:12.513612+09:00"
+    },
+    "1446110021131": {
+      "attempted_at": "2026-12-25T12:11:12.513612+09:00",
+      "status": "verified",
+      "last_success_at": "2026-12-25T12:11:12.513612+09:00"
+    },
+    "1748110030463": {
+      "attempted_at": "2026-12-25T12:11:12.513612+09:00",
+      "status": "verified",
+      "last_success_at": "2026-12-25T12:11:12.513612+09:00"
+    },
+    "1101118683719": {
+      "attempted_at": "2026-12-25T12:11:12.513612+09:00",
+      "status": "verified",
+      "last_success_at": "2026-12-25T12:11:12.513612+09:00"
+    },
+    "1101115237452": {
+      "attempted_at": "2026-12-25T12:11:12.513612+09:00",
+      "status": "verified",
+      "last_success_at": "2026-12-25T12:11:12.513612+09:00"
+    },
+    "1101110738637": {
+      "attempted_at": "2026-12-25T12:11:12.513612+09:00",
+      "status": "verified",
+      "last_success_at": "2026-12-25T12:11:12.513612+09:00"
+    },
+    "1342110293277": {
+      "attempted_at": "2026-12-25T12:11:12.513612+09:00",
+      "status": "verified",
+      "last_success_at": "2026-12-25T12:11:12.513612+09:00"
+    },
+    "2843110011486": {
+      "attempted_at": "2026-12-25T12:11:12.513612+09:00",
+      "status": "verified",
+      "last_success_at": "2026-12-25T12:11:12.513612+09:00"
+    },
+    "1446110031544": {
+      "attempted_at": "2026-12-25T12:11:12.513612+09:00",
+      "status": "verified",
+      "last_success_at": "2026-12-25T12:11:12.513612+09:00"
+    },
+    "1101112447898": {
+      "attempted_at": "2026-12-25T12:11:12.513612+09:00",
+      "status": "verified",
+      "last_success_at": "2026-12-25T12:11:12.513612+09:00"
+    },
+    "1601110601016": {
+      "attempted_at": "2026-12-25T12:11:12.513612+09:00",
+      "status": "verified",
+      "last_success_at": "2026-12-25T12:11:12.513612+09:00"
+    },
+    "1101115262110": {
+      "attempted_at": "2026-12-25T12:11:12.513612+09:00",
+      "status": "verified",
+      "last_success_at": "2026-12-25T12:11:12.513612+09:00"
+    },
+    "1446110010001": {
+      "attempted_at": "2026-12-25T12:11:12.513612+09:00",
+      "status": "verified",
+      "last_success_at": "2026-12-25T12:11:12.513612+09:00"
+    },
+    "1101111060930": {
+      "attempted_at": "2026-12-25T12:11:12.513612+09:00",
+      "status": "verified",
+      "last_success_at": "2026-12-25T12:11:12.513612+09:00"
+    },
+    "1101118792627": {
+      "attempted_at": "2026-12-25T12:11:12.513612+09:00",
+      "status": "verified",
+      "last_success_at": "2026-12-25T12:11:12.513612+09:00"
+    },
+    "1101110862519": {
+      "attempted_at": "2026-12-25T12:11:12.513612+09:00",
+      "status": "verified",
+      "last_success_at": "2026-12-25T12:11:12.513612+09:00"
+    },
+    "1101118256467": {
+      "attempted_at": "2026-12-25T12:11:12.513612+09:00",
+      "status": "verified",
+      "last_success_at": "2026-12-25T12:11:12.513612+09:00"
+    },
+    "2111110050667": {
+      "attempted_at": "2026-12-25T12:11:12.513612+09:00",
+      "status": "verified",
+      "last_success_at": "2026-12-25T12:11:12.513612+09:00"
+    },
+    "1244110076473": {
+      "attempted_at": "2026-12-25T12:11:12.513612+09:00",
+      "status": "verified",
+      "last_success_at": "2026-12-25T12:11:12.513612+09:00"
+    },
+    "1101116860640": {
+      "attempted_at": "2026-12-25T12:11:12.513612+09:00",
+      "status": "verified",
+      "last_success_at": "2026-12-25T12:11:12.513612+09:00"
+    },
+    "1942110025248": {
+      "attempted_at": "2026-12-25T12:11:12.513612+09:00",
+      "status": "verified",
+      "last_success_at": "2026-12-25T12:11:12.513612+09:00"
+    },
+    "1746110005478": {
+      "attempted_at": "2026-12-25T12:11:12.513612+09:00",
+      "status": "verified",
+      "last_success_at": "2026-12-25T12:11:12.513612+09:00"
+    },
+    "1942110051392": {
+      "attempted_at": "2026-12-25T12:11:12.513612+09:00",
+      "status": "verified",
+      "last_success_at": "2026-12-25T12:11:12.513612+09:00"
     }
   },
   "companies": {
@@ -39256,6 +39376,2072 @@
           "name": "안산도시개발(주)",
           "amount_raw": null,
           "staff_raw": "54",
+          "tenure_raw": null,
+          "changed_date": null,
+          "open_date": "2025-10-14",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        }
+      ]
+    },
+    "1716110015355": {
+      "crno": "1716110015355",
+      "affiliate_name": "영덕풍력발전(주)",
+      "group": "삼천리",
+      "observations": [
+        {
+          "crno": "1716110015355",
+          "name": "영덕풍력발전(주)",
+          "amount_raw": null,
+          "staff_raw": null,
+          "tenure_raw": null,
+          "changed_date": "2026-10-30",
+          "open_date": "2026-12-24",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "1716110015355",
+          "name": "영덕풍력발전(주)",
+          "amount_raw": null,
+          "staff_raw": null,
+          "tenure_raw": null,
+          "changed_date": "2023-02-14",
+          "open_date": "2026-10-30",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "1716110015355",
+          "name": "영덕풍력발전(주)",
+          "amount_raw": null,
+          "staff_raw": null,
+          "tenure_raw": null,
+          "changed_date": "2023-02-14",
+          "open_date": "2026-01-01",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "1716110015355",
+          "name": "영덕풍력발전(주)",
+          "amount_raw": null,
+          "staff_raw": null,
+          "tenure_raw": null,
+          "changed_date": "2022-02-21",
+          "open_date": "2022-11-20",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        }
+      ]
+    },
+    "1716110024976": {
+      "crno": "1716110024976",
+      "affiliate_name": "영덕해파랑풍력발전(주)",
+      "group": "삼천리",
+      "observations": [
+        {
+          "crno": "1716110024976",
+          "name": "영덕해파랑풍력발전 주식회사",
+          "amount_raw": null,
+          "staff_raw": null,
+          "tenure_raw": null,
+          "changed_date": "2026-10-30",
+          "open_date": "2026-12-24",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "1716110024976",
+          "name": "영덕해파랑풍력발전 주식회사",
+          "amount_raw": null,
+          "staff_raw": null,
+          "tenure_raw": null,
+          "changed_date": "2022-11-21",
+          "open_date": "2026-10-30",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "1716110024976",
+          "name": "영덕해파랑풍력발전 주식회사",
+          "amount_raw": null,
+          "staff_raw": null,
+          "tenure_raw": null,
+          "changed_date": "2022-11-21",
+          "open_date": "2026-01-01",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "1716110024976",
+          "name": "영덕해파랑풍력발전 주식회사",
+          "amount_raw": null,
+          "staff_raw": null,
+          "tenure_raw": null,
+          "changed_date": "2020-05-29",
+          "open_date": "2022-11-20",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        }
+      ]
+    },
+    "1446110021131": {
+      "crno": "1446110021131",
+      "affiliate_name": "(주)동양시멘트",
+      "group": "삼표",
+      "observations": [
+        {
+          "crno": "1446110021131",
+          "name": "주식회사 동양시멘트",
+          "amount_raw": null,
+          "staff_raw": null,
+          "tenure_raw": null,
+          "changed_date": "2023-04-27",
+          "open_date": "2026-12-24",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "1446110021131",
+          "name": "주식회사 동양시멘트",
+          "amount_raw": null,
+          "staff_raw": null,
+          "tenure_raw": null,
+          "changed_date": "2023-04-27",
+          "open_date": "2026-01-01",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        }
+      ]
+    },
+    "1748110030463": {
+      "crno": "1748110030463",
+      "affiliate_name": "(주)베스트엔지니어링",
+      "group": "삼표",
+      "observations": [
+        {
+          "crno": "1748110030463",
+          "name": "(주)베스트엔지니어링",
+          "amount_raw": null,
+          "staff_raw": null,
+          "tenure_raw": null,
+          "changed_date": "2026-11-27",
+          "open_date": "2026-12-24",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "1748110030463",
+          "name": "(주)베스트엔지니어링",
+          "amount_raw": null,
+          "staff_raw": null,
+          "tenure_raw": null,
+          "changed_date": "2023-05-30",
+          "open_date": "2026-11-26",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "1748110030463",
+          "name": "(주)베스트엔지니어링",
+          "amount_raw": null,
+          "staff_raw": null,
+          "tenure_raw": null,
+          "changed_date": "2023-05-30",
+          "open_date": "2026-01-01",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "1748110030463",
+          "name": "(주)베스트엔지니어링",
+          "amount_raw": null,
+          "staff_raw": null,
+          "tenure_raw": null,
+          "changed_date": "2017-06-30",
+          "open_date": "2023-05-29",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        }
+      ]
+    },
+    "1101118683719": {
+      "crno": "1101118683719",
+      "affiliate_name": "(주)삼표",
+      "group": "삼표",
+      "observations": [
+        {
+          "crno": "1101118683719",
+          "name": "주식회사 삼표",
+          "amount_raw": null,
+          "staff_raw": null,
+          "tenure_raw": null,
+          "changed_date": "2025-07-25",
+          "open_date": "2026-12-24",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "1101118683719",
+          "name": "주식회사 삼표",
+          "amount_raw": null,
+          "staff_raw": null,
+          "tenure_raw": null,
+          "changed_date": "2025-07-25",
+          "open_date": "2026-01-01",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "1101118683719",
+          "name": "주식회사 삼표",
+          "amount_raw": null,
+          "staff_raw": null,
+          "tenure_raw": null,
+          "changed_date": "2023-09-04",
+          "open_date": "2025-07-24",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        }
+      ]
+    },
+    "1101115237452": {
+      "crno": "1101115237452",
+      "affiliate_name": "(주)삼표산업",
+      "group": "삼표",
+      "observations": [
+        {
+          "crno": "1101115237452",
+          "name": "(주)삼표산업",
+          "amount_raw": null,
+          "staff_raw": null,
+          "tenure_raw": null,
+          "changed_date": "2025-08-13",
+          "open_date": "2026-12-24",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "1101115237452",
+          "name": "(주)삼표산업",
+          "amount_raw": null,
+          "staff_raw": null,
+          "tenure_raw": null,
+          "changed_date": "2025-08-13",
+          "open_date": "2026-01-01",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "1101115237452",
+          "name": "(주)삼표산업",
+          "amount_raw": null,
+          "staff_raw": null,
+          "tenure_raw": null,
+          "changed_date": null,
+          "open_date": "2025-10-14",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "1101115237452",
+          "name": "(주)삼표산업",
+          "amount_raw": null,
+          "staff_raw": null,
+          "tenure_raw": null,
+          "changed_date": "2024-12-13",
+          "open_date": "2025-08-12",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "1101115237452",
+          "name": "(주)삼표산업",
+          "amount_raw": null,
+          "staff_raw": null,
+          "tenure_raw": null,
+          "changed_date": "2024-03-28",
+          "open_date": "2024-12-12",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "1101115237452",
+          "name": "(주)삼표산업",
+          "amount_raw": null,
+          "staff_raw": null,
+          "tenure_raw": null,
+          "changed_date": "2023-09-15",
+          "open_date": "2024-03-27",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "1101115237452",
+          "name": "(주)삼표산업",
+          "amount_raw": null,
+          "staff_raw": null,
+          "tenure_raw": null,
+          "changed_date": "2023-04-19",
+          "open_date": "2023-09-05",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "1101115237452",
+          "name": "(주)삼표산업",
+          "amount_raw": null,
+          "staff_raw": null,
+          "tenure_raw": null,
+          "changed_date": "2023-02-20",
+          "open_date": "2023-04-18",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        }
+      ]
+    },
+    "1101110738637": {
+      "crno": "1101110738637",
+      "affiliate_name": "(주)삼표시멘트",
+      "group": "삼표",
+      "observations": [
+        {
+          "crno": "1101110738637",
+          "name": "(주)삼표시멘트",
+          "amount_raw": "95000000",
+          "staff_raw": "649",
+          "tenure_raw": "16.0",
+          "changed_date": "2024-06-17",
+          "open_date": "2026-12-24",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "1101110738637",
+          "name": "(주)삼표시멘트",
+          "amount_raw": "95000000",
+          "staff_raw": "649",
+          "tenure_raw": "16.0",
+          "changed_date": "2024-06-17",
+          "open_date": "2026-03-22",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "1101110738637",
+          "name": "(주)삼표시멘트",
+          "amount_raw": "89000000",
+          "staff_raw": "741",
+          "tenure_raw": "14.6",
+          "changed_date": "2024-06-17",
+          "open_date": "2026-03-19",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "1101110738637",
+          "name": "(주)삼표시멘트",
+          "amount_raw": "89000000",
+          "staff_raw": "741",
+          "tenure_raw": "14.6",
+          "changed_date": "2024-06-17",
+          "open_date": "2026-01-01",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "1101110738637",
+          "name": "삼표시멘트",
+          "amount_raw": null,
+          "staff_raw": "810",
+          "tenure_raw": null,
+          "changed_date": null,
+          "open_date": "2025-10-14",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "1101110738637",
+          "name": "(주)삼표시멘트",
+          "amount_raw": "89000000",
+          "staff_raw": "741",
+          "tenure_raw": "14.6",
+          "changed_date": "2024-06-17",
+          "open_date": "2025-03-25",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "1101110738637",
+          "name": "(주)삼표시멘트",
+          "amount_raw": "77000000",
+          "staff_raw": "689",
+          "tenure_raw": "14.3",
+          "changed_date": "2024-06-17",
+          "open_date": "2025-03-20",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "1101110738637",
+          "name": "(주)삼표시멘트",
+          "amount_raw": "77000000",
+          "staff_raw": "689",
+          "tenure_raw": "14.3",
+          "changed_date": "2023-08-31",
+          "open_date": "2024-06-16",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "1101110738637",
+          "name": "(주)삼표시멘트",
+          "amount_raw": "87000000",
+          "staff_raw": "670",
+          "tenure_raw": "15.5",
+          "changed_date": "2023-08-31",
+          "open_date": "2024-03-15",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "1101110738637",
+          "name": "(주)삼표시멘트",
+          "amount_raw": "87000000",
+          "staff_raw": "670",
+          "tenure_raw": "15.5",
+          "changed_date": "2023-07-26",
+          "open_date": "2023-08-30",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "1101110738637",
+          "name": "(주)삼표시멘트",
+          "amount_raw": "87000000",
+          "staff_raw": "670",
+          "tenure_raw": "15.5",
+          "changed_date": "2022-12-14",
+          "open_date": "2023-07-25",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "1101110738637",
+          "name": "(주)삼표시멘트",
+          "amount_raw": "80000000",
+          "staff_raw": "690",
+          "tenure_raw": "16",
+          "changed_date": "2022-12-14",
+          "open_date": "2023-03-16",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "1101110738637",
+          "name": "(주)삼표시멘트",
+          "amount_raw": "84000000",
+          "staff_raw": "657",
+          "tenure_raw": "14.4",
+          "changed_date": "2022-02-24",
+          "open_date": "2022-07-29",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "1101110738637",
+          "name": "(주)삼표시멘트",
+          "amount_raw": "80000000",
+          "staff_raw": "690",
+          "tenure_raw": "16",
+          "changed_date": "2021-03-23",
+          "open_date": "2021-04-15",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "1101110738637",
+          "name": "(주)삼표시멘트",
+          "amount_raw": "80000000",
+          "staff_raw": "690",
+          "tenure_raw": "16",
+          "changed_date": "2021-02-26",
+          "open_date": "2021-03-22",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "1101110738637",
+          "name": "(주)삼표시멘트",
+          "amount_raw": "79000000",
+          "staff_raw": "739",
+          "tenure_raw": null,
+          "changed_date": "2021-02-26",
+          "open_date": "2021-03-11",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        }
+      ]
+    },
+    "1342110293277": {
+      "crno": "1342110293277",
+      "affiliate_name": "(주)에스피레미콘",
+      "group": "삼표",
+      "observations": [
+        {
+          "crno": "1342110293277",
+          "name": "주식회사 에스피레미콘",
+          "amount_raw": null,
+          "staff_raw": null,
+          "tenure_raw": null,
+          "changed_date": "2024-07-11",
+          "open_date": "2026-12-24",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "1342110293277",
+          "name": "주식회사 에스피레미콘",
+          "amount_raw": null,
+          "staff_raw": null,
+          "tenure_raw": null,
+          "changed_date": "2024-07-11",
+          "open_date": "2026-01-01",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        }
+      ]
+    },
+    "2843110011486": {
+      "crno": "2843110011486",
+      "affiliate_name": "(주)엔알씨",
+      "group": "삼표",
+      "observations": [
+        {
+          "crno": "2843110011486",
+          "name": "주식회사 엔알씨",
+          "amount_raw": null,
+          "staff_raw": null,
+          "tenure_raw": null,
+          "changed_date": "2024-12-13",
+          "open_date": "2026-12-24",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "2843110011486",
+          "name": "주식회사 엔알씨",
+          "amount_raw": null,
+          "staff_raw": null,
+          "tenure_raw": null,
+          "changed_date": "2024-12-13",
+          "open_date": "2026-01-01",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "2843110011486",
+          "name": "(주)엔알씨",
+          "amount_raw": null,
+          "staff_raw": null,
+          "tenure_raw": null,
+          "changed_date": null,
+          "open_date": "2025-10-14",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "2843110011486",
+          "name": "주식회사 엔알씨",
+          "amount_raw": null,
+          "staff_raw": null,
+          "tenure_raw": null,
+          "changed_date": "2023-09-06",
+          "open_date": "2024-12-12",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "2843110011486",
+          "name": "주식회사 엔알씨",
+          "amount_raw": null,
+          "staff_raw": null,
+          "tenure_raw": null,
+          "changed_date": "2022-02-16",
+          "open_date": "2023-09-05",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        }
+      ]
+    },
+    "1446110031544": {
+      "crno": "1446110031544",
+      "affiliate_name": "(주)유형개발",
+      "group": "삼표",
+      "observations": [
+        {
+          "crno": "1446110031544",
+          "name": "주식회사 유형개발",
+          "amount_raw": null,
+          "staff_raw": null,
+          "tenure_raw": null,
+          "changed_date": "2024-05-16",
+          "open_date": "2026-12-24",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "1446110031544",
+          "name": "주식회사 유형개발",
+          "amount_raw": null,
+          "staff_raw": null,
+          "tenure_raw": null,
+          "changed_date": "2024-05-16",
+          "open_date": "2026-01-01",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        }
+      ]
+    },
+    "1101112447898": {
+      "crno": "1101112447898",
+      "affiliate_name": "(주)팬트랙",
+      "group": "삼표",
+      "observations": [
+        {
+          "crno": "1101112447898",
+          "name": "주식회사 팬트랙",
+          "amount_raw": null,
+          "staff_raw": null,
+          "tenure_raw": null,
+          "changed_date": "2024-11-28",
+          "open_date": "2026-12-24",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "1101112447898",
+          "name": "주식회사 팬트랙",
+          "amount_raw": null,
+          "staff_raw": null,
+          "tenure_raw": null,
+          "changed_date": "2024-11-28",
+          "open_date": "2026-01-01",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "1101112447898",
+          "name": "주식회사 팬트랙",
+          "amount_raw": null,
+          "staff_raw": null,
+          "tenure_raw": null,
+          "changed_date": "2024-06-28",
+          "open_date": "2024-11-27",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "1101112447898",
+          "name": "주식회사 팬트랙",
+          "amount_raw": null,
+          "staff_raw": null,
+          "tenure_raw": null,
+          "changed_date": "2023-11-21",
+          "open_date": "2024-02-04",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "1101112447898",
+          "name": "주식회사 팬트랙",
+          "amount_raw": null,
+          "staff_raw": null,
+          "tenure_raw": null,
+          "changed_date": "2022-02-07",
+          "open_date": "2023-11-20",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "1101112447898",
+          "name": "주식회사 팬트랙",
+          "amount_raw": null,
+          "staff_raw": null,
+          "tenure_raw": null,
+          "changed_date": "2021-05-07",
+          "open_date": "2022-02-06",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        }
+      ]
+    },
+    "1601110601016": {
+      "crno": "1601110601016",
+      "affiliate_name": "삼표레미콘(주)",
+      "group": "삼표",
+      "observations": [
+        {
+          "crno": "1601110601016",
+          "name": "삼표레미콘 주식회사",
+          "amount_raw": null,
+          "staff_raw": null,
+          "tenure_raw": null,
+          "changed_date": "2024-12-13",
+          "open_date": "2026-12-24",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "1601110601016",
+          "name": "삼표레미콘 주식회사",
+          "amount_raw": null,
+          "staff_raw": null,
+          "tenure_raw": null,
+          "changed_date": "2024-12-13",
+          "open_date": "2026-01-01",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "1601110601016",
+          "name": "삼표레미콘 주식회사",
+          "amount_raw": null,
+          "staff_raw": null,
+          "tenure_raw": null,
+          "changed_date": "2023-02-23",
+          "open_date": "2024-12-12",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        }
+      ]
+    },
+    "1101115262110": {
+      "crno": "1101115262110",
+      "affiliate_name": "삼표레일웨이(주)",
+      "group": "삼표",
+      "observations": [
+        {
+          "crno": "1101115262110",
+          "name": "삼표레일웨이 주식회사",
+          "amount_raw": null,
+          "staff_raw": null,
+          "tenure_raw": null,
+          "changed_date": "2024-11-29",
+          "open_date": "2026-12-24",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "1101115262110",
+          "name": "삼표레일웨이 주식회사",
+          "amount_raw": null,
+          "staff_raw": null,
+          "tenure_raw": null,
+          "changed_date": "2024-11-29",
+          "open_date": "2026-01-01",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "1101115262110",
+          "name": "삼표레일웨이 주식회사",
+          "amount_raw": null,
+          "staff_raw": null,
+          "tenure_raw": null,
+          "changed_date": null,
+          "open_date": "2025-10-14",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "1101115262110",
+          "name": "삼표레일웨이 주식회사",
+          "amount_raw": null,
+          "staff_raw": null,
+          "tenure_raw": null,
+          "changed_date": "2023-02-21",
+          "open_date": "2024-11-29",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "1101115262110",
+          "name": "삼표레일웨이 주식회사",
+          "amount_raw": null,
+          "staff_raw": null,
+          "tenure_raw": null,
+          "changed_date": "2022-11-25",
+          "open_date": "2022-11-28",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "1101115262110",
+          "name": "삼표레일웨이 주식회사",
+          "amount_raw": null,
+          "staff_raw": null,
+          "tenure_raw": null,
+          "changed_date": "2021-02-17",
+          "open_date": "2022-02-06",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        }
+      ]
+    },
+    "1446110010001": {
+      "crno": "1446110010001",
+      "affiliate_name": "삼표자원개발(주)",
+      "group": "삼표",
+      "observations": [
+        {
+          "crno": "1446110010001",
+          "name": "삼표자원개발 주식회사",
+          "amount_raw": null,
+          "staff_raw": null,
+          "tenure_raw": null,
+          "changed_date": "2023-02-22",
+          "open_date": "2026-12-24",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "1446110010001",
+          "name": "삼표자원개발 주식회사",
+          "amount_raw": null,
+          "staff_raw": null,
+          "tenure_raw": null,
+          "changed_date": "2023-02-22",
+          "open_date": "2026-01-01",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "1446110010001",
+          "name": "삼표자원개발(주)",
+          "amount_raw": null,
+          "staff_raw": null,
+          "tenure_raw": null,
+          "changed_date": null,
+          "open_date": "2025-10-14",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        }
+      ]
+    },
+    "1101111060930": {
+      "crno": "1101111060930",
+      "affiliate_name": "삼표피앤씨(주)",
+      "group": "삼표",
+      "observations": [
+        {
+          "crno": "1101111060930",
+          "name": "삼표피앤씨 주식회사",
+          "amount_raw": null,
+          "staff_raw": null,
+          "tenure_raw": null,
+          "changed_date": "2026-03-31",
+          "open_date": "2026-12-24",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "1101111060930",
+          "name": "삼표피앤씨 주식회사",
+          "amount_raw": null,
+          "staff_raw": null,
+          "tenure_raw": null,
+          "changed_date": "2023-02-22",
+          "open_date": "2026-01-01",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "1101111060930",
+          "name": "삼표이앤씨주식회사",
+          "amount_raw": null,
+          "staff_raw": null,
+          "tenure_raw": null,
+          "changed_date": null,
+          "open_date": "2025-10-14",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "1101111060930",
+          "name": "삼표피앤씨 주식회사",
+          "amount_raw": null,
+          "staff_raw": null,
+          "tenure_raw": null,
+          "changed_date": "2022-05-24",
+          "open_date": "2022-11-21",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "1101111060930",
+          "name": "삼표피앤씨 주식회사",
+          "amount_raw": null,
+          "staff_raw": null,
+          "tenure_raw": null,
+          "changed_date": "2022-02-25",
+          "open_date": "2022-05-23",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "1101111060930",
+          "name": "삼표피앤씨 주식회사",
+          "amount_raw": null,
+          "staff_raw": null,
+          "tenure_raw": null,
+          "changed_date": "2021-02-17",
+          "open_date": "2021-03-30",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        }
+      ]
+    },
+    "1101118792627": {
+      "crno": "1101118792627",
+      "affiliate_name": "에프티에스(주)",
+      "group": "삼표",
+      "observations": [
+        {
+          "crno": "1101118792627",
+          "name": "에프티에스 주식회사",
+          "amount_raw": null,
+          "staff_raw": null,
+          "tenure_raw": null,
+          "changed_date": "2025-02-12",
+          "open_date": "2026-12-24",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "1101118792627",
+          "name": "에프티에스 주식회사",
+          "amount_raw": null,
+          "staff_raw": null,
+          "tenure_raw": null,
+          "changed_date": "2025-02-12",
+          "open_date": "2026-01-01",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "1101118792627",
+          "name": "에프티에스 주식회사",
+          "amount_raw": null,
+          "staff_raw": null,
+          "tenure_raw": null,
+          "changed_date": "2024-02-22",
+          "open_date": "2025-02-11",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        }
+      ]
+    },
+    "1101110862519": {
+      "crno": "1101110862519",
+      "affiliate_name": "(주)세아네트웍스",
+      "group": "세아",
+      "observations": [
+        {
+          "crno": "1101110862519",
+          "name": "세아네트웍스",
+          "amount_raw": null,
+          "staff_raw": null,
+          "tenure_raw": null,
+          "changed_date": "2023-02-23",
+          "open_date": "2026-12-24",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "1101110862519",
+          "name": "세아네트웍스",
+          "amount_raw": null,
+          "staff_raw": null,
+          "tenure_raw": null,
+          "changed_date": "2023-02-23",
+          "open_date": "2026-01-01",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        }
+      ]
+    },
+    "1101118256467": {
+      "crno": "1101118256467",
+      "affiliate_name": "(주)세아베스틸",
+      "group": "세아",
+      "observations": [
+        {
+          "crno": "1101118256467",
+          "name": "세아베스틸",
+          "amount_raw": "102000000",
+          "staff_raw": "1527",
+          "tenure_raw": "19.2",
+          "changed_date": "2026-03-03",
+          "open_date": "2026-12-24",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "1101118256467",
+          "name": "세아베스틸",
+          "amount_raw": "102000000",
+          "staff_raw": "1527",
+          "tenure_raw": "19.2",
+          "changed_date": "2026-03-03",
+          "open_date": "2026-03-15",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "1101118256467",
+          "name": "세아베스틸",
+          "amount_raw": "91000000",
+          "staff_raw": "1544",
+          "tenure_raw": "18.6",
+          "changed_date": "2026-03-03",
+          "open_date": "2026-03-12",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "1101118256467",
+          "name": "세아베스틸",
+          "amount_raw": "91000000",
+          "staff_raw": "1544",
+          "tenure_raw": "18.6",
+          "changed_date": "2024-10-30",
+          "open_date": "2026-01-01",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "1101118256467",
+          "name": "(주)세아베스틸",
+          "amount_raw": null,
+          "staff_raw": "1496",
+          "tenure_raw": null,
+          "changed_date": null,
+          "open_date": "2025-10-14",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "1101118256467",
+          "name": "세아베스틸",
+          "amount_raw": null,
+          "staff_raw": null,
+          "tenure_raw": null,
+          "changed_date": "2024-10-30",
+          "open_date": "2025-03-11",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "1101118256467",
+          "name": "세아베스틸",
+          "amount_raw": "87000000",
+          "staff_raw": "1592",
+          "tenure_raw": "18.6",
+          "changed_date": "2024-10-30",
+          "open_date": "2025-03-10",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "1101118256467",
+          "name": "세아베스틸",
+          "amount_raw": "87000000",
+          "staff_raw": "1592",
+          "tenure_raw": "18.6",
+          "changed_date": "2022-08-03",
+          "open_date": "2024-10-29",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "1101118256467",
+          "name": "세아베스틸",
+          "amount_raw": "68000000",
+          "staff_raw": "1517",
+          "tenure_raw": "20",
+          "changed_date": "2022-08-03",
+          "open_date": "2024-03-10",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "1101118256467",
+          "name": "세아베스틸",
+          "amount_raw": null,
+          "staff_raw": null,
+          "tenure_raw": null,
+          "changed_date": "2022-08-03",
+          "open_date": "2023-03-20",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "1101118256467",
+          "name": "세아베스틸",
+          "amount_raw": null,
+          "staff_raw": null,
+          "tenure_raw": null,
+          "changed_date": "2022-04-15",
+          "open_date": "2022-06-27",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "1101118256467",
+          "name": "세아베스틸",
+          "amount_raw": null,
+          "staff_raw": null,
+          "tenure_raw": null,
+          "changed_date": "2022-04-12",
+          "open_date": "2022-04-14",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        }
+      ]
+    },
+    "2111110050667": {
+      "crno": "2111110050667",
+      "affiliate_name": "(주)세아씨엠",
+      "group": "세아",
+      "observations": [
+        {
+          "crno": "2111110050667",
+          "name": "주식회사 세아씨엠",
+          "amount_raw": null,
+          "staff_raw": null,
+          "tenure_raw": null,
+          "changed_date": "2023-02-22",
+          "open_date": "2026-12-24",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "2111110050667",
+          "name": "주식회사 세아씨엠",
+          "amount_raw": null,
+          "staff_raw": null,
+          "tenure_raw": null,
+          "changed_date": "2023-02-22",
+          "open_date": "2026-01-01",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "2111110050667",
+          "name": "(주)세아씨엠",
+          "amount_raw": null,
+          "staff_raw": null,
+          "tenure_raw": null,
+          "changed_date": null,
+          "open_date": "2025-10-14",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        }
+      ]
+    },
+    "1244110076473": {
+      "crno": "1244110076473",
+      "affiliate_name": "(주)세아엠앤에스",
+      "group": "세아",
+      "observations": [
+        {
+          "crno": "1244110076473",
+          "name": "(주)세아엠앤에스",
+          "amount_raw": null,
+          "staff_raw": null,
+          "tenure_raw": null,
+          "changed_date": "2023-06-01",
+          "open_date": "2026-12-24",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "1244110076473",
+          "name": "(주)세아엠앤에스",
+          "amount_raw": null,
+          "staff_raw": null,
+          "tenure_raw": null,
+          "changed_date": "2023-06-01",
+          "open_date": "2026-01-01",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "1244110076473",
+          "name": "주식회사  세아엠앤에스",
+          "amount_raw": null,
+          "staff_raw": "51",
+          "tenure_raw": null,
+          "changed_date": null,
+          "open_date": "2025-10-14",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "1244110076473",
+          "name": "(주)세아엠앤에스",
+          "amount_raw": null,
+          "staff_raw": null,
+          "tenure_raw": null,
+          "changed_date": "2022-02-15",
+          "open_date": "2023-05-31",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        }
+      ]
+    },
+    "1101116860640": {
+      "crno": "1101116860640",
+      "affiliate_name": "(주)세아제강",
+      "group": "세아",
+      "observations": [
+        {
+          "crno": "1101116860640",
+          "name": "(주)세아제강",
+          "amount_raw": "90000000",
+          "staff_raw": "805",
+          "tenure_raw": "14",
+          "changed_date": "2025-05-15",
+          "open_date": "2026-12-24",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "1101116860640",
+          "name": "(주)세아제강",
+          "amount_raw": "90000000",
+          "staff_raw": "805",
+          "tenure_raw": "14",
+          "changed_date": "2025-05-15",
+          "open_date": "2026-03-15",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "1101116860640",
+          "name": "(주)세아제강",
+          "amount_raw": "87000000",
+          "staff_raw": "796",
+          "tenure_raw": "15",
+          "changed_date": "2025-05-15",
+          "open_date": "2026-03-11",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "1101116860640",
+          "name": "(주)세아제강",
+          "amount_raw": "87000000",
+          "staff_raw": "796",
+          "tenure_raw": "15",
+          "changed_date": "2025-05-15",
+          "open_date": "2026-01-01",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "1101116860640",
+          "name": "(주)세아제강",
+          "amount_raw": null,
+          "staff_raw": null,
+          "tenure_raw": null,
+          "changed_date": null,
+          "open_date": "2025-10-14",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "1101116860640",
+          "name": "(주)세아제강",
+          "amount_raw": "87000000",
+          "staff_raw": "796",
+          "tenure_raw": "15",
+          "changed_date": "2025-02-26",
+          "open_date": "2025-03-13",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "1101116860640",
+          "name": "(주)세아제강",
+          "amount_raw": "99000000",
+          "staff_raw": "762",
+          "tenure_raw": "16",
+          "changed_date": "2025-02-26",
+          "open_date": "2025-03-11",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "1101116860640",
+          "name": "(주)세아제강",
+          "amount_raw": "99000000",
+          "staff_raw": "762",
+          "tenure_raw": "16",
+          "changed_date": "2022-12-09",
+          "open_date": "2024-03-15",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "1101116860640",
+          "name": "(주)세아제강",
+          "amount_raw": "99000000",
+          "staff_raw": "762",
+          "tenure_raw": "16",
+          "changed_date": "2022-12-09",
+          "open_date": "2024-03-10",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "1101116860640",
+          "name": "(주)세아제강",
+          "amount_raw": "101000000",
+          "staff_raw": "673",
+          "tenure_raw": "18",
+          "changed_date": "2022-12-09",
+          "open_date": "2024-03-05",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "1101116860640",
+          "name": "(주)세아제강",
+          "amount_raw": "95000000",
+          "staff_raw": "658",
+          "tenure_raw": "18.3",
+          "changed_date": "2022-12-09",
+          "open_date": "2023-03-13",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "1101116860640",
+          "name": "(주)세아제강",
+          "amount_raw": "79000000",
+          "staff_raw": "649",
+          "tenure_raw": "18.7",
+          "changed_date": "2021-02-18",
+          "open_date": "2022-03-14",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "1101116860640",
+          "name": "(주)세아제강",
+          "amount_raw": "75000000",
+          "staff_raw": "674",
+          "tenure_raw": "19",
+          "changed_date": "2021-02-18",
+          "open_date": "2021-03-17",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        }
+      ]
+    },
+    "1942110025248": {
+      "crno": "1942110025248",
+      "affiliate_name": "(주)세아창원특수강",
+      "group": "세아",
+      "observations": [
+        {
+          "crno": "1942110025248",
+          "name": "세아창원특수강 주식회사",
+          "amount_raw": "94000000",
+          "staff_raw": "1196",
+          "tenure_raw": "14.6",
+          "changed_date": "2026-02-06",
+          "open_date": "2026-12-24",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "1942110025248",
+          "name": "세아창원특수강 주식회사",
+          "amount_raw": "94000000",
+          "staff_raw": "1196",
+          "tenure_raw": "14.6",
+          "changed_date": "2026-02-06",
+          "open_date": "2026-03-15",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "1942110025248",
+          "name": "세아창원특수강 주식회사",
+          "amount_raw": "85000000",
+          "staff_raw": "1230",
+          "tenure_raw": "14",
+          "changed_date": "2026-02-06",
+          "open_date": "2026-03-12",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "1942110025248",
+          "name": "세아창원특수강 주식회사",
+          "amount_raw": "85000000",
+          "staff_raw": "1230",
+          "tenure_raw": "14",
+          "changed_date": "2025-05-28",
+          "open_date": "2026-02-05",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "1942110025248",
+          "name": "세아창원특수강 주식회사",
+          "amount_raw": "85000000",
+          "staff_raw": "1230",
+          "tenure_raw": "14",
+          "changed_date": "2025-05-28",
+          "open_date": "2026-01-01",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "1942110025248",
+          "name": "(주)세아창원특수강",
+          "amount_raw": null,
+          "staff_raw": "1441",
+          "tenure_raw": null,
+          "changed_date": null,
+          "open_date": "2025-10-14",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "1942110025248",
+          "name": "세아창원특수강 주식회사",
+          "amount_raw": "85000000",
+          "staff_raw": "1230",
+          "tenure_raw": "14",
+          "changed_date": "2025-02-19",
+          "open_date": "2025-05-27",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "1942110025248",
+          "name": "세아창원특수강 주식회사",
+          "amount_raw": "85000000",
+          "staff_raw": "1230",
+          "tenure_raw": "14",
+          "changed_date": "2025-02-19",
+          "open_date": "2025-03-17",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "1942110025248",
+          "name": "세아창원특수강 주식회사",
+          "amount_raw": "89000000",
+          "staff_raw": "1229",
+          "tenure_raw": "14",
+          "changed_date": "2025-02-19",
+          "open_date": "2025-03-13",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "1942110025248",
+          "name": "세아창원특수강 주식회사",
+          "amount_raw": "87000000",
+          "staff_raw": "1205",
+          "tenure_raw": "15.8",
+          "changed_date": "2023-02-22",
+          "open_date": "2024-03-10",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "1942110025248",
+          "name": "세아창원특수강 주식회사",
+          "amount_raw": "84000000",
+          "staff_raw": "1208",
+          "tenure_raw": "15.1",
+          "changed_date": "2023-02-22",
+          "open_date": "2023-03-20",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "1942110025248",
+          "name": "세아창원특수강 주식회사",
+          "amount_raw": "84000000",
+          "staff_raw": "1208",
+          "tenure_raw": "15.1",
+          "changed_date": "2022-02-14",
+          "open_date": "2022-04-07",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "1942110025248",
+          "name": "세아창원특수강 주식회사",
+          "amount_raw": "77000000",
+          "staff_raw": "1197",
+          "tenure_raw": "15.3",
+          "changed_date": "2022-02-14",
+          "open_date": "2022-03-15",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "1942110025248",
+          "name": "세아창원특수강 주식회사",
+          "amount_raw": "77000000",
+          "staff_raw": "1197",
+          "tenure_raw": "15.3",
+          "changed_date": "2021-09-23",
+          "open_date": "2022-01-23",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "1942110025248",
+          "name": "세아창원특수강 주식회사",
+          "amount_raw": "77000000",
+          "staff_raw": "1197",
+          "tenure_raw": "15.3",
+          "changed_date": "2021-02-16",
+          "open_date": "2021-09-22",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "1942110025248",
+          "name": "세아창원특수강 주식회사",
+          "amount_raw": "72000000",
+          "staff_raw": "1204",
+          "tenure_raw": "14.5",
+          "changed_date": "2021-02-16",
+          "open_date": "2021-03-08",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "1942110025248",
+          "name": "세아창원특수강 주식회사",
+          "amount_raw": "72000000",
+          "staff_raw": "1204",
+          "tenure_raw": "14.5",
+          "changed_date": "2021-02-08",
+          "open_date": "2021-02-15",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        }
+      ]
+    },
+    "1746110005478": {
+      "crno": "1746110005478",
+      "affiliate_name": "(주)세아특수강",
+      "group": "세아",
+      "observations": [
+        {
+          "crno": "1746110005478",
+          "name": "(주)세아특수강",
+          "amount_raw": "93000000",
+          "staff_raw": "445",
+          "tenure_raw": "11.0",
+          "changed_date": "2026-02-12",
+          "open_date": "2026-12-24",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "1746110005478",
+          "name": "(주)세아특수강",
+          "amount_raw": "93000000",
+          "staff_raw": "445",
+          "tenure_raw": "11.0",
+          "changed_date": "2026-02-12",
+          "open_date": "2026-03-18",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "1746110005478",
+          "name": "(주)세아특수강",
+          "amount_raw": "78000000",
+          "staff_raw": "456",
+          "tenure_raw": "14",
+          "changed_date": "2026-02-12",
+          "open_date": "2026-03-17",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "1746110005478",
+          "name": "(주)세아특수강",
+          "amount_raw": "78000000",
+          "staff_raw": "456",
+          "tenure_raw": "14",
+          "changed_date": "2024-01-24",
+          "open_date": "2026-02-11",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "1746110005478",
+          "name": "(주)세아특수강",
+          "amount_raw": "78000000",
+          "staff_raw": "456",
+          "tenure_raw": "14",
+          "changed_date": "2024-01-24",
+          "open_date": "2026-01-01",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "1746110005478",
+          "name": "(주)세아특수강",
+          "amount_raw": null,
+          "staff_raw": "284",
+          "tenure_raw": null,
+          "changed_date": null,
+          "open_date": "2025-10-14",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "1746110005478",
+          "name": "(주)세아특수강",
+          "amount_raw": "78000000",
+          "staff_raw": "456",
+          "tenure_raw": "14",
+          "changed_date": "2024-01-24",
+          "open_date": "2025-03-17",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "1746110005478",
+          "name": "(주)세아특수강",
+          "amount_raw": "79000000",
+          "staff_raw": "347",
+          "tenure_raw": "13.2",
+          "changed_date": "2024-01-24",
+          "open_date": "2025-03-13",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "1746110005478",
+          "name": "(주)세아특수강",
+          "amount_raw": "79000000",
+          "staff_raw": "347",
+          "tenure_raw": "13.2",
+          "changed_date": "2024-01-24",
+          "open_date": "2024-03-15",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "1746110005478",
+          "name": "(주)세아특수강",
+          "amount_raw": "77000000",
+          "staff_raw": "340",
+          "tenure_raw": "13.2",
+          "changed_date": "2024-01-24",
+          "open_date": "2024-03-11",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "1746110005478",
+          "name": "(주)세아특수강",
+          "amount_raw": "77000000",
+          "staff_raw": "340",
+          "tenure_raw": "13.2",
+          "changed_date": "2022-12-06",
+          "open_date": "2024-01-23",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "1746110005478",
+          "name": "(주)세아특수강",
+          "amount_raw": "75000000",
+          "staff_raw": "322",
+          "tenure_raw": "14.1",
+          "changed_date": "2022-12-06",
+          "open_date": "2023-03-13",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "1746110005478",
+          "name": "(주)세아특수강",
+          "amount_raw": "70000000",
+          "staff_raw": "286",
+          "tenure_raw": "15.1",
+          "changed_date": "2021-12-08",
+          "open_date": "2022-03-14",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "1746110005478",
+          "name": "(주)세아특수강",
+          "amount_raw": "74000000",
+          "staff_raw": "287",
+          "tenure_raw": "15",
+          "changed_date": "2021-02-16",
+          "open_date": "2021-03-11",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "1746110005478",
+          "name": "(주)세아특수강",
+          "amount_raw": "74000000",
+          "staff_raw": "287",
+          "tenure_raw": "15",
+          "changed_date": "2020-05-06",
+          "open_date": "2021-01-28",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        }
+      ]
+    },
+    "1942110051392": {
+      "crno": "1942110051392",
+      "affiliate_name": "(주)세아항공방산소재",
+      "group": "세아",
+      "observations": [
+        {
+          "crno": "1942110051392",
+          "name": "주식회사 세아항공방산소재",
+          "amount_raw": null,
+          "staff_raw": null,
+          "tenure_raw": null,
+          "changed_date": "2022-02-25",
+          "open_date": "2026-12-24",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "1942110051392",
+          "name": "주식회사 세아항공방산소재",
+          "amount_raw": null,
+          "staff_raw": null,
+          "tenure_raw": null,
+          "changed_date": "2022-02-25",
+          "open_date": "2026-01-01",
+          "unit": null,
+          "period": null,
+          "kind": "reported_average_pay_raw",
+          "source": "https://www.data.go.kr/data/15043184/openapi.do"
+        },
+        {
+          "crno": "1942110051392",
+          "name": "(주)세아항공방산소재",
+          "amount_raw": null,
+          "staff_raw": null,
           "tenure_raw": null,
           "changed_date": null,
           "open_date": "2025-10-14",

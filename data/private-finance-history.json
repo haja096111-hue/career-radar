@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-25T12:11:19.341378+09:00",
+  "generated_at": "2026-12-26T11:58:34.017745+09:00",
   "source": "https://www.data.go.kr/data/15043459/openapi.do",
   "summary": {
     "eligible": 1129,
@@ -10,12 +10,12 @@
       2023
     ],
     "attempted": 36,
-    "verified": 32,
-    "nonempty": 2,
-    "failed": 4,
-    "companies_with_records": 54,
-    "companies_all_three_years": 33,
-    "records": 244,
+    "verified": 34,
+    "nonempty": 22,
+    "failed": 2,
+    "companies_with_records": 62,
+    "companies_all_three_years": 40,
+    "records": 281,
     "verified_growth_rates": 0
   },
   "states": {
@@ -3258,6 +3258,186 @@
       "attempted_at": "2026-12-25T12:11:19.341378+09:00",
       "status": "failed_retained",
       "error_type": "RemoteDisconnected"
+    },
+    "1101110166127:2025": {
+      "attempted_at": "2026-12-26T11:58:34.017745+09:00",
+      "status": "verified",
+      "last_success_at": "2026-12-26T11:58:34.017745+09:00"
+    },
+    "1101110166127:2024": {
+      "attempted_at": "2026-12-26T11:58:34.017745+09:00",
+      "status": "verified",
+      "last_success_at": "2026-12-26T11:58:34.017745+09:00"
+    },
+    "1101110166127:2023": {
+      "attempted_at": "2026-12-26T11:58:34.017745+09:00",
+      "status": "verified",
+      "last_success_at": "2026-12-26T11:58:34.017745+09:00"
+    },
+    "1501110219829:2025": {
+      "attempted_at": "2026-12-26T11:58:34.017745+09:00",
+      "status": "empty",
+      "last_success_at": "2026-12-26T11:58:34.017745+09:00"
+    },
+    "1501110219829:2024": {
+      "attempted_at": "2026-12-26T11:58:34.017745+09:00",
+      "status": "empty",
+      "last_success_at": "2026-12-26T11:58:34.017745+09:00"
+    },
+    "1501110219829:2023": {
+      "attempted_at": "2026-12-26T11:58:34.017745+09:00",
+      "status": "empty",
+      "last_success_at": "2026-12-26T11:58:34.017745+09:00"
+    },
+    "1101115906635:2025": {
+      "attempted_at": "2026-12-26T11:58:34.017745+09:00",
+      "status": "empty",
+      "last_success_at": "2026-12-26T11:58:34.017745+09:00"
+    },
+    "1101115906635:2024": {
+      "attempted_at": "2026-12-26T11:58:34.017745+09:00",
+      "status": "empty",
+      "last_success_at": "2026-12-26T11:58:34.017745+09:00"
+    },
+    "1101115906635:2023": {
+      "attempted_at": "2026-12-26T11:58:34.017745+09:00",
+      "status": "empty",
+      "last_success_at": "2026-12-26T11:58:34.017745+09:00"
+    },
+    "1101118795556:2025": {
+      "attempted_at": "2026-12-26T11:58:34.017745+09:00",
+      "status": "failed_retained",
+      "error_type": "RemoteDisconnected"
+    },
+    "1101118795556:2024": {
+      "attempted_at": "2026-12-26T11:58:34.017745+09:00",
+      "status": "failed_retained",
+      "error_type": "RemoteDisconnected"
+    },
+    "1101118795556:2023": {
+      "attempted_at": "2026-12-26T11:58:34.017745+09:00",
+      "status": "empty",
+      "last_success_at": "2026-12-26T11:58:34.017745+09:00"
+    },
+    "1101118646311:2025": {
+      "attempted_at": "2026-12-26T11:58:34.017745+09:00",
+      "status": "empty",
+      "last_success_at": "2026-12-26T11:58:34.017745+09:00"
+    },
+    "1101118646311:2024": {
+      "attempted_at": "2026-12-26T11:58:34.017745+09:00",
+      "status": "empty",
+      "last_success_at": "2026-12-26T11:58:34.017745+09:00"
+    },
+    "1101118646311:2023": {
+      "attempted_at": "2026-12-26T11:58:34.017745+09:00",
+      "status": "empty",
+      "last_success_at": "2026-12-26T11:58:34.017745+09:00"
+    },
+    "1101110757158:2025": {
+      "attempted_at": "2026-12-26T11:58:34.017745+09:00",
+      "status": "verified",
+      "last_success_at": "2026-12-26T11:58:34.017745+09:00"
+    },
+    "1101110757158:2024": {
+      "attempted_at": "2026-12-26T11:58:34.017745+09:00",
+      "status": "verified",
+      "last_success_at": "2026-12-26T11:58:34.017745+09:00"
+    },
+    "1101110757158:2023": {
+      "attempted_at": "2026-12-26T11:58:34.017745+09:00",
+      "status": "verified",
+      "last_success_at": "2026-12-26T11:58:34.017745+09:00"
+    },
+    "1159110069601:2025": {
+      "attempted_at": "2026-12-26T11:58:34.017745+09:00",
+      "status": "empty",
+      "last_success_at": "2026-12-26T11:58:34.017745+09:00"
+    },
+    "1159110069601:2024": {
+      "attempted_at": "2026-12-26T11:58:34.017745+09:00",
+      "status": "verified",
+      "last_success_at": "2026-12-26T11:58:34.017745+09:00"
+    },
+    "1159110069601:2023": {
+      "attempted_at": "2026-12-26T11:58:34.017745+09:00",
+      "status": "empty",
+      "last_success_at": "2026-12-26T11:58:34.017745+09:00"
+    },
+    "1101118651659:2025": {
+      "attempted_at": "2026-12-26T11:58:34.017745+09:00",
+      "status": "verified",
+      "last_success_at": "2026-12-26T11:58:34.017745+09:00"
+    },
+    "1101118651659:2024": {
+      "attempted_at": "2026-12-26T11:58:34.017745+09:00",
+      "status": "verified",
+      "last_success_at": "2026-12-26T11:58:34.017745+09:00"
+    },
+    "1101118651659:2023": {
+      "attempted_at": "2026-12-26T11:58:34.017745+09:00",
+      "status": "verified",
+      "last_success_at": "2026-12-26T11:58:34.017745+09:00"
+    },
+    "1101118651633:2025": {
+      "attempted_at": "2026-12-26T11:58:34.017745+09:00",
+      "status": "verified",
+      "last_success_at": "2026-12-26T11:58:34.017745+09:00"
+    },
+    "1101118651633:2024": {
+      "attempted_at": "2026-12-26T11:58:34.017745+09:00",
+      "status": "verified",
+      "last_success_at": "2026-12-26T11:58:34.017745+09:00"
+    },
+    "1101118651633:2023": {
+      "attempted_at": "2026-12-26T11:58:34.017745+09:00",
+      "status": "verified",
+      "last_success_at": "2026-12-26T11:58:34.017745+09:00"
+    },
+    "1101110031338:2025": {
+      "attempted_at": "2026-12-26T11:58:34.017745+09:00",
+      "status": "verified",
+      "last_success_at": "2026-12-26T11:58:34.017745+09:00"
+    },
+    "1101110031338:2024": {
+      "attempted_at": "2026-12-26T11:58:34.017745+09:00",
+      "status": "verified",
+      "last_success_at": "2026-12-26T11:58:34.017745+09:00"
+    },
+    "1101110031338:2023": {
+      "attempted_at": "2026-12-26T11:58:34.017745+09:00",
+      "status": "verified",
+      "last_success_at": "2026-12-26T11:58:34.017745+09:00"
+    },
+    "1760110020145:2025": {
+      "attempted_at": "2026-12-26T11:58:34.017745+09:00",
+      "status": "verified",
+      "last_success_at": "2026-12-26T11:58:34.017745+09:00"
+    },
+    "1760110020145:2024": {
+      "attempted_at": "2026-12-26T11:58:34.017745+09:00",
+      "status": "verified",
+      "last_success_at": "2026-12-26T11:58:34.017745+09:00"
+    },
+    "1760110020145:2023": {
+      "attempted_at": "2026-12-26T11:58:34.017745+09:00",
+      "status": "verified",
+      "last_success_at": "2026-12-26T11:58:34.017745+09:00"
+    },
+    "1801110001973:2025": {
+      "attempted_at": "2026-12-26T11:58:34.017745+09:00",
+      "status": "verified",
+      "last_success_at": "2026-12-26T11:58:34.017745+09:00"
+    },
+    "1801110001973:2024": {
+      "attempted_at": "2026-12-26T11:58:34.017745+09:00",
+      "status": "verified",
+      "last_success_at": "2026-12-26T11:58:34.017745+09:00"
+    },
+    "1801110001973:2023": {
+      "attempted_at": "2026-12-26T11:58:34.017745+09:00",
+      "status": "verified",
+      "last_success_at": "2026-12-26T11:58:34.017745+09:00"
     }
   },
   "companies": {
@@ -8852,6 +9032,752 @@
       "name": "(주)파인드폼",
       "group": "대명화학",
       "records": []
+    },
+    "1101110166127": {
+      "crno": "1101110166127",
+      "name": "로젠(주)",
+      "group": "대명화학",
+      "records": [
+        {
+          "crno": "1101110166127",
+          "year": 2025,
+          "scope_code": "110",
+          "scope": "연결요약재무제표",
+          "currency": "KRW",
+          "base_date": "20251231",
+          "amounts": {
+            "revenue": "793167527098",
+            "operating_profit": "22667516100",
+            "net_income": "20690161338",
+            "assets": "982995977485",
+            "liabilities": "575730286996",
+            "equity": "407265690489",
+            "capital": "30360232000"
+          },
+          "source": "https://www.data.go.kr/data/15043459/openapi.do"
+        },
+        {
+          "crno": "1101110166127",
+          "year": 2025,
+          "scope_code": "120",
+          "scope": "별도요약재무제표",
+          "currency": "KRW",
+          "base_date": "20251231",
+          "amounts": {
+            "revenue": "111506397166",
+            "operating_profit": "7136853189",
+            "net_income": "22038124684",
+            "assets": "971768392143",
+            "liabilities": "573685925284",
+            "equity": "398082466859",
+            "capital": "30360232000"
+          },
+          "source": "https://www.data.go.kr/data/15043459/openapi.do"
+        },
+        {
+          "crno": "1101110166127",
+          "year": 2024,
+          "scope_code": "110",
+          "scope": "연결요약재무제표",
+          "currency": "KRW",
+          "base_date": "20241231",
+          "amounts": {
+            "revenue": "808627030102",
+            "operating_profit": "33081155130",
+            "net_income": "18428368635",
+            "assets": "905291771922",
+            "liabilities": "547823375343",
+            "equity": "357468396579",
+            "capital": "30360232000"
+          },
+          "source": "https://www.data.go.kr/data/15043459/openapi.do"
+        },
+        {
+          "crno": "1101110166127",
+          "year": 2024,
+          "scope_code": "120",
+          "scope": "별도요약재무제표",
+          "currency": "KRW",
+          "base_date": "20241231",
+          "amounts": {
+            "revenue": "44411215090",
+            "operating_profit": "6732167364",
+            "net_income": "16080459982",
+            "assets": "566992415587",
+            "liabilities": "220055205984",
+            "equity": "346937209603",
+            "capital": "30360232000"
+          },
+          "source": "https://www.data.go.kr/data/15043459/openapi.do"
+        },
+        {
+          "crno": "1101110166127",
+          "year": 2023,
+          "scope_code": "110",
+          "scope": "연결요약재무제표",
+          "currency": "KRW",
+          "base_date": "20231231",
+          "amounts": {
+            "revenue": "808042562443",
+            "operating_profit": "34427006952",
+            "net_income": "45123294555",
+            "assets": "885850938976",
+            "liabilities": "542255709034",
+            "equity": "343595229942",
+            "capital": "30360232000"
+          },
+          "source": "https://www.data.go.kr/data/15043459/openapi.do"
+        },
+        {
+          "crno": "1101110166127",
+          "year": 2023,
+          "scope_code": "120",
+          "scope": "별도요약재무제표",
+          "currency": "KRW",
+          "base_date": "20231231",
+          "amounts": {
+            "revenue": "42344945455",
+            "operating_profit": "6811145677",
+            "net_income": "43543814830",
+            "assets": "561845235117",
+            "liabilities": "227427400221",
+            "equity": "334417834896",
+            "capital": "30360232000"
+          },
+          "source": "https://www.data.go.kr/data/15043459/openapi.do"
+        }
+      ]
+    },
+    "1501110219829": {
+      "crno": "1501110219829",
+      "name": "에어로케이항공(주)",
+      "group": "대명화학",
+      "records": []
+    },
+    "1101115906635": {
+      "crno": "1101115906635",
+      "name": "에어로케이홀딩스(주)",
+      "group": "대명화학",
+      "records": []
+    },
+    "1101118795556": {
+      "crno": "1101118795556",
+      "name": "폰드에프엔(주)",
+      "group": "대명화학",
+      "records": []
+    },
+    "1101118646311": {
+      "crno": "1101118646311",
+      "name": "피디스페이스(주)",
+      "group": "대명화학",
+      "records": []
+    },
+    "1101110757158": {
+      "crno": "1101110757158",
+      "name": "대방건설(주)",
+      "group": "대방건설",
+      "records": [
+        {
+          "crno": "1101110757158",
+          "year": 2025,
+          "scope_code": "999",
+          "scope": "NA",
+          "currency": "KRW",
+          "base_date": "20250722",
+          "amounts": {
+            "revenue": "0",
+            "operating_profit": "0",
+            "net_income": "0",
+            "assets": "0",
+            "liabilities": "0",
+            "equity": "0",
+            "capital": "0"
+          },
+          "source": "https://www.data.go.kr/data/15043459/openapi.do"
+        },
+        {
+          "crno": "1101110757158",
+          "year": 2025,
+          "scope_code": "999",
+          "scope": "NA",
+          "currency": "KRW",
+          "base_date": "20251020",
+          "amounts": {
+            "revenue": "0",
+            "operating_profit": "0",
+            "net_income": "0",
+            "assets": "0",
+            "liabilities": "0",
+            "equity": "0",
+            "capital": "0"
+          },
+          "source": "https://www.data.go.kr/data/15043459/openapi.do"
+        },
+        {
+          "crno": "1101110757158",
+          "year": 2025,
+          "scope_code": "999",
+          "scope": "NA",
+          "currency": "KRW",
+          "base_date": "20250417",
+          "amounts": {
+            "revenue": "0",
+            "operating_profit": "0",
+            "net_income": "0",
+            "assets": "0",
+            "liabilities": "0",
+            "equity": "0",
+            "capital": "0"
+          },
+          "source": "https://www.data.go.kr/data/15043459/openapi.do"
+        },
+        {
+          "crno": "1101110757158",
+          "year": 2024,
+          "scope_code": "999",
+          "scope": "NA",
+          "currency": "KRW",
+          "base_date": "20240329",
+          "amounts": {
+            "revenue": "0",
+            "operating_profit": "0",
+            "net_income": "0",
+            "assets": "0",
+            "liabilities": "0",
+            "equity": "0",
+            "capital": "0"
+          },
+          "source": "https://www.data.go.kr/data/15043459/openapi.do"
+        },
+        {
+          "crno": "1101110757158",
+          "year": 2023,
+          "scope_code": "999",
+          "scope": "NA",
+          "currency": "KRW",
+          "base_date": "20230224",
+          "amounts": {
+            "revenue": "0",
+            "operating_profit": "0",
+            "net_income": "0",
+            "assets": "0",
+            "liabilities": "0",
+            "equity": "0",
+            "capital": "0"
+          },
+          "source": "https://www.data.go.kr/data/15043459/openapi.do"
+        }
+      ]
+    },
+    "1159110069601": {
+      "crno": "1159110069601",
+      "name": "대방산업개발(주)",
+      "group": "대방건설",
+      "records": [
+        {
+          "crno": "1159110069601",
+          "year": 2024,
+          "scope_code": "999",
+          "scope": "NA",
+          "currency": "KRW",
+          "base_date": "20240401",
+          "amounts": {
+            "revenue": "84087000000",
+            "operating_profit": "0",
+            "net_income": "14337000000",
+            "assets": "109393000000",
+            "liabilities": "62895000000",
+            "equity": "109393000000",
+            "capital": "1200000000"
+          },
+          "source": "https://www.data.go.kr/data/15043459/openapi.do"
+        }
+      ]
+    },
+    "1101118651659": {
+      "crno": "1101118651659",
+      "name": "동국씨엠(주)",
+      "group": "동국제강",
+      "records": [
+        {
+          "crno": "1101118651659",
+          "year": 2025,
+          "scope_code": "110",
+          "scope": "연결요약재무제표",
+          "currency": "KRW",
+          "base_date": "20251231",
+          "amounts": {
+            "revenue": "2768703132346",
+            "operating_profit": "-38828006711",
+            "net_income": "-69865119820",
+            "assets": "2710440937830",
+            "liabilities": "1664197573256",
+            "equity": "1046243364574",
+            "capital": "149493280000"
+          },
+          "source": "https://www.data.go.kr/data/15043459/openapi.do"
+        },
+        {
+          "crno": "1101118651659",
+          "year": 2025,
+          "scope_code": "120",
+          "scope": "별도요약재무제표",
+          "currency": "KRW",
+          "base_date": "20251231",
+          "amounts": {
+            "revenue": "1973635302655",
+            "operating_profit": "-8921831787",
+            "net_income": "-28732589345",
+            "assets": "1940056139710",
+            "liabilities": "937917683820",
+            "equity": "1002138455890",
+            "capital": "149493280000"
+          },
+          "source": "https://www.data.go.kr/data/15043459/openapi.do"
+        },
+        {
+          "crno": "1101118651659",
+          "year": 2024,
+          "scope_code": "120",
+          "scope": "별도요약재무제표",
+          "currency": "KRW",
+          "base_date": "20241231",
+          "amounts": {
+            "revenue": "2163761368649",
+            "operating_profit": "77329845672",
+            "net_income": "63782304320",
+            "assets": "1835139730494",
+            "liabilities": "819840114726",
+            "equity": "1015299615768",
+            "capital": "149493280000"
+          },
+          "source": "https://www.data.go.kr/data/15043459/openapi.do"
+        },
+        {
+          "crno": "1101118651659",
+          "year": 2023,
+          "scope_code": "120",
+          "scope": "별도요약재무제표",
+          "currency": "KRW",
+          "base_date": "20231231",
+          "amounts": {
+            "revenue": "1266149070283",
+            "operating_profit": "26689442862",
+            "net_income": "10113300697",
+            "assets": "1710734507031",
+            "liabilities": "749101897755",
+            "equity": "961632609276",
+            "capital": "149493280000"
+          },
+          "source": "https://www.data.go.kr/data/15043459/openapi.do"
+        }
+      ]
+    },
+    "1101118651633": {
+      "crno": "1101118651633",
+      "name": "동국제강(주)",
+      "group": "동국제강",
+      "records": [
+        {
+          "crno": "1101118651633",
+          "year": 2025,
+          "scope_code": "120",
+          "scope": "별도요약재무제표",
+          "currency": "KRW",
+          "base_date": "20251231",
+          "amounts": {
+            "revenue": "3203431341223",
+            "operating_profit": "59380409698",
+            "net_income": "8231853074",
+            "assets": "4134274429969",
+            "liabilities": "2249953412630",
+            "equity": "1884321017339",
+            "capital": "248040085000"
+          },
+          "source": "https://www.data.go.kr/data/15043459/openapi.do"
+        },
+        {
+          "crno": "1101118651633",
+          "year": 2024,
+          "scope_code": "120",
+          "scope": "별도요약재무제표",
+          "currency": "KRW",
+          "base_date": "20241231",
+          "amounts": {
+            "revenue": "3527525783006",
+            "operating_profit": "102474077764",
+            "net_income": "34835234266",
+            "assets": "3194015021446",
+            "liabilities": "1492183763192",
+            "equity": "1701831258254",
+            "capital": "248040085000"
+          },
+          "source": "https://www.data.go.kr/data/15043459/openapi.do"
+        },
+        {
+          "crno": "1101118651633",
+          "year": 2023,
+          "scope_code": "120",
+          "scope": "별도요약재무제표",
+          "currency": "KRW",
+          "base_date": "20231231",
+          "amounts": {
+            "revenue": "2632104129307",
+            "operating_profit": "235489924847",
+            "net_income": "142170864518",
+            "assets": "3531787086236",
+            "liabilities": "1810426229169",
+            "equity": "1721360857067",
+            "capital": "248040085000"
+          },
+          "source": "https://www.data.go.kr/data/15043459/openapi.do"
+        }
+      ]
+    },
+    "1101110031338": {
+      "crno": "1101110031338",
+      "name": "동국홀딩스(주)",
+      "group": "동국제강",
+      "records": [
+        {
+          "crno": "1101110031338",
+          "year": 2025,
+          "scope_code": "110",
+          "scope": "연결요약재무제표",
+          "currency": "KRW",
+          "base_date": "20251231",
+          "amounts": {
+            "revenue": "1985265094613",
+            "operating_profit": "39456572869",
+            "net_income": "20721382562",
+            "assets": "2693396462019",
+            "liabilities": "737647329544",
+            "equity": "1955749132475",
+            "capital": "271066765000"
+          },
+          "source": "https://www.data.go.kr/data/15043459/openapi.do"
+        },
+        {
+          "crno": "1101110031338",
+          "year": 2025,
+          "scope_code": "120",
+          "scope": "별도요약재무제표",
+          "currency": "KRW",
+          "base_date": "20251231",
+          "amounts": {
+            "revenue": "37624796430",
+            "operating_profit": "12145737949",
+            "net_income": "11698186055",
+            "assets": "683674583315",
+            "liabilities": "23649690336",
+            "equity": "660024892979",
+            "capital": "271066765000"
+          },
+          "source": "https://www.data.go.kr/data/15043459/openapi.do"
+        },
+        {
+          "crno": "1101110031338",
+          "year": 2024,
+          "scope_code": "110",
+          "scope": "연결요약재무제표",
+          "currency": "KRW",
+          "base_date": "20241231",
+          "amounts": {
+            "revenue": "1999426088314",
+            "operating_profit": "58003101705",
+            "net_income": "19652546713",
+            "assets": "2509278276042",
+            "liabilities": "729676090365",
+            "equity": "1779602185677",
+            "capital": "271066765000"
+          },
+          "source": "https://www.data.go.kr/data/15043459/openapi.do"
+        },
+        {
+          "crno": "1101110031338",
+          "year": 2024,
+          "scope_code": "120",
+          "scope": "별도요약재무제표",
+          "currency": "KRW",
+          "base_date": "20241231",
+          "amounts": {
+            "revenue": "40265149610",
+            "operating_profit": "14087775693",
+            "net_income": "10259069778",
+            "assets": "678971075108",
+            "liabilities": "25015220229",
+            "equity": "653955854879",
+            "capital": "271066765000"
+          },
+          "source": "https://www.data.go.kr/data/15043459/openapi.do"
+        },
+        {
+          "crno": "1101110031338",
+          "year": 2023,
+          "scope_code": "110",
+          "scope": "연결요약재무제표",
+          "currency": "KRW",
+          "base_date": "20231231",
+          "amounts": {
+            "revenue": "1841113699327",
+            "operating_profit": "60062636095",
+            "net_income": "231577736410",
+            "assets": "2421648337449",
+            "liabilities": "644335386070",
+            "equity": "1777312951379",
+            "capital": "271066765000"
+          },
+          "source": "https://www.data.go.kr/data/15043459/openapi.do"
+        },
+        {
+          "crno": "1101110031338",
+          "year": 2023,
+          "scope_code": "120",
+          "scope": "별도요약재무제표",
+          "currency": "KRW",
+          "base_date": "20231231",
+          "amounts": {
+            "revenue": "15622260452",
+            "operating_profit": "-14990897566",
+            "net_income": "-276403621472",
+            "assets": "699024308328",
+            "liabilities": "28755678593",
+            "equity": "670268629735",
+            "capital": "271066765000"
+          },
+          "source": "https://www.data.go.kr/data/15043459/openapi.do"
+        }
+      ]
+    },
+    "1760110020145": {
+      "crno": "1760110020145",
+      "name": "아주스틸(주)",
+      "group": "동국제강",
+      "records": [
+        {
+          "crno": "1760110020145",
+          "year": 2025,
+          "scope_code": "110",
+          "scope": "연결요약재무제표",
+          "currency": "KRW",
+          "base_date": "20251231",
+          "amounts": {
+            "revenue": "1085603129063",
+            "operating_profit": "-25565892498",
+            "net_income": "-41150968578",
+            "assets": "1005925873272",
+            "liabilities": "861506701402",
+            "equity": "144419171870",
+            "capital": "19377707000"
+          },
+          "source": "https://www.data.go.kr/data/15043459/openapi.do"
+        },
+        {
+          "crno": "1760110020145",
+          "year": 2025,
+          "scope_code": "120",
+          "scope": "별도요약재무제표",
+          "currency": "KRW",
+          "base_date": "20251231",
+          "amounts": {
+            "revenue": "595626053228",
+            "operating_profit": "-8458929049",
+            "net_income": "-33478480773",
+            "assets": "707543425006",
+            "liabilities": "569505538013",
+            "equity": "138037886993",
+            "capital": "19377707000"
+          },
+          "source": "https://www.data.go.kr/data/15043459/openapi.do"
+        },
+        {
+          "crno": "1760110020145",
+          "year": 2024,
+          "scope_code": "110",
+          "scope": "연결요약재무제표",
+          "currency": "KRW",
+          "base_date": "20241231",
+          "amounts": {
+            "revenue": "999671752739",
+            "operating_profit": "-42399405216",
+            "net_income": "-122034432712",
+            "assets": "961386247104",
+            "liabilities": "842867833691",
+            "equity": "118518413413",
+            "capital": "13258872000"
+          },
+          "source": "https://www.data.go.kr/data/15043459/openapi.do"
+        },
+        {
+          "crno": "1760110020145",
+          "year": 2024,
+          "scope_code": "120",
+          "scope": "별도요약재무제표",
+          "currency": "KRW",
+          "base_date": "20241231",
+          "amounts": {
+            "revenue": "548974392987",
+            "operating_profit": "-56553285482",
+            "net_income": "-84845843591",
+            "assets": "675503205221",
+            "liabilities": "567820569562",
+            "equity": "107682635659",
+            "capital": "13258872000"
+          },
+          "source": "https://www.data.go.kr/data/15043459/openapi.do"
+        },
+        {
+          "crno": "1760110020145",
+          "year": 2023,
+          "scope_code": "110",
+          "scope": "연결요약재무제표",
+          "currency": "KRW",
+          "base_date": "20231231",
+          "amounts": {
+            "revenue": "956457905420",
+            "operating_profit": "-19057421396",
+            "net_income": "-65542964592",
+            "assets": "995406431200",
+            "liabilities": "819583798706",
+            "equity": "175822632494",
+            "capital": "13226094500"
+          },
+          "source": "https://www.data.go.kr/data/15043459/openapi.do"
+        },
+        {
+          "crno": "1760110020145",
+          "year": 2023,
+          "scope_code": "120",
+          "scope": "별도요약재무제표",
+          "currency": "KRW",
+          "base_date": "20231231",
+          "amounts": {
+            "revenue": "502585346315",
+            "operating_profit": "-33555788961",
+            "net_income": "-70368320897",
+            "assets": "698551812869",
+            "liabilities": "515012139527",
+            "equity": "183539673342",
+            "capital": "13226094500"
+          },
+          "source": "https://www.data.go.kr/data/15043459/openapi.do"
+        }
+      ]
+    },
+    "1801110001973": {
+      "crno": "1801110001973",
+      "name": "인터지스(주)",
+      "group": "동국제강",
+      "records": [
+        {
+          "crno": "1801110001973",
+          "year": 2025,
+          "scope_code": "110",
+          "scope": "연결요약재무제표",
+          "currency": "KRW",
+          "base_date": "20251231",
+          "amounts": {
+            "revenue": "708978717129",
+            "operating_profit": "19761450740",
+            "net_income": "10488697660",
+            "assets": "499631924201",
+            "liabilities": "203070122697",
+            "equity": "296561801504",
+            "capital": "14873937000"
+          },
+          "source": "https://www.data.go.kr/data/15043459/openapi.do"
+        },
+        {
+          "crno": "1801110001973",
+          "year": 2025,
+          "scope_code": "120",
+          "scope": "별도요약재무제표",
+          "currency": "KRW",
+          "base_date": "20251231",
+          "amounts": {
+            "revenue": "655838784174",
+            "operating_profit": "9864727659",
+            "net_income": "3204887104",
+            "assets": "446055165710",
+            "liabilities": "179400723542",
+            "equity": "266654442168",
+            "capital": "14873937000"
+          },
+          "source": "https://www.data.go.kr/data/15043459/openapi.do"
+        },
+        {
+          "crno": "1801110001973",
+          "year": 2024,
+          "scope_code": "110",
+          "scope": "연결요약재무제표",
+          "currency": "KRW",
+          "base_date": "20241231",
+          "amounts": {
+            "revenue": "701171841541",
+            "operating_profit": "23864084101",
+            "net_income": "14688310550",
+            "assets": "470981724710",
+            "liabilities": "182061875724",
+            "equity": "288919848986",
+            "capital": "14873937000"
+          },
+          "source": "https://www.data.go.kr/data/15043459/openapi.do"
+        },
+        {
+          "crno": "1801110001973",
+          "year": 2024,
+          "scope_code": "120",
+          "scope": "별도요약재무제표",
+          "currency": "KRW",
+          "base_date": "20241231",
+          "amounts": {
+            "revenue": "645084717101",
+            "operating_profit": "15942842363",
+            "net_income": "13507974635",
+            "assets": "429277083665",
+            "liabilities": "164404589827",
+            "equity": "264872493838",
+            "capital": "14873937000"
+          },
+          "source": "https://www.data.go.kr/data/15043459/openapi.do"
+        },
+        {
+          "crno": "1801110001973",
+          "year": 2023,
+          "scope_code": "110",
+          "scope": "연결요약재무제표",
+          "currency": "KRW",
+          "base_date": "20231231",
+          "amounts": {
+            "revenue": "611639433548",
+            "operating_profit": "23029106091",
+            "net_income": "13971343963",
+            "assets": "428501449457",
+            "liabilities": "164660988671",
+            "equity": "263840460786",
+            "capital": "14873937000"
+          },
+          "source": "https://www.data.go.kr/data/15043459/openapi.do"
+        },
+        {
+          "crno": "1801110001973",
+          "year": 2023,
+          "scope_code": "120",
+          "scope": "별도요약재무제표",
+          "currency": "KRW",
+          "base_date": "20231231",
+          "amounts": {
+            "revenue": "561979646988",
+            "operating_profit": "14412590807",
+            "net_income": "16874175928",
+            "assets": "389129399218",
+            "liabilities": "149544848074",
+            "equity": "239584551144",
+            "capital": "14873937000"
+          },
+          "source": "https://www.data.go.kr/data/15043459/openapi.do"
+        }
+      ]
     }
   },
   "policy": "사업연도·통화·재무제표 구분·기준일별 원본 자료. 동일 단위 및 비교 가능한 결산 기간 확인 전 성장률·수익률·추천 점수 미산출."

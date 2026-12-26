@@ -8873,6 +8873,18 @@
       "benefit_postings": null
     },
     {
+      "id": "kr:1101118651633",
+      "name": "동국제강(주)",
+      "group": "동국제강",
+      "country": "KR",
+      "career_url": "https://www.dongkuksteel.com/ko/recruit/index",
+      "career_scope": "single_company",
+      "mode": "link_only",
+      "pay_raw_count": 10,
+      "finance_count": 3,
+      "benefit_postings": null
+    },
+    {
       "id": "kr:1101111827570",
       "name": "한국항공우주산업(주)",
       "group": "한국항공우주산업",
@@ -8933,18 +8945,6 @@
       "benefit_postings": null
     },
     {
-      "id": "kr:1101118651633",
-      "name": "동국제강(주)",
-      "group": "동국제강",
-      "country": "KR",
-      "career_url": "https://www.dongkuksteel.com/ko/recruit/index",
-      "career_scope": "single_company",
-      "mode": "link_only",
-      "pay_raw_count": 10,
-      "finance_count": 0,
-      "benefit_postings": null
-    },
-    {
       "id": "kr:1942110000125",
       "name": "현대위아(주)",
       "group": "현대자동차",
@@ -8990,6 +8990,30 @@
       "mode": "link_only",
       "pay_raw_count": 0,
       "finance_count": 0,
+      "benefit_postings": null
+    },
+    {
+      "id": "kr:1101118651659",
+      "name": "동국씨엠(주)",
+      "group": "동국제강",
+      "country": "KR",
+      "career_url": "https://www.dongkuk.com/ko/recruit/index",
+      "career_scope": "group_guide",
+      "mode": "link_only",
+      "pay_raw_count": 10,
+      "finance_count": 4,
+      "benefit_postings": null
+    },
+    {
+      "id": "kr:1101110031338",
+      "name": "동국홀딩스(주)",
+      "group": "동국제강",
+      "country": "KR",
+      "career_url": "https://www.dongkuk.com/ko/recruit/index",
+      "career_scope": "group_guide",
+      "mode": "link_only",
+      "pay_raw_count": 13,
+      "finance_count": 6,
       "benefit_postings": null
     },
     {
@@ -9061,6 +9085,18 @@
       "career_scope": "group_portal",
       "mode": "link_only",
       "pay_raw_count": 15,
+      "finance_count": 6,
+      "benefit_postings": null
+    },
+    {
+      "id": "kr:1760110020145",
+      "name": "아주스틸(주)",
+      "group": "동국제강",
+      "country": "KR",
+      "career_url": "https://www.dongkuk.com/ko/recruit/index",
+      "career_scope": "group_guide",
+      "mode": "link_only",
+      "pay_raw_count": 13,
       "finance_count": 6,
       "benefit_postings": null
     },
@@ -9182,6 +9218,18 @@
       "mode": "link_only",
       "pay_raw_count": 17,
       "finance_count": 1,
+      "benefit_postings": null
+    },
+    {
+      "id": "kr:1801110001973",
+      "name": "인터지스(주)",
+      "group": "동국제강",
+      "country": "KR",
+      "career_url": "https://www.dongkuk.com/ko/recruit/index",
+      "career_scope": "group_guide",
+      "mode": "link_only",
+      "pay_raw_count": 14,
+      "finance_count": 6,
       "benefit_postings": null
     },
     {
@@ -9421,30 +9469,6 @@
       "career_scope": "group_portal",
       "mode": "link_only",
       "pay_raw_count": 3,
-      "finance_count": 0,
-      "benefit_postings": null
-    },
-    {
-      "id": "kr:1101118651659",
-      "name": "동국씨엠(주)",
-      "group": "동국제강",
-      "country": "KR",
-      "career_url": "https://www.dongkuk.com/ko/recruit/index",
-      "career_scope": "group_guide",
-      "mode": "link_only",
-      "pay_raw_count": 10,
-      "finance_count": 0,
-      "benefit_postings": null
-    },
-    {
-      "id": "kr:1101110031338",
-      "name": "동국홀딩스(주)",
-      "group": "동국제강",
-      "country": "KR",
-      "career_url": "https://www.dongkuk.com/ko/recruit/index",
-      "career_scope": "group_guide",
-      "mode": "link_only",
-      "pay_raw_count": 13,
       "finance_count": 0,
       "benefit_postings": null
     },
@@ -9913,30 +9937,6 @@
       "career_scope": "group_portal",
       "mode": "link_only",
       "pay_raw_count": 3,
-      "finance_count": 0,
-      "benefit_postings": null
-    },
-    {
-      "id": "kr:1345110187812",
-      "name": "삼성디스플레이(주)",
-      "group": "삼성",
-      "country": "KR",
-      "career_url": "https://www.samsungcareers.com/",
-      "career_scope": "group_portal",
-      "mode": "link_only",
-      "pay_raw_count": 5,
-      "finance_count": 0,
-      "benefit_postings": null
-    },
-    {
-      "id": "kr:1346110001036",
-      "name": "삼성메디슨(주)",
-      "group": "삼성",
-      "country": "KR",
-      "career_url": "https://www.samsungcareers.com/",
-      "career_scope": "group_portal",
-      "mode": "link_only",
-      "pay_raw_count": 12,
       "finance_count": 0,
       "benefit_postings": null
     },

@@ -1,14 +1,14 @@
 {
   "version": 1,
-  "generated_at": "2026-12-26T11:58:27.863693+09:00",
+  "generated_at": "2026-12-28T11:51:17.468500+09:00",
   "source": "https://www.data.go.kr/data/15043184/openapi.do",
   "policy": "공식 평균급여 원본 수치. 금액 단위·급여 산정기간 미확인. 신입초임이나 확정 연봉 아님. 연봉순위·5천만원 필터 제외.",
   "summary": {
     "eligible": 1129,
     "attempted": 24,
-    "verified": 24,
-    "failed": 0,
-    "positive_this_run": 7,
+    "verified": 22,
+    "failed": 2,
+    "positive_this_run": 0,
     "companies_with_observations": 427,
     "companies_with_positive_raw": 130,
     "observations": 2974,
@@ -2175,6 +2175,126 @@
       "attempted_at": "2026-12-26T11:58:27.863693+09:00",
       "status": "verified",
       "last_success_at": "2026-12-26T11:58:27.863693+09:00"
+    },
+    "2011110031685": {
+      "attempted_at": "2026-12-28T11:51:17.468500+09:00",
+      "status": "empty",
+      "last_success_at": "2026-12-28T11:51:17.468500+09:00"
+    },
+    "1101110215578": {
+      "attempted_at": "2026-12-28T11:51:17.468500+09:00",
+      "status": "empty",
+      "last_success_at": "2026-12-28T11:51:17.468500+09:00"
+    },
+    "1101118150536": {
+      "attempted_at": "2026-12-28T11:51:17.468500+09:00",
+      "status": "empty",
+      "last_success_at": "2026-12-28T11:51:17.468500+09:00"
+    },
+    "1101113748253": {
+      "attempted_at": "2026-12-28T11:51:17.468500+09:00",
+      "status": "empty",
+      "last_success_at": "2026-12-28T11:51:17.468500+09:00"
+    },
+    "1101117156436": {
+      "attempted_at": "2026-12-28T11:51:17.468500+09:00",
+      "status": "empty",
+      "last_success_at": "2026-12-28T11:51:17.468500+09:00"
+    },
+    "1101110004385": {
+      "attempted_at": "2026-12-28T11:51:17.468500+09:00",
+      "status": "empty",
+      "last_success_at": "2026-12-28T11:51:17.468500+09:00"
+    },
+    "1543110012390": {
+      "attempted_at": "2026-12-28T11:51:17.468500+09:00",
+      "status": "empty",
+      "last_success_at": "2026-12-28T11:51:17.468500+09:00"
+    },
+    "1101113471036": {
+      "attempted_at": "2026-12-28T11:51:17.468500+09:00",
+      "status": "empty",
+      "last_success_at": "2026-12-28T11:51:17.468500+09:00"
+    },
+    "1345110121547": {
+      "attempted_at": "2026-12-28T11:51:17.468500+09:00",
+      "status": "empty",
+      "last_success_at": "2026-12-28T11:51:17.468500+09:00"
+    },
+    "1348110502056": {
+      "attempted_at": "2026-12-28T11:51:17.468500+09:00",
+      "status": "empty",
+      "last_success_at": "2026-12-28T11:51:17.468500+09:00"
+    },
+    "1101118702577": {
+      "attempted_at": "2026-12-28T11:51:17.468500+09:00",
+      "status": "empty",
+      "last_success_at": "2026-12-28T11:51:17.468500+09:00"
+    },
+    "1942110065905": {
+      "attempted_at": "2026-12-28T11:51:17.468500+09:00",
+      "status": "failed_retained",
+      "error_type": "RemoteDisconnected"
+    },
+    "1101110208383": {
+      "attempted_at": "2026-12-28T11:51:17.468500+09:00",
+      "status": "empty",
+      "last_success_at": "2026-12-28T11:51:17.468500+09:00"
+    },
+    "1101111595036": {
+      "attempted_at": "2026-12-28T11:51:17.468500+09:00",
+      "status": "empty",
+      "last_success_at": "2026-12-28T11:51:17.468500+09:00"
+    },
+    "1912110041289": {
+      "attempted_at": "2026-12-28T11:51:17.468500+09:00",
+      "status": "empty",
+      "last_success_at": "2026-12-28T11:51:17.468500+09:00"
+    },
+    "2850110202379": {
+      "attempted_at": "2026-12-28T11:51:17.468500+09:00",
+      "status": "empty",
+      "last_success_at": "2026-12-28T11:51:17.468500+09:00"
+    },
+    "1545110032930": {
+      "attempted_at": "2026-12-28T11:51:17.468500+09:00",
+      "status": "failed_retained",
+      "error_type": "RemoteDisconnected"
+    },
+    "2341110046122": {
+      "attempted_at": "2026-12-28T11:51:17.468500+09:00",
+      "status": "empty",
+      "last_success_at": "2026-12-28T11:51:17.468500+09:00"
+    },
+    "1353110005893": {
+      "attempted_at": "2026-12-28T11:51:17.468500+09:00",
+      "status": "empty",
+      "last_success_at": "2026-12-28T11:51:17.468500+09:00"
+    },
+    "1601110004492": {
+      "attempted_at": "2026-12-28T11:51:17.468500+09:00",
+      "status": "empty",
+      "last_success_at": "2026-12-28T11:51:17.468500+09:00"
+    },
+    "1501110048608": {
+      "attempted_at": "2026-12-28T11:51:17.468500+09:00",
+      "status": "empty",
+      "last_success_at": "2026-12-28T11:51:17.468500+09:00"
+    },
+    "2201110050575": {
+      "attempted_at": "2026-12-28T11:51:17.468500+09:00",
+      "status": "empty",
+      "last_success_at": "2026-12-28T11:51:17.468500+09:00"
+    },
+    "1601110236186": {
+      "attempted_at": "2026-12-28T11:51:17.468500+09:00",
+      "status": "empty",
+      "last_success_at": "2026-12-28T11:51:17.468500+09:00"
+    },
+    "1101117474375": {
+      "attempted_at": "2026-12-28T11:51:17.468500+09:00",
+      "status": "empty",
+      "last_success_at": "2026-12-28T11:51:17.468500+09:00"
     }
   },
   "companies": {
@@ -43858,6 +43978,138 @@
           "source": "https://www.data.go.kr/data/15043184/openapi.do"
         }
       ]
+    },
+    "2011110031685": {
+      "crno": "2011110031685",
+      "affiliate_name": "신의도천일염(주)",
+      "group": "씨제이",
+      "observations": []
+    },
+    "1101110215578": {
+      "crno": "1101110215578",
+      "affiliate_name": "씨제이씨푸드(주)",
+      "group": "씨제이",
+      "observations": []
+    },
+    "1101118150536": {
+      "crno": "1101118150536",
+      "affiliate_name": "씨제이웰케어(주)",
+      "group": "씨제이",
+      "observations": []
+    },
+    "1101113748253": {
+      "crno": "1101113748253",
+      "affiliate_name": "씨제이제일제당(주)",
+      "group": "씨제이",
+      "observations": []
+    },
+    "1101117156436": {
+      "crno": "1101117156436",
+      "affiliate_name": "씨제이피드앤케어(주)",
+      "group": "씨제이",
+      "observations": []
+    },
+    "1101110004385": {
+      "crno": "1101110004385",
+      "affiliate_name": "에스지생활안전(주)",
+      "group": "씨제이",
+      "observations": []
+    },
+    "1543110012390": {
+      "crno": "1543110012390",
+      "affiliate_name": "프레시플러스(주)",
+      "group": "씨제이",
+      "observations": []
+    },
+    "1101113471036": {
+      "crno": "1101113471036",
+      "affiliate_name": "(주)아모레퍼시픽",
+      "group": "아모레퍼시픽",
+      "observations": []
+    },
+    "1345110121547": {
+      "crno": "1345110121547",
+      "affiliate_name": "(주)코스비전",
+      "group": "아모레퍼시픽",
+      "observations": []
+    },
+    "1348110502056": {
+      "crno": "1348110502056",
+      "affiliate_name": "(주)코어테크놀로지",
+      "group": "아모레퍼시픽",
+      "observations": []
+    },
+    "1101118702577": {
+      "crno": "1101118702577",
+      "affiliate_name": "(주)퍼시픽테크",
+      "group": "아모레퍼시픽",
+      "observations": []
+    },
+    "1101110208383": {
+      "crno": "1101110208383",
+      "affiliate_name": "아이에스동서(주)",
+      "group": "아이에스지주",
+      "observations": []
+    },
+    "1101111595036": {
+      "crno": "1101111595036",
+      "affiliate_name": "아이에스에코솔루션(주)",
+      "group": "아이에스지주",
+      "observations": []
+    },
+    "1912110041289": {
+      "crno": "1912110041289",
+      "affiliate_name": "욕지도해상풍력(주)",
+      "group": "아이에스지주",
+      "observations": []
+    },
+    "2850110202379": {
+      "crno": "2850110202379",
+      "affiliate_name": "인선모터스(주)",
+      "group": "아이에스지주",
+      "observations": []
+    },
+    "2341110046122": {
+      "crno": "2341110046122",
+      "affiliate_name": "티씨이(주)",
+      "group": "아이에스지주",
+      "observations": []
+    },
+    "1353110005893": {
+      "crno": "1353110005893",
+      "affiliate_name": "환경에너지솔루션(주)",
+      "group": "아이에스지주",
+      "observations": []
+    },
+    "1601110004492": {
+      "crno": "1601110004492",
+      "affiliate_name": "(주)에이텍",
+      "group": "애경",
+      "observations": []
+    },
+    "1501110048608": {
+      "crno": "1501110048608",
+      "affiliate_name": "(주)제이에이에스",
+      "group": "애경",
+      "observations": []
+    },
+    "2201110050575": {
+      "crno": "2201110050575",
+      "affiliate_name": "(주)제주항공",
+      "group": "애경",
+      "observations": []
+    },
+    "1601110236186": {
+      "crno": "1601110236186",
+      "affiliate_name": "애경바이오팜(주)",
+      "group": "애경",
+      "observations": []
+    },
+    "1101117474375": {
+      "crno": "1101117474375",
+      "affiliate_name": "애경스페셜티(주)",
+      "group": "애경",
+      "observations": []
     }
   }
 }

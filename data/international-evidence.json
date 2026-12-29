@@ -3,7 +3,7 @@
   "states": {
     "lever:zoox": {
       "status": "success",
-      "last_success_at": "2026-12-28T11:53:19.564337+09:00",
+      "last_success_at": "2026-12-29T13:43:13.096388+09:00",
       "raw_count": 284,
       "count": 175,
       "salary_count": 163,
@@ -14,9 +14,9 @@
     },
     "lever:woven-by-toyota": {
       "status": "success",
-      "last_success_at": "2026-12-28T11:53:19.564337+09:00",
-      "raw_count": 183,
-      "count": 87,
+      "last_success_at": "2026-12-29T13:43:13.096388+09:00",
+      "raw_count": 191,
+      "count": 91,
       "salary_count": 0,
       "benefit_schema": 1,
       "benefit_count": 0,
@@ -25,7 +25,7 @@
     },
     "lever:palantir": {
       "status": "success",
-      "last_success_at": "2026-12-28T11:53:19.564337+09:00",
+      "last_success_at": "2026-12-29T13:43:13.096388+09:00",
       "raw_count": 315,
       "count": 191,
       "salary_count": 0,
@@ -52,9 +52,9 @@
     },
     "lever:mujininc": {
       "status": "success",
-      "last_success_at": "2026-12-28T11:53:19.564337+09:00",
-      "raw_count": 88,
-      "count": 38,
+      "last_success_at": "2026-12-29T13:43:13.096388+09:00",
+      "raw_count": 90,
+      "count": 40,
       "salary_count": 0,
       "benefit_schema": 1,
       "benefit_count": 0,
@@ -63,7 +63,7 @@
     },
     "lever:anybotics": {
       "status": "success",
-      "last_success_at": "2026-12-28T11:53:19.564337+09:00",
+      "last_success_at": "2026-12-29T13:43:13.096388+09:00",
       "raw_count": 26,
       "count": 13,
       "salary_count": 1,
@@ -74,7 +74,7 @@
     },
     "lever:osaro": {
       "status": "success",
-      "last_success_at": "2026-12-28T11:53:19.564337+09:00",
+      "last_success_at": "2026-12-29T13:43:13.096388+09:00",
       "raw_count": 9,
       "count": 9,
       "salary_count": 7,
@@ -85,7 +85,7 @@
     },
     "lever:tri": {
       "status": "success",
-      "last_success_at": "2026-12-28T11:53:19.564337+09:00",
+      "last_success_at": "2026-12-29T13:43:13.096388+09:00",
       "raw_count": 55,
       "count": 31,
       "salary_count": 0,
@@ -96,7 +96,7 @@
     },
     "lever:weride": {
       "status": "success",
-      "last_success_at": "2026-12-28T11:53:19.564337+09:00",
+      "last_success_at": "2026-12-29T13:43:13.096388+09:00",
       "raw_count": 4,
       "count": 3,
       "salary_count": 0,
@@ -107,7 +107,7 @@
     },
     "lever:capstan-medical": {
       "status": "success",
-      "last_success_at": "2026-12-28T11:53:19.564337+09:00",
+      "last_success_at": "2026-12-29T13:43:13.096388+09:00",
       "raw_count": 27,
       "count": 24,
       "salary_count": 0,
@@ -118,7 +118,7 @@
     },
     "lever:solestial": {
       "status": "success",
-      "last_success_at": "2026-12-28T11:53:19.564337+09:00",
+      "last_success_at": "2026-12-29T13:43:13.096388+09:00",
       "raw_count": 4,
       "count": 4,
       "salary_count": 0,
@@ -3490,6 +3490,19 @@
         "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
       },
       {
+        "id": "woven-by-toyota:75a328dd-3cc4-4fd9-ac35-d5cd2cfa5ad8",
+        "company": "Woven by Toyota",
+        "title": "Data Engineer, Data and Model Enablement (FY27 Internship)",
+        "location": "Tokyo",
+        "country": "JP",
+        "employment": "Intern",
+        "workplace": "onsite",
+        "salary_range": null,
+        "benefit_mentions": [],
+        "url": "https://jobs.lever.co/woven-by-toyota/75a328dd-3cc4-4fd9-ac35-d5cd2cfa5ad8",
+        "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
+      },
+      {
         "id": "woven-by-toyota:a57ef59a-6675-4148-ad6f-6afe91c64b40",
         "company": "Woven by Toyota",
         "title": "EHS Operations, Assistant Manager, Test Course Operations",
@@ -3685,6 +3698,19 @@
         "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
       },
       {
+        "id": "woven-by-toyota:e2af2a7e-84af-4805-8813-ac94af948f45",
+        "company": "Woven by Toyota",
+        "title": "ML Engineer, Offboard ML Behavior (FY27 Internship)",
+        "location": "Tokyo",
+        "country": "JP",
+        "employment": "Intern",
+        "workplace": "onsite",
+        "salary_range": null,
+        "benefit_mentions": [],
+        "url": "https://jobs.lever.co/woven-by-toyota/e2af2a7e-84af-4805-8813-ac94af948f45",
+        "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
+      },
+      {
         "id": "woven-by-toyota:91b6634f-8266-4861-b6ca-573028b0f4a4",
         "company": "Woven by Toyota",
         "title": "ML Platform Engineer, AD/ADAS",
@@ -3864,6 +3890,19 @@
         "salary_range": null,
         "benefit_mentions": [],
         "url": "https://jobs.lever.co/woven-by-toyota/ab01e5d9-3959-4948-b942-3a42e53747c0",
+        "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
+      },
+      {
+        "id": "woven-by-toyota:0be724fc-85ea-4dff-a511-e0ef69cd05f8",
+        "company": "Woven by Toyota",
+        "title": "Robotics Operations Engineer, Robot PF Software (FY27 Internship)",
+        "location": "Tokyo",
+        "country": "JP",
+        "employment": "Intern",
+        "workplace": "onsite",
+        "salary_range": null,
+        "benefit_mentions": [],
+        "url": "https://jobs.lever.co/woven-by-toyota/0be724fc-85ea-4dff-a511-e0ef69cd05f8",
         "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
       },
       {
@@ -4436,6 +4475,19 @@
         "salary_range": null,
         "benefit_mentions": [],
         "url": "https://jobs.lever.co/woven-by-toyota/e9d73b84-41f0-4a7a-83e7-bc72db27ee87",
+        "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
+      },
+      {
+        "id": "woven-by-toyota:6d5f2175-f4b0-4972-add3-c8785cd4f1a7",
+        "company": "Woven by Toyota",
+        "title": "ロボティクスオペレーションズエンジニア・Robot PF Software (FY27 インターンシップ)",
+        "location": "東京都中央区",
+        "country": null,
+        "employment": "インターン",
+        "workplace": "onsite",
+        "salary_range": null,
+        "benefit_mentions": [],
+        "url": "https://jobs.lever.co/woven-by-toyota/6d5f2175-f4b0-4972-add3-c8785cd4f1a7",
         "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
       },
       {
@@ -7316,6 +7368,32 @@
         "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
       },
       {
+        "id": "mujininc:f2853817-8ee9-42d7-96a2-b5be11121de7",
+        "company": "Mujin",
+        "title": "Technical Project Manager (Software)",
+        "location": "Best, Netherlands",
+        "country": "NL",
+        "employment": "Full-Time (English)",
+        "workplace": "onsite",
+        "salary_range": null,
+        "benefit_mentions": [],
+        "url": "https://jobs.lever.co/mujininc/f2853817-8ee9-42d7-96a2-b5be11121de7",
+        "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
+      },
+      {
+        "id": "mujininc:fab8333f-e079-432d-b51d-6c77c7ca82be",
+        "company": "Mujin",
+        "title": "Technical Project Manager – Robotics",
+        "location": "Best, Netherlands",
+        "country": "NL",
+        "employment": "Full-Time (English)",
+        "workplace": "onsite",
+        "salary_range": null,
+        "benefit_mentions": [],
+        "url": "https://jobs.lever.co/mujininc/fab8333f-e079-432d-b51d-6c77c7ca82be",
+        "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
+      },
+      {
         "id": "mujininc:2bf535cf-da27-474a-806d-b9eff365aab6",
         "company": "Mujin",
         "title": "WES開発システムエンジニア（第二新卒歓迎）",
@@ -9053,6 +9131,18 @@
       "benefit_postings": null
     },
     {
+      "id": "kr:1201111161455",
+      "name": "두산밥캣코리아(주)",
+      "group": "두산",
+      "country": "KR",
+      "career_url": "https://career.doosan.com/dsp/sa/RecList.jsp",
+      "career_scope": "group_portal",
+      "mode": "link_only",
+      "pay_raw_count": 5,
+      "finance_count": 1,
+      "benefit_postings": null
+    },
+    {
       "id": "kr:1942110000943",
       "name": "두산에너빌리티(주)",
       "group": "두산",
@@ -9062,6 +9152,18 @@
       "mode": "link_only",
       "pay_raw_count": 17,
       "finance_count": 6,
+      "benefit_postings": null
+    },
+    {
+      "id": "kr:2149110058935",
+      "name": "두산퓨얼셀(주)",
+      "group": "두산",
+      "country": "KR",
+      "career_url": "https://career.doosan.com/dsp/sa/RecList.jsp",
+      "career_scope": "group_portal",
+      "mode": "link_only",
+      "pay_raw_count": 16,
+      "finance_count": 5,
       "benefit_postings": null
     },
     {
@@ -9521,18 +9623,6 @@
       "benefit_postings": null
     },
     {
-      "id": "kr:1201111161455",
-      "name": "두산밥캣코리아(주)",
-      "group": "두산",
-      "country": "KR",
-      "career_url": "https://career.doosan.com/dsp/sa/RecList.jsp",
-      "career_scope": "group_portal",
-      "mode": "link_only",
-      "pay_raw_count": 5,
-      "finance_count": 0,
-      "benefit_postings": null
-    },
-    {
       "id": "kr:1101118033998",
       "name": "두산에이치투이노베이션(주)",
       "group": "두산",
@@ -9541,18 +9631,6 @@
       "career_scope": "group_portal",
       "mode": "link_only",
       "pay_raw_count": 2,
-      "finance_count": 0,
-      "benefit_postings": null
-    },
-    {
-      "id": "kr:2149110058935",
-      "name": "두산퓨얼셀(주)",
-      "group": "두산",
-      "country": "KR",
-      "career_url": "https://career.doosan.com/dsp/sa/RecList.jsp",
-      "career_scope": "group_portal",
-      "mode": "link_only",
-      "pay_raw_count": 16,
       "finance_count": 0,
       "benefit_postings": null
     },
@@ -9958,7 +10036,7 @@
       "career_url": "https://jobs.lever.co/woven-by-toyota",
       "career_scope": "official_ats",
       "mode": "auto_verified",
-      "posting_count": 87,
+      "posting_count": 91,
       "salary_range_count": 0,
       "benefit_postings": 0
     },
@@ -9980,7 +10058,7 @@
       "career_url": "https://jobs.lever.co/mujininc",
       "career_scope": "official_ats",
       "mode": "auto_verified",
-      "posting_count": 38,
+      "posting_count": 40,
       "salary_range_count": 0,
       "benefit_postings": 0
     },

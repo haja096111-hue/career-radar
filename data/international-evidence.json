@@ -3,7 +3,7 @@
   "states": {
     "lever:zoox": {
       "status": "success",
-      "last_success_at": "2026-12-29T13:43:13.096388+09:00",
+      "last_success_at": "2026-12-31T12:43:13.637641+09:00",
       "raw_count": 284,
       "count": 175,
       "salary_count": 163,
@@ -14,9 +14,9 @@
     },
     "lever:woven-by-toyota": {
       "status": "success",
-      "last_success_at": "2026-12-29T13:43:13.096388+09:00",
-      "raw_count": 191,
-      "count": 91,
+      "last_success_at": "2026-12-31T12:43:13.637641+09:00",
+      "raw_count": 194,
+      "count": 94,
       "salary_count": 0,
       "benefit_schema": 1,
       "benefit_count": 0,
@@ -25,7 +25,7 @@
     },
     "lever:palantir": {
       "status": "success",
-      "last_success_at": "2026-12-29T13:43:13.096388+09:00",
+      "last_success_at": "2026-12-31T12:43:13.637641+09:00",
       "raw_count": 315,
       "count": 191,
       "salary_count": 0,
@@ -52,7 +52,7 @@
     },
     "lever:mujininc": {
       "status": "success",
-      "last_success_at": "2026-12-29T13:43:13.096388+09:00",
+      "last_success_at": "2026-12-31T12:43:13.637641+09:00",
       "raw_count": 90,
       "count": 40,
       "salary_count": 0,
@@ -63,7 +63,7 @@
     },
     "lever:anybotics": {
       "status": "success",
-      "last_success_at": "2026-12-29T13:43:13.096388+09:00",
+      "last_success_at": "2026-12-31T12:43:13.637641+09:00",
       "raw_count": 26,
       "count": 13,
       "salary_count": 1,
@@ -74,7 +74,7 @@
     },
     "lever:osaro": {
       "status": "success",
-      "last_success_at": "2026-12-29T13:43:13.096388+09:00",
+      "last_success_at": "2026-12-31T12:43:13.637641+09:00",
       "raw_count": 9,
       "count": 9,
       "salary_count": 7,
@@ -85,7 +85,7 @@
     },
     "lever:tri": {
       "status": "success",
-      "last_success_at": "2026-12-29T13:43:13.096388+09:00",
+      "last_success_at": "2026-12-31T12:43:13.637641+09:00",
       "raw_count": 55,
       "count": 31,
       "salary_count": 0,
@@ -96,7 +96,7 @@
     },
     "lever:weride": {
       "status": "success",
-      "last_success_at": "2026-12-29T13:43:13.096388+09:00",
+      "last_success_at": "2026-12-31T12:43:13.637641+09:00",
       "raw_count": 4,
       "count": 3,
       "salary_count": 0,
@@ -107,7 +107,7 @@
     },
     "lever:capstan-medical": {
       "status": "success",
-      "last_success_at": "2026-12-29T13:43:13.096388+09:00",
+      "last_success_at": "2026-12-31T12:43:13.637641+09:00",
       "raw_count": 27,
       "count": 24,
       "salary_count": 0,
@@ -118,7 +118,7 @@
     },
     "lever:solestial": {
       "status": "success",
-      "last_success_at": "2026-12-29T13:43:13.096388+09:00",
+      "last_success_at": "2026-12-31T12:43:13.637641+09:00",
       "raw_count": 4,
       "count": 4,
       "salary_count": 0,
@@ -4244,6 +4244,32 @@
         "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
       },
       {
+        "id": "woven-by-toyota:a732926c-44b0-460a-81da-e68eb4e73f02",
+        "company": "Woven by Toyota",
+        "title": "Software Engineer, Embedded (Internship)",
+        "location": "Ann Arbor, MI",
+        "country": "US",
+        "employment": "Intern",
+        "workplace": "hybrid",
+        "salary_range": null,
+        "benefit_mentions": [],
+        "url": "https://jobs.lever.co/woven-by-toyota/a732926c-44b0-460a-81da-e68eb4e73f02",
+        "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
+      },
+      {
+        "id": "woven-by-toyota:8a2a89e6-21ea-48ae-b62e-fec680b8aedd",
+        "company": "Woven by Toyota",
+        "title": "Software Engineer, Full Stack (Internship)",
+        "location": "Ann Arbor, MI",
+        "country": "US",
+        "employment": "Intern",
+        "workplace": "hybrid",
+        "salary_range": null,
+        "benefit_mentions": [],
+        "url": "https://jobs.lever.co/woven-by-toyota/8a2a89e6-21ea-48ae-b62e-fec680b8aedd",
+        "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
+      },
+      {
         "id": "woven-by-toyota:262e9ed7-ea7f-4b28-abdc-8e9f3a5c4daa",
         "company": "Woven by Toyota",
         "title": "Software Engineer, Robot Platform Software (FY27 Internship)",
@@ -4267,6 +4293,19 @@
         "salary_range": null,
         "benefit_mentions": [],
         "url": "https://jobs.lever.co/woven-by-toyota/fec39a7a-dd62-48f7-9f12-00ee8d9c5dff",
+        "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
+      },
+      {
+        "id": "woven-by-toyota:2560d437-1b0f-4fdf-80be-c2e9a1b13296",
+        "company": "Woven by Toyota",
+        "title": "Software Engineer, Tooling (Internship)",
+        "location": "Ann Arbor, MI",
+        "country": "US",
+        "employment": "Intern",
+        "workplace": "hybrid",
+        "salary_range": null,
+        "benefit_mentions": [],
+        "url": "https://jobs.lever.co/woven-by-toyota/2560d437-1b0f-4fdf-80be-c2e9a1b13296",
         "eligibility": "지원 자격·비자·마감일 원문 확인 필요"
       },
       {
@@ -9095,6 +9134,18 @@
       "benefit_postings": null
     },
     {
+      "id": "kr:1101110145410",
+      "name": "(주)호텔롯데",
+      "group": "롯데",
+      "country": "KR",
+      "career_url": "https://recruit.lotte.co.kr/",
+      "career_scope": "group_portal",
+      "mode": "link_only",
+      "pay_raw_count": 15,
+      "finance_count": 6,
+      "benefit_postings": null
+    },
+    {
       "id": "kr:1101118651659",
       "name": "동국씨엠(주)",
       "group": "동국제강",
@@ -9200,6 +9251,30 @@
       "mode": "link_only",
       "pay_raw_count": 14,
       "finance_count": 4,
+      "benefit_postings": null
+    },
+    {
+      "id": "kr:1101110014764",
+      "name": "롯데건설(주)",
+      "group": "롯데",
+      "country": "KR",
+      "career_url": "https://recruit.lotte.co.kr/",
+      "career_scope": "group_portal",
+      "mode": "link_only",
+      "pay_raw_count": 11,
+      "finance_count": 6,
+      "benefit_postings": null
+    },
+    {
+      "id": "kr:1101110578231",
+      "name": "롯데글로벌로지스(주)",
+      "group": "롯데",
+      "country": "KR",
+      "career_url": "https://recruit.lotte.co.kr/",
+      "career_scope": "group_portal",
+      "mode": "link_only",
+      "pay_raw_count": 12,
+      "finance_count": 6,
       "benefit_postings": null
     },
     {
@@ -9527,18 +9602,6 @@
       "benefit_postings": null
     },
     {
-      "id": "kr:1101110145410",
-      "name": "(주)호텔롯데",
-      "group": "롯데",
-      "country": "KR",
-      "career_url": "https://recruit.lotte.co.kr/",
-      "career_scope": "group_portal",
-      "mode": "link_only",
-      "pay_raw_count": 15,
-      "finance_count": 0,
-      "benefit_postings": null
-    },
-    {
       "id": "kr:1101110145519",
       "name": "(주)호텔신라",
       "group": "삼성",
@@ -9671,18 +9734,6 @@
       "benefit_postings": null
     },
     {
-      "id": "kr:1101110014764",
-      "name": "롯데건설(주)",
-      "group": "롯데",
-      "country": "KR",
-      "career_url": "https://recruit.lotte.co.kr/",
-      "career_scope": "group_portal",
-      "mode": "link_only",
-      "pay_raw_count": 11,
-      "finance_count": 0,
-      "benefit_postings": null
-    },
-    {
       "id": "kr:2001110651286",
       "name": "롯데광주씨케이(주)",
       "group": "롯데",
@@ -9691,18 +9742,6 @@
       "career_scope": "group_portal",
       "mode": "link_only",
       "pay_raw_count": 4,
-      "finance_count": 0,
-      "benefit_postings": null
-    },
-    {
-      "id": "kr:1101110578231",
-      "name": "롯데글로벌로지스(주)",
-      "group": "롯데",
-      "country": "KR",
-      "career_url": "https://recruit.lotte.co.kr/",
-      "career_scope": "group_portal",
-      "mode": "link_only",
-      "pay_raw_count": 12,
       "finance_count": 0,
       "benefit_postings": null
     },
@@ -10036,7 +10075,7 @@
       "career_url": "https://jobs.lever.co/woven-by-toyota",
       "career_scope": "official_ats",
       "mode": "auto_verified",
-      "posting_count": 91,
+      "posting_count": 94,
       "salary_range_count": 0,
       "benefit_postings": 0
     },
